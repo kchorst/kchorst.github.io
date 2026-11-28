@@ -143,6 +143,19 @@ function groupReposByCategory(repos) {
     });
   });
   
+  // Keep the companion tools together even when GitHub's repo list is stale.
+  var companionTools = ['audio-prep-suite', 'YouTubeMovieToolkit'];
+  grouped['audio-video'] = companionTools.map(function(name) {
+    return grouped['audio-video'].find(function(repo) { return repo.name === name; }) || {
+      name: name,
+      html_url: 'https://github.com/kchorst/' + name,
+      description: repoDescriptions[name],
+      snapshot: true
+    };
+  }).concat(grouped['audio-video'].filter(function(repo) {
+    return !companionTools.includes(repo.name);
+  }));
+
   return grouped;
 }
 
