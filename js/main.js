@@ -10,7 +10,7 @@
 const categories = {
   'travel-tools': {
     name: 'Travel Tools',
-    description: 'Browser-based tools for researching entry requirements and preparing trips, with offline access on mobile and desktop.',
+    description: 'Tools for checking entry requirements, researching destinations, and planning trips offline.',
     icon: '🌍'
   },
   'browser-extensions': {
@@ -44,6 +44,7 @@ const categories = {
 const repoCategories = {
   'VisaBrowser': ['travel-tools'],
   'Travel-Prep': ['travel-tools'],
+  'TravelAgent': ['travel-tools'],
   'Ai-Chat-Navigator': ['browser-extensions', 'llm-related'],
   'LLM-Tester': ['browser-extensions', 'llm-related'],
   'LLM-Radar': ['llm-related'],
@@ -167,7 +168,8 @@ const repoDescriptions = {
   "youtube-movie-creator-toolkit": "Python pipeline for automatically producing and publishing videos to YouTube."
 ,
   'VisaBrowser': 'Mobile-friendly visa and entry-requirements browser with passport-specific destination guidance and offline access.',
-  'Travel-Prep': 'Offline-capable travel reference and trip planner with sourced destination profiles, preparation guidance, and country itineraries.'
+  'Travel-Prep': 'Offline-capable travel reference and trip planner with sourced destination profiles, preparation guidance, and country itineraries.',
+  'TravelAgent': 'Offline trip planner for Windows with a local language model, offline Wikipedia and Wikivoyage route checks, and printable maps. Source available for noncommercial use.'
 };
 
 function escapeHtml(value) {
