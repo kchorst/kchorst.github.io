@@ -60,7 +60,7 @@ const repoCategories = {
   'SLPR-The-Sleep-App': ['standalone-apps'],
   'LLM-Parametizer': ['llm-related'],
   'audio-prep-suite': ['audio-video'],
-  'youtube-movie-creator-toolkit': ['audio-video'],
+  'YouTubeMovieToolkit': ['audio-video'],
   'MIDI-Performer': ['midi-related'],
   'MIDI-Remixer': ['midi-related'],
   'MIDI-Library-Manager': ['midi-related']
@@ -81,7 +81,7 @@ const repoImages = {
   'MIDI-Library-Manager': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Library%20Manager%201.jpg',
   'MIDI-Remixer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Remixer%201.jpg',
   'SLPR-The-Sleep-App': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/SLPR%201.png',
-  'youtube-movie-creator-toolkit': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/youtube-movie-creator-toolkit%201.jpg',
+  'YouTubeMovieToolkit': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/youtube-movie-creator-toolkit%201.jpg',
 
   'Textify': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify_latest.gif',
   'Web-Time-Machine': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/web-time-machine.png',
@@ -165,7 +165,7 @@ const repoDescriptions = {
   "MIDI-Library-Manager": "Windows MIDI library manager for scanning, analyzing, organizing, reviewing, playing, and maintaining large MIDI collections.",
   "MIDI-Performer": "Helps musicians turn rigid MIDI files into expressive performances using instrument libraries, musical interpretation, and score guidance.",
   "audio-prep-suite": "Modular Python toolkit for BPM detection, key finding, silence trimming, normalization, and audio conversion.",
-  "youtube-movie-creator-toolkit": "Python pipeline for automatically producing and publishing videos to YouTube."
+  "YouTubeMovieToolkit": "Windows desktop toolkit for batch rendering videos from photos and clips, reviewing metadata, and uploading selected movies to YouTube."
 ,
   'VisaBrowser': 'Mobile-friendly visa and entry-requirements browser with passport-specific destination guidance and offline access.',
   'Travel-Prep': 'Offline-capable travel reference and trip planner with sourced destination profiles, preparation guidance, and country itineraries.',
@@ -180,6 +180,7 @@ function escapeHtml(value) {
 
 // Render a single repository card
 function renderRepoCard(repo) {
+  var displayName = repo.name === 'YouTubeMovieToolkit' ? 'YouTube Movie Toolkit' : repo.name;
   var description = escapeHtml(repoDescriptions[repo.name] || repo.description || 'No description available.');
   var language = repo.language || 'Various';
   var stars = repo.stargazers_count;
@@ -189,13 +190,13 @@ function renderRepoCard(repo) {
   
   var imageHtml = '';
   if (imageUrl) {
-    imageHtml = '<div class="repo-image"><img src="' + imageUrl + '" alt="' + escapeHtml(repo.name) + ' screenshot" loading="lazy" /></div>';
+    imageHtml = '<div class="repo-image"><img src="' + imageUrl + '" alt="' + escapeHtml(displayName) + ' screenshot" loading="lazy" /></div>';
   }
   
-  var cardHtml = '<a class="repo-card" aria-label="View ' + escapeHtml(repo.name) +
+  var cardHtml = '<a class="repo-card" aria-label="View ' + escapeHtml(displayName) +
     ' on GitHub" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener">' +
     '<div class="repo-header">' +
-    '<h3 class="repo-name">' + escapeHtml(repo.name) + '</h3>' +
+    '<h3 class="repo-name">' + escapeHtml(displayName) + '</h3>' +
     '<span class="repo-arrow" aria-hidden="true">→</span></div>' + imageHtml +
     '<p class="repo-description">' + description + '</p>' +
     (repo.snapshot ? '' : '<div class="repo-meta">' +
