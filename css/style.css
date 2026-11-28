@@ -199,18 +199,22 @@ header {
 .repo-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
+  gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
 
 .repo-name {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.6rem);
+  line-height: 1.2;
+  font-weight: 700;
   color: #ffffff;
-  word-break: break-all;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .repo-arrow {
+  flex-shrink: 0;
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 1.1rem;

@@ -193,10 +193,10 @@ function renderRepoCard(repo) {
   }
   
   var cardHtml = '<a class="repo-card" aria-label="View ' + escapeHtml(repo.name) +
-    ' on GitHub" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener">' + imageHtml +
+    ' on GitHub" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener">' +
     '<div class="repo-header">' +
     '<h3 class="repo-name">' + escapeHtml(repo.name) + '</h3>' +
-    '<span class="repo-arrow" aria-hidden="true">→</span></div>' +
+    '<span class="repo-arrow" aria-hidden="true">→</span></div>' + imageHtml +
     '<p class="repo-description">' + description + '</p>' +
     (repo.snapshot ? '' : '<div class="repo-meta">' +
     '<span class="repo-language">' + language + '</span>' +
