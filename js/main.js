@@ -192,17 +192,17 @@ function renderRepoCard(repo) {
     imageHtml = '<div class="repo-image"><img src="' + imageUrl + '" alt="' + escapeHtml(repo.name) + ' screenshot" loading="lazy" /></div>';
   }
   
-  var cardHtml = '<div class="repo-card">' + imageHtml + 
+  var cardHtml = '<a class="repo-card" aria-label="View ' + escapeHtml(repo.name) +
+    ' on GitHub" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener">' + imageHtml +
     '<div class="repo-header">' +
     '<h3 class="repo-name">' + escapeHtml(repo.name) + '</h3>' +
-    '<a aria-label="View ' + escapeHtml(repo.name) + ' on GitHub" href="' + escapeHtml(repo.html_url) + '" class="repo-link" target="_blank" rel="noopener">' +
-    '<span class="repo-arrow">→</span></a></div>' +
+    '<span class="repo-arrow" aria-hidden="true">→</span></div>' +
     '<p class="repo-description">' + description + '</p>' +
     (repo.snapshot ? '' : '<div class="repo-meta">' +
     '<span class="repo-language">' + language + '</span>' +
     '<span class="repo-stats">★ ' + stars + '</span>' +
     '<span class="repo-stats">🍴 ' + forks + '</span>' +
-    '<span class="repo-updated">Updated ' + updated + '</span></div>') + '</div>';
+    '<span class="repo-updated">Updated ' + updated + '</span></div>') + '</a>';
   
   return cardHtml;
 }
