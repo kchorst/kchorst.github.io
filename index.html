@@ -350,6 +350,27 @@
       max-width: 540px;
     }
 
+    .mc-studio-link {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: #38bdf8;
+      color: #0b1020;
+      border: 1px solid #7dd3fc;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mc-studio-link:hover {
+      background: #7dd3fc;
+      color: #0b1020;
+      text-decoration: none;
+    }
+
     .mc-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -958,7 +979,8 @@
   </p>
 
   <div class="hero-ctas">
-    <a href="#featured" class="btn btn-primary">Explore featured work</a>
+    <a href="workflow-multiplier.html" class="btn btn-primary">Launch Micro-App Studio →</a>
+    <a href="#featured" class="btn">Explore featured work</a>
     <a href="https://github.com/kchorst" class="btn">GitHub</a>
     <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
     <a href="https://kchorst.com" class="btn">Dispatches (kchorst.com)</a>
@@ -1034,6 +1056,7 @@
           <div class="mc-panel-title">1-Click Workflow Multiplier</div>
           <div class="mc-panel-sub">Collapse multi-step manual handoffs into a self-guiding browser micro-app requiring zero staff training.</div>
         </div>
+        <a href="workflow-multiplier.html" class="mc-studio-link">Launch Micro-App Studio →</a>
       </div>
       <div class="wf-toolbar">
         <select class="wf-select" id="wf-preset" aria-label="Select workflow scenario">
@@ -1188,6 +1211,24 @@
   <div class="section-title">Work I'm proud of</div>
 
   <div class="featured-projects">
+
+    <div class="featured-project">
+      <div class="featured-header">
+        <h3>1-Click Workflow Multiplier &amp; Micro-App Studio</h3>
+        <span class="featured-badge">Zero-Training UX · Interactive Demo</span>
+      </div>
+      <p>Turns multi-step operational handoffs into a self-guiding browser mini-app with pre-loaded scenarios, custom workflow parsing, and live cycle-time calculation.</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Eliminates manual re-keying and training overhead by packaging repeatable workflows into instant, local browser tools.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Self-contained HTML/CSS/JS micro-app engine with preset operational scenarios, custom arrow/comma workflow parser, and zero external API dependencies.
+        </div>
+      </details>
+      <div class="featured-link"><a href="workflow-multiplier.html">Open Micro-App Studio →</a></div>
+    </div>
 
     <div class="featured-project">
       <div class="featured-header">
