@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Business Analysis, Instructional Design and Delivery, LLM, Chrome extensions, and workflow automation tools. Technical portfolio for recruiters and developers.">
-  <title>Kevin C. Horst — Senior Business Systems Analyst & Instructional Designer | Enterprise Process Automation, Local LLMs & Privacy-Sensitive AI | Technical Training Lead</title>
+  <meta name="description" content="Kevin C. Horst — Business Systems Analyst, Local AI Tools, Workflow Automation, Chrome Extensions, and Offline Travel Software.">
+  <meta property="og:title" content="Kevin C. Horst — Business Systems Analyst | Local AI, Workflow Automation & Offline Tools">
+  <meta property="og:description" content="Interactive demos and local-first software across Chrome extensions, local LLMs, workflow automation, and offline travel tools.">
+  <meta property="og:url" content="https://kchorst.github.io">
+  <meta property="og:type" content="website">
+  <title>Kevin C. Horst — Business Systems Analyst | Local AI, Workflow Automation &amp; Offline Tools</title>
   <style>
     :root {
       --ink: #111118;
@@ -16,6 +20,8 @@
       --accent: #2D5BE3;
       --accent-soft: #e8edfb;
       --accent-mid: #6b8ef0;
+      --cyan: #0891b2;
+      --cyan-soft: #e0f2fe;
       --green: #1A7A4A;
       --green-soft: #e3f5ec;
       --amber: #8a5c00;
@@ -39,6 +45,8 @@
         --accent: #6b8ef0;
         --accent-soft: #1a2240;
         --accent-mid: #4a6fe0;
+        --cyan: #38bdf8;
+        --cyan-soft: #0c2d3d;
         --green: #4caf7d;
         --green-soft: #0d2a1c;
         --amber: #e8a825;
@@ -76,6 +84,7 @@
       align-items: center;
       justify-content: space-between;
       height: 52px;
+      backdrop-filter: blur(8px);
     }
 
     .nav-logo {
@@ -110,9 +119,9 @@
 
     /* HERO */
     .hero {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 5rem 2rem 4rem;
+      padding: 4.5rem 2rem 3.5rem;
     }
 
     .hero-eyebrow {
@@ -121,7 +130,7 @@
       color: var(--accent);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .hero h1 {
@@ -130,7 +139,7 @@
       line-height: 1.12;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .hero h1 em {
@@ -139,11 +148,11 @@
     }
 
     .hero-summary {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--ink-mid);
-      max-width: 560px;
+      max-width: 620px;
       line-height: 1.7;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .open-badge {
@@ -156,7 +165,7 @@
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 100px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       letter-spacing: 0.02em;
     }
 
@@ -172,14 +181,14 @@
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      50% { opacity: 0.35; }
     }
 
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .btn {
@@ -194,6 +203,7 @@
       border: 1px solid var(--border-strong);
       color: var(--ink-mid);
       background: var(--surface);
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -219,6 +229,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 2.5rem;
     }
 
     .tag {
@@ -232,9 +243,326 @@
       letter-spacing: 0.03em;
     }
 
+    /* MISSION CONTROL STAGE */
+    .mc-stage {
+      background: linear-gradient(145deg, #121521 0%, #191e30 100%);
+      color: #f0f2f8;
+      border: 1px solid rgba(107, 142, 240, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 18px 42px rgba(10, 14, 28, 0.25);
+    }
+
+    .mc-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .mc-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulse 1.8s infinite;
+    }
+
+    .mc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mc-tab {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #b8c0d8;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mc-tab:hover {
+      border-color: #6b8ef0;
+      color: #ffffff;
+    }
+
+    .mc-tab.active {
+      background: #2D5BE3;
+      border-color: #6b8ef0;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .mc-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .mc-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mc-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mc-panel-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .mc-panel-sub {
+      font-size: 13px;
+      color: #a8b2cc;
+      max-width: 540px;
+    }
+
+    .mc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mc-metric {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+
+    .mc-metric-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mc-metric-val {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 0.2rem;
+    }
+
+    .mc-metric-val.green {
+      color: #4ade80;
+    }
+
+    /* Slider & Stream Bar */
+    .mc-control-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+    }
+
+    .mc-slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 0.6rem;
+      color: #cbd5e1;
+    }
+
+    .mc-slider {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .stream-bar {
+      height: 14px;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.6rem;
+    }
+
+    .stream-local {
+      background: linear-gradient(90deg, #06b6d4, #38bdf8);
+      transition: width 0.2s ease;
+    }
+
+    .stream-cloud {
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      transition: width 0.2s ease;
+    }
+
+    .stream-legend {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Workflow Nodes */
+    .wf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .wf-select {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #1e2438;
+      color: #f0f2f8;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .wf-toggle-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wf-toggle-btn.active {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #ffffff;
+    }
+
+    .wf-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .wf-node {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .wf-node-step {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .wf-node-name {
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 0.35rem;
+    }
+
+    .wf-node-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fbbf24;
+    }
+
+    .wf-nodes.automated .wf-node {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(22, 163, 74, 0.14);
+    }
+
+    .wf-nodes.automated .wf-node-time {
+      color: #4ade80;
+    }
+
+    /* Travel Suite Interactive Preview */
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .travel-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .travel-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .travel-item-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .travel-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(74, 222, 128, 0.16);
+      color: #4ade80;
+    }
+
+    .travel-item p {
+      font-size: 12px;
+      color: #a8b2cc;
+      line-height: 1.5;
+    }
+
     /* SECTIONS */
     section {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 3.5rem 2rem;
       border-top: 1px solid var(--border);
@@ -261,8 +589,8 @@
     .featured-projects {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 2rem;
-      margin-top: 2rem;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
     }
 
     .featured-project {
@@ -270,14 +598,37 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.5rem 1.75rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .featured-project:hover {
+      border-color: var(--accent-mid);
+      transform: translateY(-2px);
+    }
+
+    .featured-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
     .featured-project h3 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 0.75rem;
       letter-spacing: -0.01em;
+    }
+
+    .featured-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
     }
 
     .featured-project p {
@@ -294,17 +645,47 @@
       padding: 0.75rem 1rem;
       background: var(--surface-3);
       border-radius: var(--radius);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .featured-outcome strong {
       color: var(--ink);
     }
 
+    .spec-drawer {
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 0.55rem 0.85rem;
+      font-size: 13px;
+    }
+
+    .spec-drawer summary {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .spec-drawer summary:hover {
+      color: var(--accent);
+    }
+
+    .spec-drawer-body {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+
     .featured-link a {
       font-size: 13px;
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .featured-link a:hover {
@@ -314,7 +695,7 @@
     /* HOW I WORK */
     .work-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 1.25rem;
     }
 
@@ -323,10 +704,16 @@
       border-radius: var(--radius-lg);
       padding: 1.25rem 1.375rem;
       border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .work-block:hover {
+      border-color: var(--accent-mid);
+      transform: translateY(-2px);
     }
 
     .work-block h3 {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 0.5rem;
@@ -354,43 +741,6 @@
       text-decoration: underline;
     }
 
-    .code-block {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink-mid);
-      background: var(--surface-3);
-      border-radius: var(--radius);
-      padding: 0.875rem 1rem;
-      margin-top: 2.5rem;
-      line-height: 1.7;
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      white-space: pre;
-    }
-
-    /* CONSULTING CALLOUT */
-    .consulting-block {
-      background: var(--accent-soft);
-      border: 1px solid rgba(45,91,227,0.18);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem 1.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .consulting-block h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-      letter-spacing: -0.01em;
-    }
-
-    .consulting-block p {
-      font-size: 13.5px;
-      color: var(--ink-mid);
-      line-height: 1.65;
-    }
-
     /* CONTACT */
     .contact-row {
       display: flex;
@@ -411,15 +761,6 @@
 
     footer a { color: var(--ink-muted); }
     footer a:hover { color: var(--accent); }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1rem; }
-      .nav-links { gap: 1rem; }
-      .hero { padding: 3rem 1.25rem 2.5rem; }
-      section { padding: 2.5rem 1.25rem; }
-      .work-grid { grid-template-columns: 1fr; }
-      .featured-projects { gap: 1.5rem; }
-    }
 
     /* GITHUB REPOSITORIES SECTION */
     .loading-text {
@@ -574,23 +915,21 @@
       margin-left: auto;
     }
 
-    @media (max-width: 600px) {
-      .repo-grid {
+    @media (max-width: 720px) {
+      .mc-metrics,
+      .wf-nodes,
+      .travel-grid {
         grid-template-columns: 1fr;
       }
+    }
 
-      .category-description {
-        font-size: 13px;
-      }
-
-      .repo-meta {
-        gap: 0.5rem;
-      }
-
-      .repo-updated {
-        margin-left: 0;
-        width: 100%;
-      }
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+      section { padding: 2.5rem 1.25rem; }
+      .work-grid, .repo-grid { grid-template-columns: 1fr; }
+      .repo-updated { margin-left: 0; width: 100%; }
     }
   </style>
 </head>
@@ -600,7 +939,8 @@
   <span class="nav-logo">kchorst.github.io</span>
   <ul class="nav-links">
     <li><a href="#">Home</a></li>
-    <li><a href="#all-repos">Projects</a></li>
+    <li><a href="#featured">Demos &amp; Work</a></li>
+    <li><a href="#all-repos">All Repos</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="https://kchorst.com" class="nav-ext">kchorst.com ↗</a></li>
   </ul>
@@ -608,29 +948,164 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">Business Analyst</div>
+  <div class="hero-eyebrow">Business Systems Analyst &amp; AI Solutions Architect</div>
   <h1>Kevin C. Horst<br><em>I build solutions.</em></h1>
 
   <div class="open-badge">Open to work</div>
 
   <p class="hero-summary">
-    Based in the Tri-Cities, WA. I build Chrome extensions, local LLM tools, educational apps, and creative audio software — focused on privacy, usability, and practical solutions.
+    Based in the Tri-Cities, WA. I design local-first AI tools, zero-training workflow accelerators, browser extensions, and offline field software built for speed, privacy, and immediate usability.
   </p>
 
   <div class="hero-ctas">
-    <a href="#all-repos" class="btn btn-primary">See the work</a>
+    <a href="#featured" class="btn btn-primary">Explore featured work</a>
     <a href="https://github.com/kchorst" class="btn">GitHub</a>
     <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
+    <a href="https://kchorst.com" class="btn">Dispatches (kchorst.com)</a>
   </div>
 
   <div class="tag-row">
     <span class="tag">JavaScript</span>
     <span class="tag">Python</span>
+    <span class="tag">Local LLMs</span>
     <span class="tag">Chrome Extensions</span>
-    <span class="tag">React Native</span>
-    <span class="tag">Audio Processing</span>
-    <span class="tag">Google Apps Script</span>
-    <span class="tag">HTML/CSS</span>
+    <span class="tag">Offline PWAs</span>
+    <span class="tag">Workflow Automation</span>
+    <span class="tag">Audio / MIDI</span>
+  </div>
+
+  <!-- INTERACTIVE MISSION CONTROL STAGE -->
+  <div class="mc-stage" aria-label="Interactive Portfolio Sandbox">
+    <div class="mc-topbar">
+      <div class="mc-status">
+        <span class="mc-dot"></span>
+        <span>Interactive Sandbox · Zero Setup</span>
+      </div>
+      <div class="mc-tabs" role="tablist">
+        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
+        <button class="mc-tab" role="tab" aria-selected="false" data-tab="workflow">Workflow Multiplier</button>
+        <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: INFERENCE ACCELERATOR -->
+    <div class="mc-panel active" id="panel-inference">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">High-Throughput Inference Accelerator</div>
+          <div class="mc-panel-sub">Route routine extraction and formatting to local edge models while reserving cloud seats for deep reasoning.</div>
+        </div>
+      </div>
+      <div class="mc-metrics">
+        <div class="mc-metric">
+          <div class="mc-metric-label">Local Edge Share</div>
+          <div class="mc-metric-val" id="inf-local-pct">75%</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Avg Response Latency</div>
+          <div class="mc-metric-val green" id="inf-latency">38 ms</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Effective Throughput</div>
+          <div class="mc-metric-val" id="inf-tps">142 tok/s</div>
+        </div>
+      </div>
+      <div class="mc-control-box">
+        <div class="mc-slider-row">
+          <span>Task Complexity Mix (Drag to adjust workload)</span>
+          <span id="inf-slider-label">25% Deep Reasoning / 75% Routine</span>
+        </div>
+        <input type="range" min="5" max="90" value="25" class="mc-slider" id="inf-slider" aria-label="Task complexity slider">
+        <div class="stream-bar">
+          <div class="stream-local" id="inf-bar-local" style="width: 75%;"></div>
+          <div class="stream-cloud" id="inf-bar-cloud" style="width: 25%;"></div>
+        </div>
+        <div class="stream-legend">
+          <span>● Local Edge Node (gemma-3-4b / Zero Queue)</span>
+          <span>● Cloud Frontier API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: WORKFLOW MULTIPLIER -->
+    <div class="mc-panel" id="panel-workflow">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">1-Click Workflow Multiplier</div>
+          <div class="mc-panel-sub">Collapse multi-step manual handoffs into a self-guiding browser micro-app requiring zero staff training.</div>
+        </div>
+      </div>
+      <div class="wf-toolbar">
+        <select class="wf-select" id="wf-preset" aria-label="Select workflow scenario">
+          <option value="po">Scenario: Vendor PO &amp; Invoice Intake</option>
+          <option value="field">Scenario: Field Inspection &amp; Ops Summary</option>
+        </select>
+        <button class="wf-toggle-btn" id="wf-toggle" type="button">Collapse into Micro-App</button>
+      </div>
+      <div class="mc-metrics">
+        <div class="mc-metric">
+          <div class="mc-metric-label">Active Handoff Steps</div>
+          <div class="mc-metric-val" id="wf-steps">4 Manual</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Cycle Time / Batch</div>
+          <div class="mc-metric-val green" id="wf-cycle">42 min</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Training Required</div>
+          <div class="mc-metric-val green">0 min</div>
+        </div>
+      </div>
+      <div class="wf-nodes" id="wf-nodes"></div>
+    </div>
+
+    <!-- TAB 3: OFFLINE TRAVEL SUITE -->
+    <div class="mc-panel" id="panel-travel">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
+          <div class="mc-panel-sub">Three purpose-built offline tools for route intelligence, passport rules, and destination readiness without live connectivity.</div>
+        </div>
+        <button class="wf-toggle-btn" id="travel-offline-btn" type="button">Simulate Airplane Mode</button>
+      </div>
+      <div class="mc-metrics">
+        <div class="mc-metric">
+          <div class="mc-metric-label">Network Status</div>
+          <div class="mc-metric-val green" id="travel-net">Online · Synced</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Local Data Readiness</div>
+          <div class="mc-metric-val green" id="travel-ready">100% Cached</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">External API Dependency</div>
+          <div class="mc-metric-val">None</div>
+        </div>
+      </div>
+      <div class="travel-grid">
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">TravelAgent</span>
+            <span class="travel-pill" id="pill-1">Local LLM + Kiwix</span>
+          </div>
+          <p>Windows offline trip planner combining a local language model, offline Wikipedia/Wikivoyage route checks, and printable maps.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">VisaBrowser</span>
+            <span class="travel-pill" id="pill-2">Offline Rules</span>
+          </div>
+          <p>Mobile-friendly visa and entry-requirements browser delivering passport-specific destination guidance offline.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Travel-Prep</span>
+            <span class="travel-pill" id="pill-3">Country Profiles</span>
+          </div>
+          <p>Offline-capable travel reference and trip planner with sourced destination profiles, logistics, and country itineraries.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -641,8 +1116,20 @@
 
   <div class="work-grid">
     <div class="work-block">
+      <h3>🤖 Local LLM &amp; Inference Tools</h3>
+      <p>Tools for working with local Large Language Models including parameter exploration, cross-device benchmarking, and throughput testing. Privacy-focused solutions that keep AI execution local.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> • 
+        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> • 
+        <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a> • 
+        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> • 
+        <a href="https://github.com/kchorst/tps-meter">tps-meter</a>
+      </div>
+    </div>
+
+    <div class="work-block">
       <h3>🌐 Browser Extensions</h3>
-      <p>Chrome and browser extensions that enhance productivity, manage AI conversations, and provide creative tools. Built with Manifest V3, service workers, and modern browser APIs.</p>
+      <p>Chrome and browser extensions that streamline daily workflows, organize multi-platform AI sessions, and optimize webpage media. Built with Manifest V3 and modern browser APIs.</p>
       <div class="repo-links">
         <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> • 
         <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> • 
@@ -654,8 +1141,18 @@
     </div>
 
     <div class="work-block">
-      <h3>📱 Standalone Apps</h3>
-      <p>React Native and Expo applications for language learning, education, and utilities. Deployed as mobile apps and PWAs serving users across multiple platforms.</p>
+      <h3>🌍 Offline Travel &amp; Field Tools</h3>
+      <p>Offline-first applications for checking passport-specific entry requirements, researching sourced destination profiles, and planning routes using local LLMs and offline wikis.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/TravelAgent">TravelAgent</a> • 
+        <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser</a> • 
+        <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>📱 Standalone &amp; Language Apps</h3>
+      <p>React Native, Expo, and web applications for language learning, writing systems, and daily utilities. Deployed across mobile and PWA targets.</p>
       <div class="repo-links">
         <a href="https://github.com/kchorst/alphabets">alphabets</a> • 
         <a href="https://github.com/kchorst/kanji">kanji</a> • 
@@ -667,20 +1164,8 @@
     </div>
 
     <div class="work-block">
-      <h3>🤖 LLM Related</h3>
-      <p>Tools for working with local Large Language Models including parameter exploration, benchmarking, testing, and optimization. Privacy-focused solutions that keep AI capabilities local.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> • 
-        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> • 
-        <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a> • 
-        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> • 
-        <a href="https://github.com/kchorst/tps-meter">tps-meter</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>🎵 Audio/Video Related</h3>
-      <p>Python toolkits for audio processing, video automation, and content creation pipelines. Practical solutions for musicians, content creators, and media professionals.</p>
+      <h3>🎵 Audio / Video Toolkits</h3>
+      <p>Python toolkits for audio preparation, video automation, and content creation pipelines built for musicians and media creators.</p>
       <div class="repo-links">
         <a href="https://github.com/kchorst/audio-prep-suite">audio-prep-suite</a> • 
         <a href="https://github.com/kchorst/YouTubeMovieToolkit">YouTube Movie Toolkit</a>
@@ -688,8 +1173,8 @@
     </div>
 
     <div class="work-block">
-      <h3>🎹 MIDI Related</h3>
-      <p>Specialized tools for MIDI file processing, score alignment, and musical performance enhancement. Bridge the gap between digital notation and expressive performance.</p>
+      <h3>🎹 MIDI Performance Tools</h3>
+      <p>Specialized tools for MIDI file processing, score-to-audio alignment, and expressive musical performance analysis.</p>
       <div class="repo-links">
         <a href="https://github.com/kchorst/MIDI-Performer">MIDI-Performer</a>
       </div>
@@ -699,50 +1184,133 @@
 
 <!-- FEATURED PROJECTS -->
 <section id="featured">
-  <div class="section-label">Portfolio</div>
+  <div class="section-label">Case Studies</div>
   <div class="section-title">Work I'm proud of</div>
 
   <div class="featured-projects">
 
     <div class="featured-project">
-      <h3>MIDI Performer</h3>
-      <p>Audio playback and score alignment tool for musicians. Handles MIDI file processing, score-to-audio alignment, and performance analysis. Built with Python for local audio processing workflows.</p>
-      <div class="featured-outcome">
-        <strong>Outcome:</strong> A practical tool for musicians to work with MIDI files, analyze performances, and align audio with musical scores.
+      <div class="featured-header">
+        <h3>Offline Travel &amp; Field Intelligence Suite</h3>
+        <span class="featured-badge">Offline-First · Local LLM</span>
       </div>
+      <p>A three-app mobility suite combining <strong>TravelAgent</strong> (Windows offline trip planner powered by a local LLM and offline Wikipedia/Wikivoyage archives), <strong>VisaBrowser</strong> (passport-specific entry rules), and <strong>Travel-Prep</strong> (sourced country itineraries and logistics).</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Full route planning, entry-requirement lookup, and printable map generation with zero reliance on live cell or Wi-Fi connectivity.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Local inference paired with indexed offline wiki archives (Kiwix/Wikivoyage) in TravelAgent; lightweight client-side JSON/PWA caching in VisaBrowser and Travel-Prep for instant mobile lookup in low-connectivity environments.
+        </div>
+      </details>
+      <div class="featured-link"><a href="https://github.com/kchorst/TravelAgent">View TravelAgent →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep →</a></div>
+    </div>
+
+    <div class="featured-project">
+      <div class="featured-header">
+        <h3>AI Chat Navigator</h3>
+        <span class="featured-badge">Manifest V3 · Knowledge Workflow</span>
+      </div>
+      <p>Chrome side-panel extension that captures, merges, and organizes conversation history across Claude, Gemini, and Perplexity—featuring merge-on-save local caching, new-tab prompt prefill, and two-tier Chat Distillation.</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Unified, zero-cost local knowledge index across multiple AI platforms without cloud lock-in or manual copy-pasting.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Manifest V3 side-panel architecture with platform-specific DOM scrapers, deterministic merge-on-save deduplication in local storage, and structured distillation templates.
+        </div>
+      </details>
+      <div class="featured-link"><a href="https://github.com/kchorst/Ai-Chat-Navigator">View project →</a></div>
+    </div>
+
+    <div class="featured-project">
+      <div class="featured-header">
+        <h3>Textify</h3>
+        <span class="featured-badge">Canvas Optimization · Chrome Extension</span>
+      </div>
+      <p>Chrome extension that converts webpage images into ASCII art in-place. Resolved Chrome extension storage quota bottlenecks by replacing raw pixel array persistence with canvas-based JPEG data-URL compression.</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Achieved a 40–80× storage footprint reduction per image while preserving smooth in-page rendering.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Offscreen HTML5 Canvas downsampling and JPEG serialization prior to `chrome.storage.local` writes, eliminating quota-exceeded failures on media-heavy pages.
+        </div>
+      </details>
+      <div class="featured-link"><a href="https://github.com/kchorst/Textify">View project →</a></div>
+    </div>
+
+    <div class="featured-project">
+      <div class="featured-header">
+        <h3>MIDI Performer</h3>
+        <span class="featured-badge">Python · Audio &amp; Score Alignment</span>
+      </div>
+      <p>Audio playback and score alignment tool for musicians. Handles MIDI file processing, score-to-audio synchronization, and performance timing analysis in local Python workflows.</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Enables musicians to align expressive performances against digital scores and inspect timing accuracy locally.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Python MIDI event parsing and timing-map alignment for deterministic score-to-audio synchronization without cloud audio processing.
+        </div>
+      </details>
       <div class="featured-link"><a href="https://github.com/kchorst/MIDI-Performer">View project →</a></div>
     </div>
 
     <div class="featured-project">
-      <h3>Multilingual Learning Apps</h3>
-      <p>Expo/React Native PWAs for kanji, phonetic alphabets, and general language learning. Backed by a Google Apps Script email system serving daily dispatches across 15+ writing systems including Japanese, Armenian, and Cyrillic.</p>
-      <div class="featured-outcome">
-        <strong>Outcome:</strong> Deployed on Vercel, serving daily language learning content to users worldwide with Kanji of the Day, Letter of the Day, and Phrase of the Day features.
+      <div class="featured-header">
+        <h3>Multilingual Learning Apps</h3>
+        <span class="featured-badge">React Native / Expo · PWA</span>
       </div>
+      <p>Expo/React Native PWAs for kanji, phonetic alphabets, and multi-script language learning, paired with an automated Google Apps Script dispatch engine serving daily lessons across 15+ writing systems.</p>
+      <div class="featured-outcome">
+        <strong>Outcome:</strong> Deployed on Vercel, delivering bite-sized daily script and vocabulary modules across Japanese, Armenian, Cyrillic, and more.
+      </div>
+      <details class="spec-drawer">
+        <summary>Architecture &amp; Specs</summary>
+        <div class="spec-drawer-body">
+          Cross-platform Expo/React Native web builds paired with scheduled Google Apps Script triggers for automated daily email delivery.
+        </div>
+      </details>
       <div class="featured-link"><a href="https://github.com/kchorst/kanji-web">View project →</a></div>
     </div>
 
-    <div class="featured-project">
-      <h3>AI Chat Navigator</h3>
-      <p>Chrome side-panel extension that scrapes and organizes conversation history across Claude, Gemini, and Perplexity. Features merge-on-save caching, working scrapers for all three platforms, and a Chat Distiller feature for two-tier distillation.</p>
-      <div class="featured-outcome">
-        <strong>Outcome:</strong> Zero-cost solution for managing AI conversations across platforms with new-tab prefill and intelligent organization.
-      </div>
-      <div class="featured-link"><a href="https://github.com/kchorst/Ai-Chat-Navigator">View project -&gt;</a></div>
-    </div>
-
-    <div class="featured-project">
-      <h3>Textify</h3>
-      <p>Chrome extension that converts webpage images to ASCII art in-place. Solved a Chrome storage quota bug by switching from raw pixel array storage to JPEG data URL compression via canvas — achieving a 40–80× size reduction per image.</p>
-      <div class="featured-outcome">
-        <strong>Outcome:</strong> A creative tool that demonstrates practical problem-solving with browser storage constraints and canvas API optimization.
-      </div>
-      <div class="featured-link"><a href="https://github.com/kchorst">View project →</a></div>
-    </div>
   </div>
 
   <div style="margin-top: 2rem; text-align: center;">
     <a href="https://github.com/kchorst" class="btn">View all projects on GitHub</a>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">A few things I believe</div>
+
+  <div class="work-grid">
+    <div class="work-block">
+      <h3>Build tools that solve specific problems</h3>
+      <p>Generic solutions rarely stick. I build focused tools around concrete workflows—an offline route planner, a cross-platform chat distiller, a throughput tester—so utility is obvious in seconds.</p>
+    </div>
+
+    <div class="work-block">
+      <h3>Zero-training UX beats thick manuals</h3>
+      <p>Over 20 years in systems analysis and instructional design taught me that software succeeds when guidance is built directly into the interface—requiring zero formal training to use well.</p>
+    </div>
+
+    <div class="work-block">
+      <h3>Privacy and local-first execution matter</h3>
+      <p>Not everything belongs in a third-party cloud. Local-first tools keep sensitive data on your own hardware while delivering fast, predictable performance.</p>
+    </div>
+
+    <div class="work-block">
+      <h3>Prototype rapidly to validate real utility</h3>
+      <p>I ship working prototypes quickly to test real-world behavior. Tools that prove practical value get refined and scaled; everything else informs the next build.</p>
+    </div>
   </div>
 </section>
 
@@ -756,48 +1324,20 @@
   </div>
 </section>
 
-<!-- PHILOSOPHY -->
-<section id="about">
-  <div class="section-label">About</div>
-  <div class="section-title">A few things I believe</div>
-
-  <div class="work-grid">
-    <div class="work-block">
-      <h3>Build tools that solve specific problems</h3>
-      <p>Generic solutions rarely work well. I build tools around specific use cases — a grading assistant, a reflection coach, a workflow diagnostic. When a tool is purpose-built, people see the utility and embrace it.</p>
-    </div>
-
-    <div class="work-block">
-      <h3>Prototype quickly to learn what works</h3>
-      <p>I build solutions every day and get things in front of real users early. If they provide practical utility they get refined and iterated upon. If not, I learn from the experience and archive them.</p>
-    </div>
-
-    <div class="work-block">
-      <h3>Privacy and local-first options matter</h3>
-      <p>Not everything needs to live in the cloud. I build local-first tools that keep data on your hardware, giving you control and privacy without sacrificing functionality.</p>
-    </div>
-
-    <div class="work-block">
-      <h3>Educational tools should be hands-on</h3>
-      <p>The best learning happens through discovery, not instruction. My vocational curriculum design uses gap/fill pedagogy — students earn access to tools by solving problems, not by following tutorials.</p>
-    </div>
-  </div>
-</section>
-
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-label">Contact</div>
   <div class="section-title">I'm open to work</div>
 
-  <p style="color:var(--ink-mid); max-width:480px; font-size:15px; line-height:1.7;">
-    If you're looking for someone who can build practical tools across Chrome extensions, local LLMs, educational apps, or creative software — I'd be glad to hear from you. Open to contracts and collaborations, remote or on-site in the Tri-Cities area.
+  <p style="color:var(--ink-mid); max-width:520px; font-size:15px; line-height:1.7;">
+    Looking for someone who can turn complex workflows into fast, practical tools across local LLMs, browser extensions, automation, or offline apps? Let's connect—open to contracts and roles, remote or on-site in the Tri-Cities area.
   </p>
 
   <div class="contact-row">
     <a href="mailto:catsoftravels@gmail.com" class="btn btn-primary">Email me</a>
     <a href="https://github.com/kchorst" class="btn">GitHub</a>
     <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
+    <a href="https://kchorst.com" class="btn">WordPress Dispatches</a>
   </div>
 
   <p style="margin-top:1.5rem; font-size:13px; color:var(--ink-muted);">Tri-Cities, WA · Open to remote and local work</p>
@@ -809,6 +1349,139 @@
   <a href="https://linkedin.com/in/kchorst">linkedin.com/in/kchorst</a>
 </footer>
 
+<script>
+  // Interactive Mission Control Stage
+  (function () {
+    const tabs = document.querySelectorAll('.mc-tab');
+    const panels = document.querySelectorAll('.mc-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const target = document.getElementById('panel-' + tab.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // Tab 1: Inference Accelerator Slider
+    const slider = document.getElementById('inf-slider');
+    const localPctEl = document.getElementById('inf-local-pct');
+    const latencyEl = document.getElementById('inf-latency');
+    const tpsEl = document.getElementById('inf-tps');
+    const sliderLabel = document.getElementById('inf-slider-label');
+    const barLocal = document.getElementById('inf-bar-local');
+    const barCloud = document.getElementById('inf-bar-cloud');
+
+    if (slider) {
+      slider.addEventListener('input', () => {
+        const cloudPct = parseInt(slider.value, 10);
+        const localPct = 100 - cloudPct;
+        const avgLatency = Math.round((localPct * 0.22) + (cloudPct * 1.15));
+        const effTps = Math.round((localPct * 1.65) + (cloudPct * 0.72));
+
+        localPctEl.textContent = localPct + '%';
+        latencyEl.textContent = avgLatency + ' ms';
+        tpsEl.textContent = effTps + ' tok/s';
+        sliderLabel.textContent = cloudPct + '% Deep Reasoning / ' + localPct + '% Routine';
+        barLocal.style.width = localPct + '%';
+        barCloud.style.width = cloudPct + '%';
+      });
+    }
+
+    // Tab 2: Workflow Multiplier
+    const wfData = {
+      po: {
+        manualTime: '42 min',
+        autoTime: '4 min',
+        manual: [
+          { step: 'STEP 01', name: 'Read PDF PO Email', time: '10 min manual' },
+          { step: 'STEP 02', name: 'Cross-Check Stock CSV', time: '14 min manual' },
+          { step: 'STEP 03', name: 'Key Invoice Fields', time: '12 min manual' },
+          { step: 'STEP 04', name: 'Format Approval Note', time: '6 min manual' }
+        ],
+        auto: [
+          { step: 'AUTO 01', name: 'Drop PDF into Micro-App', time: '15 sec guided' },
+          { step: 'AUTO 02', name: 'Auto-Match SKU & Totals', time: 'Instant local' },
+          { step: 'AUTO 03', name: 'One-Click Exception Check', time: '2 min review' },
+          { step: 'AUTO 04', name: 'Export Ready Payload', time: 'Instant' }
+        ]
+      },
+      field: {
+        manualTime: '55 min',
+        autoTime: '6 min',
+        manual: [
+          { step: 'STEP 01', name: 'Transcribe Field Notes', time: '20 min manual' },
+          { step: 'STEP 02', name: 'Look Up Spec Thresholds', time: '15 min manual' },
+          { step: 'STEP 03', name: 'Build Status Table', time: '12 min manual' },
+          { step: 'STEP 04', name: 'Email Dispatch Summary', time: '8 min manual' }
+        ],
+        auto: [
+          { step: 'AUTO 01', name: 'Paste Raw Field Notes', time: '10 sec' },
+          { step: 'AUTO 02', name: 'Auto-Tag Spec Flags', time: 'Instant local' },
+          { step: 'AUTO 03', name: 'Interactive Sign-Off', time: '4 min guided' },
+          { step: 'AUTO 04', name: '1-Click Brief Output', time: 'Instant' }
+        ]
+      }
+    };
+
+    const wfPreset = document.getElementById('wf-preset');
+    const wfToggle = document.getElementById('wf-toggle');
+    const wfNodesEl = document.getElementById('wf-nodes');
+    const wfStepsEl = document.getElementById('wf-steps');
+    const wfCycleEl = document.getElementById('wf-cycle');
+    let wfAutomated = false;
+
+    function renderWorkflow() {
+      if (!wfPreset || !wfNodesEl) return;
+      const item = wfData[wfPreset.value];
+      const list = wfAutomated ? item.auto : item.manual;
+      wfNodesEl.classList.toggle('automated', wfAutomated);
+      wfStepsEl.textContent = wfAutomated ? '1 Guided Flow' : '4 Manual';
+      wfCycleEl.textContent = wfAutomated ? item.autoTime : item.manualTime;
+      wfToggle.textContent = wfAutomated ? 'Reset to Manual Steps' : 'Collapse into Micro-App';
+      wfToggle.classList.toggle('active', wfAutomated);
+
+      wfNodesEl.innerHTML = list.map(n => `
+        <div class="wf-node">
+          <div class="wf-node-step">${n.step}</div>
+          <div class="wf-node-name">${n.name}</div>
+          <div class="wf-node-time">${n.time}</div>
+        </div>
+      `).join('');
+    }
+
+    if (wfPreset && wfToggle) {
+      wfPreset.addEventListener('change', renderWorkflow);
+      wfToggle.addEventListener('click', () => {
+        wfAutomated = !wfAutomated;
+        renderWorkflow();
+      });
+      renderWorkflow();
+    }
+
+    // Tab 3: Offline Travel Suite Toggle
+    const travelBtn = document.getElementById('travel-offline-btn');
+    const travelNet = document.getElementById('travel-net');
+    const travelReady = document.getElementById('travel-ready');
+    let airplaneMode = false;
+
+    if (travelBtn) {
+      travelBtn.addEventListener('click', () => {
+        airplaneMode = !airplaneMode;
+        travelBtn.classList.toggle('active', airplaneMode);
+        travelBtn.textContent = airplaneMode ? 'Restore Online View' : 'Simulate Airplane Mode';
+        travelNet.textContent = airplaneMode ? 'Airplane Mode (0 Bars)' : 'Online · Synced';
+        travelReady.textContent = airplaneMode ? '100% Operational Offline' : '100% Cached';
+      });
+    }
+  })();
+</script>
 <script src="js/main.js"></script>
 
 </body>
