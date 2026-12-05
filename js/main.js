@@ -171,7 +171,7 @@ const repoDescriptions = {
   "LLM-Tester": "Browser extension designed to discover locally running LLM endpoints and test chat functionality.",
   "Ai-Chat-Navigator": "Browser extension to view, search, and distill all your AI chat histories.",
   "tps-meter": "Super simple Chrome extension for real-time tokens-per-second measurement against local LLM endpoints.",
-  "Textify": "Browser extension to convert images from any webpage into ASCII art directly in your browser.",
+  "Textify": "Browser extension for experimenting with creative filters and transformations on webpage images.",
   "Web-Time-Machine": "Edge/Chromium browser extension providing a quick look at early eras of website design (CERN, AOL/Prodigy, Web 2.0).",
   "Sentinel-Plus": "Productivity and web utility extension.",
   "alphabets": "React Native / Expo application for exploring world writing systems.",

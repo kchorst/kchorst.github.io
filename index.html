@@ -1472,20 +1472,20 @@
     <div class="featured-project">
       <div class="featured-header">
         <h3>Textify</h3>
-        <span class="featured-badge">Canvas Optimization · Chrome Extension</span>
+        <span class="featured-badge">Creative Experiment · Browser Extension</span>
       </div>
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">
         <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify_latest.gif" alt="Textify app preview" loading="lazy" decoding="async">
       </picture>
-      <p>Chrome extension that converts webpage images into ASCII art in-place. Resolved Chrome extension storage quota bottlenecks by replacing raw pixel array persistence with canvas-based JPEG data-URL compression.</p>
+      <p>A browser extension for applying creative filters and transformations to images found on webpages. It began as an experiment and grew to offer more ways to explore an image.</p>
       <div class="featured-outcome">
-        <strong>Outcome:</strong> Achieved a 40–80× storage footprint reduction per image while preserving smooth in-page rendering.
+        <strong>Try:</strong> Explore styles such as ASCII, halftone, stipple, and single-line renderings.
       </div>
       <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
-          Offscreen HTML5 Canvas downsampling and JPEG serialization prior to `chrome.storage.local` writes, eliminating quota-exceeded failures on media-heavy pages.
+          A Manifest V3 extension lets users select webpage images, adjust transformations, and export results in supported formats. See the project README for installation and current release status.
         </div>
       </details>
       <div class="featured-link"><a href="https://github.com/kchorst/Textify">View project →</a></div>
@@ -1780,7 +1780,7 @@
   previewMotion.addEventListener('change', updateDemoPreviews);
   updateDemoPreviews();
 </script>
-<script src="js/main.js?v=portfolio-20261204-media"></script>
+<script src="js/main.js?v=portfolio-20261204-textify"></script>
 
 </body>
 </html>
