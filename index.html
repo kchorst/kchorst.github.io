@@ -1328,8 +1328,22 @@
       </div>
       <p>A three-app mobility suite combining <strong>TravelAgent</strong> (Windows offline trip planner powered by a local LLM and offline Wikipedia/Wikivoyage archives), <strong>VisaBrowser</strong> (passport-specific entry rules), and <strong>Travel-Prep</strong> (sourced country itineraries and logistics).</p>
       <div class="featured-outcome">
+        <strong>TravelAgent case study:</strong> From open-ended adventure ideas to an offline planning tool that combines a small local model with reference material and user guidance.
+      </div>
+      <div class="featured-outcome">
         <strong>Offline use:</strong> Availability depends on installed local models and downloaded reference data. Check current entry requirements with official sources.
       </div>
+      <details class="spec-drawer">
+        <summary>TravelAgent Case Study</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> I wanted inspiration for a trek beyond familiar options such as the Camino de Santiago, without needing to start with a fixed destination.<br>
+          <strong>Constraint:</strong> Offline use meant working with a small local model while balancing its suggestions with offline Wikipedia and Wikivoyage archives served by Kiwix.<br>
+          <strong>What I learned:</strong> In informal tests against trips I had planned or experienced, some itineraries included incorrect facts or locations, or missed ideas that seemed obvious from the request. These observations were not recorded as a measured error rate.<br>
+          <strong>Decision:</strong> I shifted the model toward coordinating the user's ideas with local reference results, and added fields for exact words and country or suggestion clarification. Later tests produced better results in my judgment, although results were not quantified.<br>
+          <strong>My role:</strong> I led product and program management, advocated for the end user, and provided the test platform. AI tools assisted with coding, testing, QA, and release management.<br>
+          <strong>Limitations:</strong> The model can still make mistakes; reference coverage depends on the installed archives. Check important travel information with current authoritative sources. See the <a href="https://github.com/kchorst/TravelAgent">project README</a> for setup and current scope.
+        </div>
+      </details>
       <details class="spec-drawer">
         <summary>VisaBrowser Case Study</summary>
         <div class="spec-drawer-body">
