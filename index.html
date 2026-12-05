@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kevin C. Horst — Business Systems Analyst, Local AI Tools, Workflow Automation, Chrome Extensions, and Offline Travel Software.">
+  <meta name="description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
   <link rel="canonical" href="https://kchorst.github.io/">
-  <meta property="og:title" content="Kevin C. Horst — Business Systems Analyst | Local AI, Workflow Automation & Offline Tools">
-  <meta property="og:description" content="Interactive demos and local-first software across Chrome extensions, local LLMs, workflow automation, and offline travel tools.">
+  <meta property="og:title" content="Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education">
+  <meta property="og:description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
   <meta property="og:url" content="https://kchorst.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Kevin C. Horst | Local AI &amp; Workflow Automation">
-  <meta name="twitter:description" content="Interactive demos and local-first software for AI, workflow automation, and offline tools.">
-  <title>Kevin C. Horst | Local AI &amp; Workflow Automation</title>
+  <meta name="twitter:title" content="Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education">
+  <meta name="twitter:description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
+  <title>Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education</title>
   <style>
     :root {
       --ink: #111118;
@@ -161,15 +161,23 @@
     }
 
     .hero-experience {
-      max-width: 620px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.75rem;
       color: var(--ink-mid);
       font-size: 0.95rem;
       line-height: 1.6;
       margin-bottom: 1.75rem;
     }
 
-    .hero-experience p + p { margin-top: 0.75rem; }
-    .hero-experience strong { color: var(--ink); }
+    .hero-experience p {
+      padding: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .hero-experience strong { display: block; color: var(--ink); margin-bottom: 0.35rem; }
 
     .hero-evidence-heading {
       font-size: 1.15rem;
@@ -1074,27 +1082,24 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">Local AI &amp; Workflow Automation</div>
+  <div class="hero-eyebrow">Practical problem-solving</div>
   <h1>Kevin C. Horst<br><em>Business Systems Analyst · Hardware Technician · Technical Educator</em></h1>
 
   <div class="open-badge">Open to work</div>
 
   <p class="hero-summary">
-    Based in the Tri-Cities, WA, I solve problems across hardware, technical learning, and business systems. I also lead AI-assisted software projects focused on practical tools.
+    Based in the Tri-Cities, WA, I solve problems across hardware, technical learning, and business systems. For my AI-assisted software projects, I set direction and make final decisions; AI coding partners help build and test the tools.
   </p>
 
   <div class="hero-ctas">
     <a href="#featured" class="btn btn-primary">Explore featured work</a>
-    <a href="workflow-multiplier.html" class="btn">Launch Micro-App Studio →</a>
-    <a href="https://github.com/kchorst" class="btn">GitHub</a>
-    <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
-    <a href="https://kchorst.com/services/" class="btn">AI Services (kchorst.com)</a>
+    <a href="mailto:catsoftravels@gmail.com" class="btn">Email me</a>
   </div>
 
   <div class="hero-experience">
     <p><strong>Hardware &amp; manufacturing:</strong> Hands-on experience in analysis, calibration, and repair of electronics, wood, and metal, using hand and power tools for cleaning, calibrating, aligning, rebuilding, and testing.</p>
     <p><strong>Technical learning:</strong> Experience developing documentation, training, and hands-on technical instruction. Interactive workshops and boot camps are a specialty. At Microsoft (1993–2000), I developed and delivered hands-on workshops and more than 100 System Builder Road Show events. The program was successful enough that Microsoft created a new group and hired some of my team.</p>
-    <p><strong>Analysis &amp; solutions:</strong> Experience translating needs into solutions at the United Nations, Microsoft Corporation, and various universities and colleges.</p>
+    <p><strong>Analysis &amp; solutions:</strong> Experience translating needs into solutions at the United Nations, Microsoft Corporation, and various universities and colleges. At ICAO, I helped replace a paper-based location-indicator process with a SharePoint system, reducing request turnaround from months to minutes.</p>
   </div>
 
   <h2 class="hero-evidence-heading">Hands-on hardware</h2>
@@ -1123,145 +1128,7 @@
     <span class="tag">Audio / MIDI</span>
   </div>
 
-  <!-- INTERACTIVE MISSION CONTROL STAGE -->
-  <div class="mc-stage" aria-label="Interactive Portfolio Sandbox">
-    <div class="mc-topbar">
-      <div class="mc-status">
-        <span class="mc-dot"></span>
-        <span>Interactive Sandbox · Zero Setup</span>
-      </div>
-      <div class="mc-tabs" role="tablist">
-        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
-        <button class="mc-tab" role="tab" aria-selected="false" data-tab="workflow">Workflow Multiplier</button>
-        <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
-      </div>
-    </div>
 
-    <!-- TAB 1: INFERENCE ACCELERATOR -->
-    <div class="mc-panel active" id="panel-inference">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">High-Throughput Inference Accelerator</div>
-          <div class="mc-panel-sub">Simulate routing routine work locally while reserving cloud seats for deep reasoning. Values are illustrative, not measured.</div>
-        </div>
-        <a href="inference-accelerator.html" class="mc-studio-link">Open Inference Simulator →</a>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Local Edge Share</div>
-          <div class="mc-metric-val" id="inf-local-pct">75%</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Avg Response Latency</div>
-          <div class="mc-metric-val green" id="inf-latency">45 ms</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Avg Rate / Request</div>
-          <div class="mc-metric-val" id="inf-tps">142 tok/s</div>
-        </div>
-      </div>
-      <div class="mc-control-box">
-        <div class="mc-slider-row">
-          <span>Task Complexity Mix (Drag to adjust workload)</span>
-          <span id="inf-slider-label">25% Deep Reasoning / 75% Routine</span>
-        </div>
-        <input type="range" min="5" max="90" value="25" class="mc-slider" id="inf-slider" aria-label="Task complexity slider">
-        <div class="stream-bar">
-          <div class="stream-local" id="inf-bar-local" style="width: 75%;"></div>
-          <div class="stream-cloud" id="inf-bar-cloud" style="width: 25%;"></div>
-        </div>
-        <div class="stream-legend">
-          <span>● Local Edge Node (gemma-3-4b / Zero Queue)</span>
-          <span>● Cloud Frontier API</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: WORKFLOW MULTIPLIER -->
-    <div class="mc-panel" id="panel-workflow">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">1-Click Workflow Multiplier</div>
-          <div class="mc-panel-sub">Compare a sample manual workflow with a proposed guided flow. Times are illustrative assumptions, not measured results; proposed actions are not implemented here.</div>
-        </div>
-        <a href="workflow-multiplier.html" class="mc-studio-link">Launch Micro-App Studio →</a>
-      </div>
-      <div class="wf-toolbar">
-        <select class="wf-select" id="wf-preset" aria-label="Select workflow scenario">
-          <option value="po">Scenario: Vendor PO &amp; Invoice Intake</option>
-          <option value="field">Scenario: Field Inspection &amp; Ops Summary</option>
-        </select>
-        <button class="wf-toggle-btn" id="wf-toggle" type="button">Show Proposed Flow</button>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Active Handoff Steps</div>
-          <div class="mc-metric-val" id="wf-steps">4 Manual</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Example Time / Batch</div>
-          <div class="mc-metric-val green" id="wf-cycle">42 min</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Scenario</div>
-          <div class="mc-metric-val">Concept</div>
-        </div>
-      </div>
-      <div class="wf-nodes" id="wf-nodes"></div>
-    </div>
-
-    <!-- TAB 3: OFFLINE TRAVEL SUITE -->
-    <div class="mc-panel" id="panel-travel">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
-          <div class="mc-panel-sub">Explore sample planning questions, then use the travel apps for destination information.</div>
-        </div>
-        <button class="wf-toggle-btn" id="travel-offline-btn" type="button" aria-pressed="false">Show Offline Preparation</button>
-      </div>
-      <p class="travel-note" id="travel-offline-note" aria-live="polite">Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.</p>
-      <div class="travel-controls">
-        <label for="travel-scenario">Sample scenario
-          <select class="wf-select" id="travel-scenario">
-            <option value="hop">Last-Minute Regional Hop</option>
-            <option value="field">Multi-Stop Field Assignment</option>
-            <option value="culture">Cultural Immersion</option>
-          </select>
-        </label>
-        <label for="travel-destination">Destination
-          <select class="wf-select" id="travel-destination">
-            <option value="JP">Japan</option>
-          </select>
-        </label>
-      </div>
-      <div class="travel-grid" aria-live="polite">
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">Entry logistics</span>
-          </div>
-          <p id="travel-entry">Check passport-specific entry requirements and any time-sensitive documents for Japan.</p>
-        </div>
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">Transit mobility</span>
-          </div>
-          <p id="travel-transit">Review arrival and onward transport options for Japan.</p>
-        </div>
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">Local etiquette</span>
-          </div>
-          <p id="travel-etiquette">Review local customs and conduct guidance for Japan.</p>
-        </div>
-      </div>
-      <div class="travel-links">
-        <a class="mc-studio-link" id="travel-visa-link" href="https://kchorst.github.io/VisaBrowser/#country=JP">Check Japan in VisaBrowser →</a>
-        <a class="mc-studio-link" href="https://kchorst.github.io/Travel-Prep/">Open Travel-Prep →</a>
-        <a class="mc-studio-link" href="https://github.com/kchorst/TravelAgent">TravelAgent on GitHub →</a>
-      </div>
-      <p class="travel-note" style="margin-top:0.75rem; margin-bottom:0;">Choose the destination in Travel-Prep. Links need connectivity unless the destination app and its data are already available offline.</p>
-    </div>
-  </div>
 </div>
 
 <!-- FEATURED PROJECTS -->
@@ -1425,7 +1292,7 @@
           A self-contained browser demo parses custom steps and calculates estimates from example assumptions. It does not measure time savings or connect to external systems.
         </div>
       </details>
-      <div class="featured-link"><a class="primary-action" href="workflow-multiplier.html">Launch Live Demo →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/workflow-multiplier.html">GitHub →</a></div>
+      <div class="featured-link"><a class="primary-action" href="workflow-multiplier.html">Try Workflow Concept →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/workflow-multiplier.html">GitHub →</a></div>
     </div>
 
     <div class="featured-project">
@@ -1511,6 +1378,149 @@
 
   <div style="margin-top: 2rem; text-align: center;">
     <a href="https://github.com/kchorst" class="btn">View all projects on GitHub</a>
+    <a href="#sandbox" class="btn">Explore interactive sandbox</a>
+  </div>
+</section>
+
+<!-- INTERACTIVE MISSION CONTROL STAGE -->
+<section id="sandbox">
+  <div class="mc-stage" aria-label="Interactive Portfolio Sandbox">
+    <div class="mc-topbar">
+      <div class="mc-status">
+        <span class="mc-dot"></span>
+        <span>Interactive Sandbox · Zero Setup</span>
+      </div>
+      <div class="mc-tabs" role="tablist">
+        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
+        <button class="mc-tab" role="tab" aria-selected="false" data-tab="workflow">Workflow Multiplier</button>
+        <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: INFERENCE ACCELERATOR -->
+    <div class="mc-panel active" id="panel-inference">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">High-Throughput Inference Accelerator</div>
+          <div class="mc-panel-sub">Simulate routing routine work locally while reserving cloud seats for deep reasoning. Values are illustrative, not measured.</div>
+        </div>
+        <a href="inference-accelerator.html" class="mc-studio-link">Open Inference Simulator →</a>
+      </div>
+      <div class="mc-metrics">
+        <div class="mc-metric">
+          <div class="mc-metric-label">Local Edge Share</div>
+          <div class="mc-metric-val" id="inf-local-pct">75%</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Avg Response Latency</div>
+          <div class="mc-metric-val green" id="inf-latency">45 ms</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Avg Rate / Request</div>
+          <div class="mc-metric-val" id="inf-tps">142 tok/s</div>
+        </div>
+      </div>
+      <div class="mc-control-box">
+        <div class="mc-slider-row">
+          <span>Task Complexity Mix (Drag to adjust workload)</span>
+          <span id="inf-slider-label">25% Deep Reasoning / 75% Routine</span>
+        </div>
+        <input type="range" min="5" max="90" value="25" class="mc-slider" id="inf-slider" aria-label="Task complexity slider">
+        <div class="stream-bar">
+          <div class="stream-local" id="inf-bar-local" style="width: 75%;"></div>
+          <div class="stream-cloud" id="inf-bar-cloud" style="width: 25%;"></div>
+        </div>
+        <div class="stream-legend">
+          <span>● Local Edge Node (gemma-3-4b / Zero Queue)</span>
+          <span>● Cloud Frontier API</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: WORKFLOW MULTIPLIER -->
+    <div class="mc-panel" id="panel-workflow">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">1-Click Workflow Multiplier</div>
+          <div class="mc-panel-sub">Compare a sample manual workflow with a proposed guided flow. Times are illustrative assumptions, not measured results; proposed actions are not implemented here.</div>
+        </div>
+        <a href="workflow-multiplier.html" class="mc-studio-link">Explore Workflow Concept →</a>
+      </div>
+      <div class="wf-toolbar">
+        <select class="wf-select" id="wf-preset" aria-label="Select workflow scenario">
+          <option value="po">Scenario: Vendor PO &amp; Invoice Intake</option>
+          <option value="field">Scenario: Field Inspection &amp; Ops Summary</option>
+        </select>
+        <button class="wf-toggle-btn" id="wf-toggle" type="button">Show Proposed Flow</button>
+      </div>
+      <div class="mc-metrics">
+        <div class="mc-metric">
+          <div class="mc-metric-label">Active Handoff Steps</div>
+          <div class="mc-metric-val" id="wf-steps">4 Manual</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Example Time / Batch</div>
+          <div class="mc-metric-val green" id="wf-cycle">42 min</div>
+        </div>
+        <div class="mc-metric">
+          <div class="mc-metric-label">Scenario</div>
+          <div class="mc-metric-val">Concept</div>
+        </div>
+      </div>
+      <div class="wf-nodes" id="wf-nodes"></div>
+    </div>
+
+    <!-- TAB 3: OFFLINE TRAVEL SUITE -->
+    <div class="mc-panel" id="panel-travel">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
+          <div class="mc-panel-sub">Explore sample planning questions, then use the travel apps for destination information.</div>
+        </div>
+        <button class="wf-toggle-btn" id="travel-offline-btn" type="button" aria-pressed="false">Show Offline Preparation</button>
+      </div>
+      <p class="travel-note" id="travel-offline-note" aria-live="polite">Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.</p>
+      <div class="travel-controls">
+        <label for="travel-scenario">Sample scenario
+          <select class="wf-select" id="travel-scenario">
+            <option value="hop">Last-Minute Regional Hop</option>
+            <option value="field">Multi-Stop Field Assignment</option>
+            <option value="culture">Cultural Immersion</option>
+          </select>
+        </label>
+        <label for="travel-destination">Destination
+          <select class="wf-select" id="travel-destination">
+            <option value="JP">Japan</option>
+          </select>
+        </label>
+      </div>
+      <div class="travel-grid" aria-live="polite">
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Entry logistics</span>
+          </div>
+          <p id="travel-entry">Check passport-specific entry requirements and any time-sensitive documents for Japan.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Transit mobility</span>
+          </div>
+          <p id="travel-transit">Review arrival and onward transport options for Japan.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Local etiquette</span>
+          </div>
+          <p id="travel-etiquette">Review local customs and conduct guidance for Japan.</p>
+        </div>
+      </div>
+      <div class="travel-links">
+        <a class="mc-studio-link" id="travel-visa-link" href="https://kchorst.github.io/VisaBrowser/#country=JP">Check Japan in VisaBrowser →</a>
+        <a class="mc-studio-link" href="https://kchorst.github.io/Travel-Prep/">Open Travel-Prep →</a>
+        <a class="mc-studio-link" href="https://github.com/kchorst/TravelAgent">TravelAgent on GitHub →</a>
+      </div>
+      <p class="travel-note" style="margin-top:0.75rem; margin-bottom:0;">Choose the destination in Travel-Prep. Links need connectivity unless the destination app and its data are already available offline.</p>
+    </div>
   </div>
 </section>
 
