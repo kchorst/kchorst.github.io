@@ -1403,8 +1403,11 @@
       <details class="spec-drawer">
         <summary>Case Study &amp; Architecture</summary>
         <div class="spec-drawer-body">
-          <strong>Problem:</strong> AI conversations are scattered across separate platform histories.<br>
+          <strong>Problem:</strong> My conversations, plans, and decisions were scattered across AI chat platforms, making them hard to find and revisit.<br>
           <strong>Approach:</strong> A Manifest V3 side panel uses platform-specific scrapers to index chat lists, deduplicate entries, and store them locally. It also offers transcript extraction and prompt injection for distillation workflows.<br>
+          <strong>Decision:</strong> Different clients exposed different page structures. My AI partner and I examined browser developer tools and page sources; when we could not work out a client's structure, I left it out of scope.<br>
+          <strong>Outcome:</strong> I find the tool useful for locating threads and topics and getting summaries that remind me of decisions and their reasoning. This is my personal experience, not a measured productivity claim.<br>
+          <strong>My role:</strong> I served as planner and sponsor, setting direction and making final decisions; my AI partner acted as lead developer.<br>
           <strong>Evidence:</strong> The <a href="https://github.com/kchorst/Ai-Chat-Navigator/blob/main/manifest.json">manifest</a> names the three supported platforms; the <a href="https://github.com/kchorst/Ai-Chat-Navigator#known-limitations">README</a> documents transcript support and limitations.<br>
           <strong>Limitations:</strong> Platform UI changes can break selectors. The project is source-available under the PolyForm Noncommercial license.
         </div>
