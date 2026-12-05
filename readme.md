@@ -5,6 +5,7 @@ Tri-Cities, WA · Open to roles and contract work
 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
 * **1-Click Workflow Multiplier Studio:** [Live Browser Demo](https://kchorst.github.io/workflow-multiplier.html)
+* **SOP-to-Interactive Wizard:** [Live Browser Demo](https://kchorst.github.io/sop-wizard.html)
 * **Release Dispatches:** [kchorst.com](https://kchorst.com) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
 ---

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
+  <link rel="canonical" href="https://kchorst.github.io/sop-wizard.html">
+  <meta property="og:title" content="SOP-to-Wizard Demo | Kevin C. Horst">
+  <meta property="og:description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
+  <meta property="og:url" content="https://kchorst.github.io/sop-wizard.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SOP-to-Wizard Demo | Kevin C. Horst">
+  <meta name="twitter:description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
+  <title>SOP-to-Wizard Demo | Kevin C. Horst</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f121d;
+      --panel: #161b2c;
+      --panel-2: #1e253b;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header strong { display: block; }
+    header span, .eyebrow, .hint, .step-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    a { color: var(--accent); }
+    main { max-width: 1220px; margin: auto; padding: 2rem 1.75rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    .intro { max-width: 760px; color: var(--muted); margin: 0 0 1.5rem; }
+    .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+    .panel {
+      min-width: 0;
+      padding: 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    h2 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+    p { margin: 0 0 1rem; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 340px;
+      resize: vertical;
+      padding: 0.9rem;
+      margin: 0.75rem 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: 0.9rem/1.5 'Courier New', monospace;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      background: #036c9b;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #075985; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: transparent; color: var(--accent); }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .message { min-height: 1.5em; margin: 0.6rem 0 0; color: #fbbf24; }
+    .flow { list-style: none; padding: 0; margin: 1rem 0; }
+    .flow li { margin-bottom: 0.6rem; }
+    .flow button {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      color: var(--ink);
+      border-color: var(--border);
+      overflow-wrap: anywhere;
+    }
+    .flow button[aria-current="step"] { border-color: var(--accent); }
+    .step-label { display: block; margin-bottom: 0.25rem; }
+    .decision, .reference {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+    .reference { margin-top: 1rem; }
+    .reference ul { margin: 0; padding-left: 1.25rem; }
+    .reference li + li { margin-top: 0.6rem; }
+    .reference strong { color: var(--accent); }
+    @media (max-width: 760px) {
+      header, main { padding-left: 1rem; padding-right: 1rem; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>SOP-to-Interactive Wizard</strong>
+    <span>Guided decisions · Local browser demo · No API keys</span>
+  </div>
+  <a href="index.html">← Back to portfolio</a>
+</header>
+
+<main>
+  <div class="eyebrow">ZERO-TRAINING UX · INTERACTIVE DEMO</div>
+  <h1>Turn decision notes into a guided flow.</h1>
+  <p class="intro">Try the preloaded sample or edit the notes. This local demo recognizes question lines followed by Yes and No actions; it does not interpret arbitrary prose or verify procedures.</p>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">1. Decision notes</h2>
+      <label class="hint" for="notes">For each step, write a question ending in ? followed by separate Yes: and No: action lines. Separate steps with a blank line.</label>
+      <textarea id="notes" spellcheck="false">Is the customer request complete?
+Yes: Record the request and proceed to assignment.
+No: Ask the customer for the missing details.
+
+Is an owner assigned?
+Yes: Send the request to the assigned owner.
+No: Route the request to the team queue.
+
+Has the customer received an acknowledgment?
+Yes: Record the acknowledgment in the handoff.
+No: Send an acknowledgment before closing the handoff.</textarea>
+      <button id="convert" type="button">Build guided wizard →</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="wizard-heading">
+      <h2 id="wizard-heading">2. Interactive decision flow</h2>
+      <p class="hint">Answer each question in order. Select a completed step to revisit it; later answers will be cleared if you change it.</p>
+      <ol class="flow" id="flow" aria-label="Decision steps"></ol>
+      <div class="decision" id="decision" aria-live="polite"></div>
+      <div class="reference">
+        <h3>Quick-reference card</h3>
+        <p class="hint">Your selected actions appear here as you go.</p>
+        <ul id="reference"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  (function () {
+    const notes = document.getElementById('notes');
+    const message = document.getElementById('message');
+    const flow = document.getElementById('flow');
+    const decision = document.getElementById('decision');
+    const reference = document.getElementById('reference');
+    let steps = [];
+    let answers = [];
+    let current = 0;
+
+    function parseNotes(text) {
+      const blocks = text.trim().split(/\n\s*\n/);
+      if (!text.trim()) throw new Error('Add at least one decision before building the wizard.');
+      return blocks.map((block, index) => {
+        const lines = block.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        const question = lines[0];
+        if (lines.length !== 3 || !question.endsWith('?')) {
+          throw new Error(`Step ${index + 1} needs a question ending in ? and separate Yes: and No: lines.`);
+        }
+        const actions = {};
+        lines.slice(1).forEach(line => {
+          const match = /^(yes|no)\s*:\s*(.+)$/i.exec(line);
+          if (!match || actions[match[1].toLowerCase()]) {
+            throw new Error(`Step ${index + 1} needs one non-empty Yes: action and one non-empty No: action.`);
+          }
+          actions[match[1].toLowerCase()] = match[2].trim();
+        });
+        if (!actions.yes || !actions.no) {
+          throw new Error(`Step ${index + 1} needs one non-empty Yes: action and one non-empty No: action.`);
+        }
+        return { question, yes: actions.yes, no: actions.no };
+      });
+    }
+
+    function render() {
+      flow.replaceChildren();
+      steps.forEach((step, index) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        const label = document.createElement('span');
+        button.type = 'button';
+        button.disabled = index > answers.length;
+        if (index === current) button.setAttribute('aria-current', 'step');
+        label.className = 'step-label';
+        label.textContent = `STEP ${index + 1}${answers[index] ? ' · ' + answers[index].toUpperCase() : ''}`;
+        button.append(label, document.createTextNode(step.question));
+        button.addEventListener('click', () => { current = index; render(); });
+        item.append(button);
+        flow.append(item);
+      });
+
+      decision.replaceChildren();
+      const heading = document.createElement('h3');
+      if (current === steps.length) {
+        heading.textContent = 'Flow complete';
+        const text = document.createElement('p');
+        text.textContent = 'Review the selected actions below or revisit a step.';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'secondary';
+        reset.textContent = 'Start over';
+        reset.addEventListener('click', () => { answers = []; current = 0; render(); });
+        decision.append(heading, text, reset);
+      } else {
+        heading.textContent = steps[current].question;
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        ['yes', 'no'].forEach(answer => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = answer === 'no' ? 'secondary' : '';
+          button.textContent = answer === 'yes' ? 'Yes' : 'No';
+          button.addEventListener('click', () => {
+            if (answers[current] !== answer) answers = answers.slice(0, current);
+            answers[current] = answer;
+            current += 1;
+            render();
+          });
+          actions.append(button);
+        });
+        decision.append(heading, actions);
+      }
+
+      reference.replaceChildren();
+      if (!answers.length) {
+        const item = document.createElement('li');
+        item.textContent = 'Answer the first question to see its action.';
+        reference.append(item);
+      }
+      answers.forEach((answer, index) => {
+        const item = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = `Step ${index + 1} · ${answer.toUpperCase()}: `;
+        item.append(label, document.createTextNode(steps[index][answer]));
+        reference.append(item);
+      });
+    }
+
+    function convert() {
+      let parsed;
+      try {
+        parsed = parseNotes(notes.value);
+      } catch (error) {
+        message.textContent = `${error.message} The previous wizard has not changed.`;
+        return;
+      }
+      steps = parsed;
+      answers = [];
+      current = 0;
+      message.textContent = `${steps.length} decision${steps.length === 1 ? '' : 's'} ready.`;
+      render();
+    }
+
+    document.getElementById('convert').addEventListener('click', convert);
+    convert();
+  })();
+</script>
+</body>
+</html>
