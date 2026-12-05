@@ -627,6 +627,42 @@
     }
 
     /* FEATURED PROJECTS */
+    .labs-projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+      gap: 1.5rem;
+    }
+
+    .labs-preview {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      background: #111827;
+      margin-bottom: 1rem;
+    }
+
+    .labs-preview img {
+      position: absolute;
+      top: -6%;
+      left: 50%;
+      width: 180%;
+      max-width: none;
+      height: auto;
+      transform: translateX(-50%);
+    }
+
+    .labs-project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .labs-project-links .btn {
+      min-height: 44px;
+    }
+
     .featured-projects {
       display: grid;
       grid-template-columns: 1fr;
@@ -1238,6 +1274,31 @@
   <div class="section-title">Work I'm proud of</div>
 
   <div class="featured-projects">
+
+    <div class="labs-projects">
+      <article class="featured-project" id="four-guesses">
+        <div class="featured-header"><h3>Four Guesses</h3></div>
+        <a class="labs-preview" href="media/four-guesses.jpg" aria-label="Enlarge the Four Guesses screenshot">
+          <img src="media/four-guesses.jpg" width="1363" height="936" alt="The Four Guesses example asks who’s knocking, with four answers and a button to reveal more clues." loading="lazy" decoding="async">
+        </a>
+        <p>You hear a knock at your front door. Use a few clues to guess who’s there and see how people and AI can draw different conclusions from ordinary details.</p>
+        <div class="labs-project-links">
+          <a class="btn btn-primary" href="https://labs.kchorst.com/">Play Four Guesses</a>
+          <a class="btn" href="https://github.com/kchorst/labs#try-the-tools" aria-label="Four Guesses source on GitHub">Source on GitHub</a>
+        </div>
+      </article>
+      <article class="featured-project" id="online-id-check">
+        <div class="featured-header"><h3>Online ID Check</h3></div>
+        <a class="labs-preview" href="media/online-id-check.jpg" aria-label="Enlarge the Online ID Check screenshot">
+          <img src="media/online-id-check.jpg" width="1363" height="936" alt="The Online ID Check shows two suggested searches for a fictional username." loading="lazy" decoding="async">
+        </a>
+        <p>Try a fictional example, then prepare searches for places an old username or email might still appear. You choose which searches to open and decide what the results mean.</p>
+        <div class="labs-project-links">
+          <a class="btn btn-primary" href="https://labs.kchorst.com/self-check/">Open Online ID Check</a>
+          <a class="btn" href="https://github.com/kchorst/labs/tree/main/self-check" aria-label="Online ID Check source on GitHub">Source on GitHub</a>
+        </div>
+      </article>
+    </div>
 
     <div class="featured-project">
       <div class="featured-header">

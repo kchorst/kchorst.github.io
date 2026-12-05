@@ -16,6 +16,8 @@ The portfolio home page introduces two related demos in plain language so visito
 - **[Four Guesses](https://labs.kchorst.com/)** uses a short deduction game to show what people and AI can infer from everyday details. The results suggest a practical privacy step and link to the check.
 - **[Online ID Check](https://labs.kchorst.com/self-check/)** uses a fictional example to show how it prepares suggested searches. Visitors review the exact terms, decide which searches to open, and jump to a copyable or printable follow-up checklist after suggestions appear.
 
+The featured project cards include clickable screenshots of the fictional examples, along with links to the live tools and their GitHub source. [Four Guesses card](https://kchorst.github.io/#four-guesses) · [Online ID Check card](https://kchorst.github.io/#online-id-check).
+
 See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-leave) for the visitor flow, source, and local verification steps.
 
 ## Core Suites & Tools
