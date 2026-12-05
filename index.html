@@ -1375,8 +1375,10 @@
       <details class="spec-drawer">
         <summary>Case Study &amp; Architecture</summary>
         <div class="spec-drawer-body">
-          <strong>Problem:</strong> Comparing local model settings and grounded responses can require coordinating several tools.<br>
+          <strong>Problem:</strong> I wanted a quick, convenient way to find out whether a local model would load and run usefully on my laptop without a GPU.<br>
           <strong>Approach:</strong> A Python desktop interface connects to local inference backends, runs parameter sweeps, and uses offline BM25 retrieval to supply document context.<br>
+          <strong>Findings:</strong> In informal comparisons on my laptop, smaller models were more responsive, at around 20 tokens per second, but less accurate in a domain I know well. Very large models were more accurate in my judgment, but used more RAM and ran at roughly 5–7 tokens per second. These are approximate personal observations, not benchmark results.<br>
+          <strong>My role:</strong> I created the idea and overall design, advocated for the target user, directed documentation and development, performed final testing, and made final decisions. An AI partner drafted specifications, recommended technologies, planned and wrote code, and assisted with testing.<br>
           <strong>Evidence:</strong> The <a href="https://github.com/kchorst/LLM-Parametizer/blob/main/llm_parametizer/core/tuning.py">default tuning grid</a> includes temperature, top-p, top-k, and repeat penalty.<br>
           <strong>Limitations:</strong> A compatible backend and model are needed; model downloads require network access. The project is source-available under the PolyForm Noncommercial license.
         </div>
