@@ -570,19 +570,38 @@
       color: #ffffff;
     }
 
-    .travel-pill {
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(74, 222, 128, 0.16);
-      color: #4ade80;
-    }
-
     .travel-item p {
       font-size: 12px;
       color: #a8b2cc;
       line-height: 1.5;
+    }
+
+    .travel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .travel-controls label {
+      display: grid;
+      gap: 0.3rem;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .travel-note {
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .travel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
     }
 
     /* SECTIONS */
@@ -1153,47 +1172,51 @@
       <div class="mc-panel-header">
         <div>
           <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
-          <div class="mc-panel-sub">Three purpose-built offline tools for route intelligence, passport rules, and destination readiness without live connectivity.</div>
+          <div class="mc-panel-sub">Explore sample planning questions, then use the travel apps for destination information.</div>
         </div>
-        <button class="wf-toggle-btn" id="travel-offline-btn" type="button">Simulate Airplane Mode</button>
+        <button class="wf-toggle-btn" id="travel-offline-btn" type="button" aria-pressed="false">Show Offline Preparation</button>
       </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Network Status</div>
-          <div class="mc-metric-val green" id="travel-net">Online · Synced</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Local Data Readiness</div>
-          <div class="mc-metric-val green" id="travel-ready">100% Cached</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">External API Dependency</div>
-          <div class="mc-metric-val">None</div>
-        </div>
+      <p class="travel-note" id="travel-offline-note" aria-live="polite">Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.</p>
+      <div class="travel-controls">
+        <label for="travel-scenario">Sample scenario
+          <select class="wf-select" id="travel-scenario">
+            <option value="hop">Last-Minute Regional Hop</option>
+            <option value="field">Multi-Stop Field Assignment</option>
+            <option value="culture">Cultural Immersion</option>
+          </select>
+        </label>
+        <label for="travel-destination">Destination
+          <select class="wf-select" id="travel-destination">
+            <option value="JP">Japan</option>
+          </select>
+        </label>
       </div>
-      <div class="travel-grid">
+      <div class="travel-grid" aria-live="polite">
         <div class="travel-item">
           <div class="travel-item-head">
-            <span class="travel-item-title">TravelAgent</span>
-            <span class="travel-pill" id="pill-1">Local LLM + Kiwix</span>
+            <span class="travel-item-title">Entry logistics</span>
           </div>
-          <p>Windows offline trip planner combining a local language model, offline Wikipedia/Wikivoyage route checks, and printable maps.</p>
-        </div>
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">VisaBrowser</span>
-            <span class="travel-pill" id="pill-2">Offline Rules</span>
-          </div>
-          <p>Mobile-friendly visa and entry-requirements browser delivering passport-specific destination guidance offline.</p>
+          <p id="travel-entry">Check passport-specific entry requirements and any time-sensitive documents for Japan.</p>
         </div>
         <div class="travel-item">
           <div class="travel-item-head">
-            <span class="travel-item-title">Travel-Prep</span>
-            <span class="travel-pill" id="pill-3">Country Profiles</span>
+            <span class="travel-item-title">Transit mobility</span>
           </div>
-          <p>Offline-capable travel reference and trip planner with sourced destination profiles, logistics, and country itineraries.</p>
+          <p id="travel-transit">Review arrival and onward transport options for Japan.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Local etiquette</span>
+          </div>
+          <p id="travel-etiquette">Review local customs and conduct guidance for Japan.</p>
         </div>
       </div>
+      <div class="travel-links">
+        <a class="mc-studio-link" id="travel-visa-link" href="https://kchorst.github.io/VisaBrowser/#country=JP">Check Japan in VisaBrowser →</a>
+        <a class="mc-studio-link" href="https://kchorst.github.io/Travel-Prep/">Open Travel-Prep →</a>
+        <a class="mc-studio-link" href="https://github.com/kchorst/TravelAgent">TravelAgent on GitHub →</a>
+      </div>
+      <p class="travel-note" style="margin-top:0.75rem; margin-bottom:0;">Choose the destination in Travel-Prep. Links need connectivity unless the destination app and its data are already available offline.</p>
     </div>
   </div>
 </div>
@@ -1674,19 +1697,57 @@
       renderWorkflow();
     }
 
-    // Tab 3: Offline Travel Suite Toggle
+    // Tab 3: Travel planning illustration
+    const travelScenarios = {
+      hop: {
+        destinations: [['JP', 'Japan']],
+        entry: 'Check passport-specific entry requirements and any time-sensitive documents for',
+        transit: 'Review arrival and onward transport options for',
+        etiquette: 'Review local customs and conduct guidance for'
+      },
+      field: {
+        destinations: [['JP', 'Japan'], ['PT', 'Portugal']],
+        entry: 'Compare entry requirements for each traveler and stop, starting with',
+        transit: 'Check connections, local mobility, and equipment transport for',
+        etiquette: 'Review local conduct and site-access guidance for'
+      },
+      culture: {
+        destinations: [['PT', 'Portugal']],
+        entry: 'Check entry requirements and the intended length of stay for',
+        transit: 'Research local transport options for',
+        etiquette: 'Explore local customs and visitor guidance for'
+      }
+    };
+    const travelScenario = document.getElementById('travel-scenario');
+    const travelDestination = document.getElementById('travel-destination');
+    const travelVisaLink = document.getElementById('travel-visa-link');
     const travelBtn = document.getElementById('travel-offline-btn');
-    const travelNet = document.getElementById('travel-net');
-    const travelReady = document.getElementById('travel-ready');
-    let airplaneMode = false;
+    const travelNote = document.getElementById('travel-offline-note');
 
-    if (travelBtn) {
+    function renderTravelDestination() {
+      const scenario = travelScenarios[travelScenario.value];
+      const name = travelDestination.selectedOptions[0].textContent;
+      ['entry', 'transit', 'etiquette'].forEach(topic => {
+        document.getElementById('travel-' + topic).textContent = scenario[topic] + ' ' + name + '.';
+      });
+      travelVisaLink.href = 'https://kchorst.github.io/VisaBrowser/#country=' + travelDestination.value;
+      travelVisaLink.textContent = 'Check ' + name + ' in VisaBrowser →';
+    }
+
+    if (travelScenario && travelDestination && travelVisaLink && travelBtn && travelNote) {
+      travelScenario.addEventListener('change', () => {
+        travelDestination.replaceChildren(...travelScenarios[travelScenario.value].destinations.map(([code, name]) => new Option(name, code)));
+        renderTravelDestination();
+      });
+      travelDestination.addEventListener('change', renderTravelDestination);
       travelBtn.addEventListener('click', () => {
-        airplaneMode = !airplaneMode;
-        travelBtn.classList.toggle('active', airplaneMode);
-        travelBtn.textContent = airplaneMode ? 'Restore Online View' : 'Simulate Airplane Mode';
-        travelNet.textContent = airplaneMode ? 'Airplane Mode (0 Bars)' : 'Online · Synced';
-        travelReady.textContent = airplaneMode ? '100% Operational Offline' : '100% Cached';
+        const showing = travelBtn.getAttribute('aria-pressed') !== 'true';
+        travelBtn.setAttribute('aria-pressed', String(showing));
+        travelBtn.classList.toggle('active', showing);
+        travelBtn.textContent = showing ? 'Hide Offline Preparation' : 'Show Offline Preparation';
+        travelNote.textContent = showing
+          ? 'Illustration only: this does not disconnect your device or test caches. While online, use Save offline in VisaBrowser and Travel-Prep and wait for completion; TravelAgent requires configured local models and reference data. Check current rules with official sources.'
+          : 'Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.';
       });
     }
   })();

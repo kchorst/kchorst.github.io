@@ -16,5 +16,5 @@ Tri-Cities, WA · Open to roles and contract work
 * **Workflow & Zero-Training Micro-Apps:** Self-guiding browser tools that collapse multi-step operational handoffs with zero training overhead — [kchorst.github.io/workflow-multiplier.html](https://kchorst.github.io/workflow-multiplier.html)
 * **Local LLM & Inference Utilities:** `LLM-Parametizer`, `LLM-Tester`, `LLM-Radar`, `tps-meter`
 * **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
-* **Offline Travel & Field Suite:** `TravelAgent`, `VisaBrowser`, `Travel-Prep`
+* **Offline Travel & Field Suite:** [TravelAgent](https://github.com/kchorst/TravelAgent), [VisaBrowser](https://kchorst.github.io/VisaBrowser/), and [Travel-Prep](https://kchorst.github.io/Travel-Prep/). Offline use requires prior setup or cached data; confirm current travel requirements with official sources.
 * **Language, Audio & MIDI Apps:** `alphabets`, `kanji`, `kanji-web`, `mylangapp`, `mylangapp-web`, `SLPR-The-Sleep-App`, `audio-prep-suite`, `YouTubeMovieToolkit`, `MIDI-Performer`
