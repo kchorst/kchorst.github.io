@@ -23,10 +23,10 @@ I solve problems across hardware, technical learning, and business systems. For 
 
 ## Labs on the portfolio
 
-The portfolio home page introduces two related demos in plain language so visitors know what they’re opening, especially on a phone. Each has a direct link for visitors who want to start there.
+The portfolio home page introduces two related demos in plain language so visitors know what they’re opening, especially on a phone. Each has a direct link for visitors who want to start there. The invitation near the top describes the game’s opening scene and what the check produces. The [WordPress homepage](https://kchorst.com/) uses the same setup and tool names, and its links open in the same tab so Back works from either tool.
 
 - **[Four Guesses](https://labs.kchorst.com/)** uses a short deduction game to show what people and AI can infer from everyday details. The results suggest a practical privacy step and link to the check.
-- **[Online ID Check](https://labs.kchorst.com/self-check/)** uses a fictional example to show how it prepares suggested searches. Visitors review the exact terms, decide which searches to open, and use a follow-up checklist if they find something.
+- **[Online ID Check](https://labs.kchorst.com/self-check/)** uses a fictional example to show how it prepares suggested searches. Visitors review the exact terms, decide which searches to open, and jump to a copyable or printable follow-up checklist after suggestions appear.
 
 See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-leave) for the visitor flow, source, and local verification steps.
 
