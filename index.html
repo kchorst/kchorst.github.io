@@ -1369,6 +1369,15 @@
         <strong>Offline use:</strong> Availability depends on installed local models and downloaded reference data. Check current entry requirements with official sources.
       </div>
       <details class="spec-drawer">
+        <summary>VisaBrowser Case Study</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> Travelers with different passports need to compare entry requirements and recognize uncertain rules.<br>
+          <strong>Approach:</strong> A mobile-first browser app compares individual or group requirements, flags cases needing confirmation, and offers a downloadable offline data pack.<br>
+          <strong>Evidence:</strong> The November 2026 <a href="https://github.com/kchorst/VisaBrowser/blob/main/docs/verification/P2-CLOSEOUT-2026-11-21.md">P2 screening closeout</a> records dispositions for 5,871 flagged passport–destination pairs. Screening is not complete verification, and the closeout notes that its findings were pending implementation.<br>
+          <strong>Limitation:</strong> Rules and offline data can become outdated; confirm requirements with the relevant authorities before travel.
+        </div>
+      </details>
+      <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
           Local inference paired with indexed offline wiki archives (Kiwix/Wikivoyage) in TravelAgent; lightweight client-side JSON/PWA caching in VisaBrowser and Travel-Prep for instant mobile lookup in low-connectivity environments.
@@ -1379,18 +1388,43 @@
 
     <div class="featured-project">
       <div class="featured-header">
+        <h3>LLM-Parametizer</h3>
+        <span class="featured-badge">Local AI · Model Evaluation</span>
+      </div>
+      <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM-Parametizer.png" alt="LLM-Parametizer app preview" loading="lazy" decoding="async">
+      <p>A desktop interface for running, tuning, and evaluating local language models, with optional document grounding.</p>
+      <div class="featured-outcome">
+        <strong>Verified scope:</strong> The default tuning grid covers four sampling parameters. Model quality and speed depend on the model, settings, and hardware.
+      </div>
+      <details class="spec-drawer">
+        <summary>Case Study &amp; Architecture</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> Comparing local model settings and grounded responses can require coordinating several tools.<br>
+          <strong>Approach:</strong> A Python desktop interface connects to local inference backends, runs parameter sweeps, and uses offline BM25 retrieval to supply document context.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/LLM-Parametizer/blob/main/llm_parametizer/core/tuning.py">default tuning grid</a> includes temperature, top-p, top-k, and repeat penalty.<br>
+          <strong>Limitations:</strong> A compatible backend and model are needed; model downloads require network access. The project is source-available under the PolyForm Noncommercial license.
+        </div>
+      </details>
+      <div class="featured-link"><a href="https://github.com/kchorst/LLM-Parametizer">View project →</a></div>
+    </div>
+
+    <div class="featured-project">
+      <div class="featured-header">
         <h3>AI Chat Navigator</h3>
         <span class="featured-badge">Manifest V3 · Knowledge Workflow</span>
       </div>
       <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png" alt="AI Chat Navigator app preview" loading="lazy" decoding="async">
-      <p>Chrome side-panel extension that captures, merges, and organizes conversation history across Claude, Gemini, and Perplexity—featuring merge-on-save local caching, new-tab prompt prefill, and two-tier Chat Distillation.</p>
+      <p>A Chrome side panel for finding conversations across Claude, Gemini, and Perplexity, with transcript and distillation tools on supported platforms.</p>
       <div class="featured-outcome">
-        <strong>Outcome:</strong> Unified, zero-cost local knowledge index across multiple AI platforms without cloud lock-in or manual copy-pasting.
+        <strong>Verified scope:</strong> The extension targets three platforms; transcript extraction supports Claude and Gemini, not Perplexity.
       </div>
       <details class="spec-drawer">
-        <summary>Architecture &amp; Specs</summary>
+        <summary>Case Study &amp; Architecture</summary>
         <div class="spec-drawer-body">
-          Manifest V3 side-panel architecture with platform-specific DOM scrapers, deterministic merge-on-save deduplication in local storage, and structured distillation templates.
+          <strong>Problem:</strong> AI conversations are scattered across separate platform histories.<br>
+          <strong>Approach:</strong> A Manifest V3 side panel uses platform-specific scrapers to index chat lists, deduplicate entries, and store them locally. It also offers transcript extraction and prompt injection for distillation workflows.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/Ai-Chat-Navigator/blob/main/manifest.json">manifest</a> names the three supported platforms; the <a href="https://github.com/kchorst/Ai-Chat-Navigator#known-limitations">README</a> documents transcript support and limitations.<br>
+          <strong>Limitations:</strong> Platform UI changes can break selectors. The project is source-available under the PolyForm Noncommercial license.
         </div>
       </details>
       <div class="featured-link"><a href="https://github.com/kchorst/Ai-Chat-Navigator">View project →</a></div>
