@@ -7,7 +7,7 @@ Tri-Cities, WA · Open to roles and contract work
 * **1-Click Workflow Multiplier Studio:** [Live Browser Demo](https://kchorst.github.io/workflow-multiplier.html)
 * **SOP-to-Interactive Wizard:** [Live Browser Demo](https://kchorst.github.io/sop-wizard.html)
 * **Inference Accelerator:** [Live Browser Simulator](https://kchorst.github.io/inference-accelerator.html)
-* **Release Dispatches:** [kchorst.com](https://kchorst.com) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
+* **AI Services:** [kchorst.com/services](https://kchorst.com/services/) · **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
 ---
 
