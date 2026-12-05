@@ -70,7 +70,7 @@ const repoCategories = {
 const repoImages = {
   'VisaBrowser': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/VisaBrowser.jpg',
   'Travel-Prep': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Travel-Prep.jpg',
-  'TravelAgent': 'media/travelagent-preview.jpg',
+  'TravelAgent': 'media/travelagent-maui-preview.png',
   'alphabets': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Alphabets%201.png',
   'kanji': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/kanji1.png',
   'kanji-web': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/kanji1.png',
@@ -212,7 +212,7 @@ function renderRepoCard(repo) {
     var stillImage = repo.name === 'Textify'
       ? '<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">'
       : '';
-    var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent start screen with local services not connected' : displayName + ' preview';
+    var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match' : displayName + ' preview';
     imageHtml = '<div class="repo-image"><picture>' + stillImage + '<img src="' + imageUrl + '" alt="' + escapeHtml(imageAlt) + '" loading="lazy" /></picture></div>';
   }
   
