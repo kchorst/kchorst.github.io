@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <link rel="canonical" href="https://kchorst.github.io/inference-accelerator.html">
+  <meta property="og:title" content="Inference Accelerator Simulator | Kevin C. Horst">
+  <meta property="og:description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <meta property="og:url" content="https://kchorst.github.io/inference-accelerator.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Inference Accelerator Simulator | Kevin C. Horst">
+  <meta name="twitter:description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <title>Inference Accelerator Simulator | Kevin C. Horst</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f121d;
+      --panel: #161b2c;
+      --panel-2: #1e253b;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --border: rgba(148, 163, 184, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header strong { display: block; }
+    header span, .eyebrow, .hint, .metric-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    a { color: var(--cyan); }
+    main { max-width: 1150px; margin: auto; padding: 2rem 1.75rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    h2 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+    h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    p { margin: 0 0 1rem; }
+    .intro { max-width: 800px; color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+    .panel {
+      padding: 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    label { display: block; font-weight: 600; margin: 1.1rem 0 0.4rem; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: inherit;
+    }
+    input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .message { min-height: 1.5em; margin: 0.6rem 0 0; color: var(--amber); }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .metric, .stream {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+    .metric-value { display: block; margin-top: 0.3rem; font-size: 1.35rem; font-weight: 700; }
+    .track { display: flex; height: 12px; overflow: hidden; border-radius: 999px; background: var(--panel-2); margin: 1rem 0; }
+    .track-local { background: var(--cyan); transition: width 0.25s ease; }
+    .track-cloud { background: var(--amber); transition: width 0.25s ease; }
+    .streams { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .stream { border-left: 4px solid var(--cyan); }
+    .stream.cloud { border-left-color: var(--amber); }
+    .stream p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    details { margin-top: 1.25rem; color: var(--muted); }
+    summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+    .links { margin-top: 1.5rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      header, main { padding-left: 1rem; padding-right: 1rem; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .metrics { grid-template-columns: 1fr; }
+      .streams { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track-local, .track-cloud { transition: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>Inference Accelerator Simulator</strong>
+    <span>Local browser demo · No API keys</span>
+  </div>
+  <a href="index.html">← Back to portfolio</a>
+</header>
+
+<main>
+  <div class="eyebrow">LOCAL AI · INTERACTIVE SIMULATION</div>
+  <h1>Explore a local-and-cloud workload split.</h1>
+  <p class="intro">Adjust a sample batch and complexity mix to see how routing could distribute work. This is a calculator, not a benchmark: it does not connect to models, send tasks, or measure actual performance.</p>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">1. Configure the sample</h2>
+      <p class="hint">The slider sets the target share sent to a hypothetical cloud model. The remainder is assigned to local execution.</p>
+      <label for="complexity">Cloud / deep-reasoning share: <output id="mix" for="complexity">25%</output></label>
+      <input id="complexity" type="range" min="0" max="100" value="25">
+      <label for="batch">Tasks in the batch</label>
+      <input id="batch" type="number" min="1" max="10000" step="1" value="100" inputmode="numeric" aria-describedby="batch-hint message">
+      <p id="batch-hint" class="hint">Enter a whole number from 1 to 10,000.</p>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <details>
+        <summary>Sample assumptions</summary>
+        <p>Local: 22 ms response latency and 165 tokens/s per request. Cloud: 115 ms and 72 tokens/s per request. These are illustrative inputs, not measured results; actual hardware, network, model, and workload will differ.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <h2 id="results-heading">2. Routing preview</h2>
+      <div id="results" aria-live="polite">
+        <div class="metrics">
+          <div class="metric"><span class="metric-label">Local tasks</span><strong class="metric-value" id="local-count"></strong></div>
+          <div class="metric"><span class="metric-label">Cloud tasks</span><strong class="metric-value" id="cloud-count"></strong></div>
+          <div class="metric"><span class="metric-label">Sample average latency</span><strong class="metric-value" id="latency"></strong></div>
+          <div class="metric"><span class="metric-label">Sample average per-request rate</span><strong class="metric-value" id="rate"></strong></div>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div class="track-local" id="local-track"></div>
+          <div class="track-cloud" id="cloud-track"></div>
+        </div>
+        <div class="streams">
+          <div class="stream">
+            <h3>Local edge</h3>
+            <p id="local-detail"></p>
+            <p>Sample: 22 ms · 165 tokens/s per request</p>
+          </div>
+          <div class="stream cloud">
+            <h3>Cloud frontier</h3>
+            <p id="cloud-detail"></p>
+            <p>Sample: 115 ms · 72 tokens/s per request</p>
+          </div>
+        </div>
+        <details>
+          <summary>How the estimate works</summary>
+          <p>Cloud tasks are the rounded batch size multiplied by the target cloud share. Local tasks are the remainder. Latency and per-request token rate are task-weighted averages of the sample values. They are not aggregate throughput or total batch completion time and do not model queueing or concurrency.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <p class="links">Related tools: <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> · <a href="https://github.com/kchorst/tps-meter">tps-meter</a> · <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> · <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a></p>
+</main>
+
+<script>
+  (function () {
+    const complexity = document.getElementById('complexity');
+    const batch = document.getElementById('batch');
+    const mix = document.getElementById('mix');
+    const message = document.getElementById('message');
+    const results = document.getElementById('results');
+
+    function update() {
+      const cloudShare = Number(complexity.value);
+      const total = Number(batch.value);
+      mix.textContent = cloudShare + '%';
+      if (!batch.value || !Number.isInteger(total) || total < 1 || total > 10000) {
+        message.textContent = 'Enter a whole number of tasks from 1 to 10,000.';
+        results.hidden = true;
+        return;
+      }
+
+      const cloud = Math.round(total * cloudShare / 100);
+      const local = total - cloud;
+      const actualCloudShare = cloud / total * 100;
+      const latency = (local * 22 + cloud * 115) / total;
+      const rate = (local * 165 + cloud * 72) / total;
+      message.textContent = '';
+      results.hidden = false;
+      document.getElementById('local-count').textContent = local.toLocaleString();
+      document.getElementById('cloud-count').textContent = cloud.toLocaleString();
+      document.getElementById('latency').textContent = latency.toFixed(1) + ' ms';
+      document.getElementById('rate').textContent = rate.toFixed(1) + ' tok/s';
+      document.getElementById('local-detail').textContent = local.toLocaleString() + ' tasks in this sample batch';
+      document.getElementById('cloud-detail').textContent = cloud.toLocaleString() + ' tasks in this sample batch';
+      document.getElementById('local-track').style.width = (100 - actualCloudShare) + '%';
+      document.getElementById('cloud-track').style.width = actualCloudShare + '%';
+    }
+
+    complexity.addEventListener('input', update);
+    batch.addEventListener('input', update);
+    update();
+  })();
+</script>
+</body>
+</html>
