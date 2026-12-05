@@ -91,6 +91,11 @@ const repoImages = {
   'Ai-Chat-Navigator': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png'
 };
 
+const repoDemos = {
+  'VisaBrowser': 'https://kchorst.github.io/VisaBrowser/',
+  'Travel-Prep': 'https://kchorst.github.io/Travel-Prep/'
+};
+
 // Repositories to exclude (portfolio/meta)
 const excludedRepos = ['kchorst', 'kchorst.github.io'];
 
@@ -195,7 +200,7 @@ function escapeHtml(value) {
 function renderRepoCard(repo) {
   var displayName = repo.name === 'YouTubeMovieToolkit' ? 'YouTube Movie Toolkit' : repo.name;
   var description = escapeHtml(repoDescriptions[repo.name] || repo.description || 'No description available.');
-  var language = repo.language || 'Various';
+  var language = escapeHtml(repo.language || 'Various');
   var stars = repo.stargazers_count;
   var forks = repo.forks_count;
   var updated = new Date(repo.updated_at).toLocaleDateString();
@@ -203,20 +208,26 @@ function renderRepoCard(repo) {
   
   var imageHtml = '';
   if (imageUrl) {
-    imageHtml = '<div class="repo-image"><img src="' + imageUrl + '" alt="' + escapeHtml(displayName) + ' screenshot" loading="lazy" /></div>';
+    var stillImage = repo.name === 'Textify'
+      ? '<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">'
+      : '';
+    imageHtml = '<div class="repo-image"><picture>' + stillImage + '<img src="' + imageUrl + '" alt="' + escapeHtml(displayName) + ' preview" loading="lazy" /></picture></div>';
   }
   
-  var cardHtml = '<a class="repo-card" aria-label="View ' + escapeHtml(displayName) +
-    ' on GitHub" href="' + escapeHtml(repo.html_url) + '" target="_blank" rel="noopener">' +
+  var cardHtml = '<article class="repo-card">' +
     '<div class="repo-header">' +
-    '<h3 class="repo-name">' + escapeHtml(displayName) + '</h3>' +
+    '<h3 class="repo-name"><a href="' + escapeHtml(repo.html_url) +
+    '" target="_blank" rel="noopener" aria-label="View ' + escapeHtml(displayName) +
+    ' on GitHub">' + escapeHtml(displayName) + '</a></h3>' +
     '<span class="repo-arrow" aria-hidden="true">→</span></div>' + imageHtml +
     '<p class="repo-description">' + description + '</p>' +
     (repo.snapshot ? '' : '<div class="repo-meta">' +
     '<span class="repo-language">' + language + '</span>' +
     '<span class="repo-stats">★ ' + stars + '</span>' +
     '<span class="repo-stats">🍴 ' + forks + '</span>' +
-    '<span class="repo-updated">Updated ' + updated + '</span></div>') + '</a>';
+    '<span class="repo-updated">Updated ' + updated + '</span></div>') +
+    (repoDemos[repo.name] ? '<a class="repo-demo" href="' + repoDemos[repo.name] +
+      '" target="_blank" rel="noopener">Launch live demo →</a>' : '') + '</article>';
   
   return cardHtml;
 }

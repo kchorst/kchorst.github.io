@@ -656,6 +656,16 @@
       border-radius: 4px;
     }
 
+    .featured-media {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: var(--surface-3);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
     .featured-project p {
       font-size: 14px;
       color: var(--ink-mid);
@@ -834,16 +844,13 @@
     }
 
     .repo-card {
+      position: relative;
       display: block;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.25rem 1.5rem;
       transition: all 0.2s ease;
-    }
-
-    .repo-card:hover {
-      text-decoration: none;
     }
 
     .repo-card:hover {
@@ -884,6 +891,13 @@
       overflow-wrap: anywhere;
     }
 
+    .repo-name a { color: inherit; }
+    .repo-name a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
     .repo-link {
       display: flex;
       align-items: center;
@@ -911,9 +925,18 @@
       color: var(--accent);
     }
 
-    .repo-card:focus-visible {
+    .repo-card:focus-within {
       outline: 2px solid var(--accent);
       outline-offset: 4px;
+    }
+
+    .repo-demo {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .repo-description {
@@ -1253,6 +1276,9 @@
         <span class="featured-badge">Guided Decisions · Interactive Demo</span>
       </div>
       <p>Turn simple written decision rules into a clickable yes-or-no flow and a quick-reference card, with sample notes ready to try.</p>
+      <div class="featured-outcome">
+        <strong>Browser demo:</strong> Runs locally with no API keys.
+      </div>
       <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
@@ -1267,6 +1293,7 @@
         <h3>Offline Travel &amp; Field Intelligence Suite</h3>
         <span class="featured-badge">Offline-First · Local LLM</span>
       </div>
+      <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/VisaBrowser.jpg" alt="VisaBrowser app preview" loading="lazy" decoding="async">
       <p>A three-app mobility suite combining <strong>TravelAgent</strong> (Windows offline trip planner powered by a local LLM and offline Wikipedia/Wikivoyage archives), <strong>VisaBrowser</strong> (passport-specific entry rules), and <strong>Travel-Prep</strong> (sourced country itineraries and logistics).</p>
       <div class="featured-outcome">
         <strong>Outcome:</strong> Full route planning, entry-requirement lookup, and printable map generation with zero reliance on live cell or Wi-Fi connectivity.
@@ -1277,7 +1304,7 @@
           Local inference paired with indexed offline wiki archives (Kiwix/Wikivoyage) in TravelAgent; lightweight client-side JSON/PWA caching in VisaBrowser and Travel-Prep for instant mobile lookup in low-connectivity environments.
         </div>
       </details>
-      <div class="featured-link"><a href="https://github.com/kchorst/TravelAgent">View TravelAgent →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep →</a></div>
+      <div class="featured-link"><a href="https://kchorst.github.io/VisaBrowser/">Launch VisaBrowser →</a> &nbsp;·&nbsp; <a href="https://kchorst.github.io/Travel-Prep/">Launch Travel-Prep →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/TravelAgent">TravelAgent GitHub →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser GitHub →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep GitHub →</a></div>
     </div>
 
     <div class="featured-project">
@@ -1285,6 +1312,7 @@
         <h3>AI Chat Navigator</h3>
         <span class="featured-badge">Manifest V3 · Knowledge Workflow</span>
       </div>
+      <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png" alt="AI Chat Navigator app preview" loading="lazy" decoding="async">
       <p>Chrome side-panel extension that captures, merges, and organizes conversation history across Claude, Gemini, and Perplexity—featuring merge-on-save local caching, new-tab prompt prefill, and two-tier Chat Distillation.</p>
       <div class="featured-outcome">
         <strong>Outcome:</strong> Unified, zero-cost local knowledge index across multiple AI platforms without cloud lock-in or manual copy-pasting.
@@ -1303,6 +1331,10 @@
         <h3>Textify</h3>
         <span class="featured-badge">Canvas Optimization · Chrome Extension</span>
       </div>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">
+        <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify_latest.gif" alt="Textify app preview" loading="lazy" decoding="async">
+      </picture>
       <p>Chrome extension that converts webpage images into ASCII art in-place. Resolved Chrome extension storage quota bottlenecks by replacing raw pixel array persistence with canvas-based JPEG data-URL compression.</p>
       <div class="featured-outcome">
         <strong>Outcome:</strong> Achieved a 40–80× storage footprint reduction per image while preserving smooth in-page rendering.
@@ -1555,7 +1587,7 @@
     }
   })();
 </script>
-<script src="js/main.js?v=portfolio-20261204"></script>
+<script src="js/main.js?v=portfolio-20261204-cards"></script>
 
 </body>
 </html>
