@@ -447,11 +447,14 @@
           { id: 'f3', label: 'Invoiced Amount ($)', value: '12450' }
         ],
         run: (vals) => {
-          const contract = parseFloat(vals.f2) || 0;
-          const invoice = parseFloat(vals.f3) || 0;
+          const contract = Number(vals.f2);
+          const invoice = Number(vals.f3);
+          if (!vals.f2.trim() || !vals.f3.trim() || !Number.isFinite(contract) || !Number.isFinite(invoice) || contract < 0 || invoice < 0) {
+            return 'Enter valid, non-negative amounts for both the contract and invoice.';
+          }
           const diff = invoice - contract;
           const status = diff === 0 ? 'MATCHED — READY FOR 1-CLICK APPROVAL' : `VARIANCE DETECTED ($${diff.toFixed(2)}) — ROUTE FOR REVIEW`;
-          return `RECORD: ${vals.f1}\nCONTRACT: $${contract.toFixed(2)} | INVOICED: $${invoice.toFixed(2)}\nSTATUS: ${status}\nAUDIT TRAIL: Verified locally in 0.4s (Zero manual re-keying)`;
+          return `RECORD: ${vals.f1}\nCONTRACT: $${contract.toFixed(2)} | INVOICED: $${invoice.toFixed(2)}\nSTATUS: ${status}\nChecked locally using the entered amounts.`;
         }
       },
       field: {
@@ -518,7 +521,13 @@
       return customData || presets[currentKey];
     }
 
-    function render() {
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]
+      );
+    }
+
+    function render(updateFields = true) {
       const data = getActiveData();
       const savedPerRun = data.manualMin - data.autoMin;
       const monthlySaved = Math.round((savedPerRun * data.monthlyRuns) / 60);
@@ -533,25 +542,25 @@
         <div class="node ${collapsed ? 'collapsed' : ''}">
           <div>
             <div class="node-step">${collapsed ? 'AUTOMATED' : 'STEP 0' + (idx + 1)}</div>
-            <div class="node-name">${s.name}</div>
-            <div class="node-desc">${s.desc}</div>
+            <div class="node-name">${escapeHtml(s.name)}</div>
+            <div class="node-desc">${escapeHtml(s.desc)}</div>
           </div>
           <div class="node-time">${collapsed ? s.aTime : s.mTime}</div>
         </div>
       `).join('');
 
       appTitleBar.textContent = data.title;
-      microappFields.innerHTML = data.fields.map(f => `
+      if (updateFields) microappFields.innerHTML = data.fields.map(f => `
         <div class="field-group">
-          <label for="${f.id}">${f.label}</label>
-          <input type="text" id="${f.id}" value="${f.value.replace(/"/g, '&quot;')}">
+          <label for="${escapeHtml(f.id)}">${escapeHtml(f.label)}</label>
+          <input type="text" id="${escapeHtml(f.id)}" value="${escapeHtml(f.value)}">
         </div>
       `).join('');
     }
 
     collapseBtn.addEventListener('click', () => {
       collapsed = !collapsed;
-      render();
+      render(false);
     });
 
     presetSelect.addEventListener('change', () => {
@@ -574,9 +583,11 @@
 
     buildCustomBtn.addEventListener('click', () => {
       const raw = customInput.value.trim();
-      if (!raw) return;
       const parts = raw.split(/->|→|,|\n/).map(s => s.trim()).filter(Boolean);
-      if (parts.length < 2) return;
+      if (parts.length < 2) {
+        microappOutput.textContent = 'Enter at least two workflow steps separated by commas, arrows, or new lines.';
+        return;
+      }
 
       customData = {
         title: 'MICRO-APP: CUSTOM WORKFLOW WIZARD',
