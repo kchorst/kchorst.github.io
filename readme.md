@@ -1,0 +1,18 @@
+# Kevin C. Horst
+
+**Business Systems Analyst · AI Solutions Architect · Local-First Software Builder**  
+Tri-Cities, WA · Open to roles and contract work
+
+* **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
+* **1-Click Workflow Multiplier Studio:** [Live Browser Demo](https://kchorst.github.io/workflow-multiplier.html)
+* **Release Dispatches:** [kchorst.com](https://kchorst.com) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
+
+---
+
+## Core Suites & Tools
+
+* **Workflow & Zero-Training Micro-Apps:** Self-guiding browser tools that collapse multi-step operational handoffs with zero training overhead — [kchorst.github.io/workflow-multiplier.html](https://kchorst.github.io/workflow-multiplier.html)
+* **Local LLM & Inference Utilities:** `LLM-Parametizer`, `LLM-Tester`, `LLM-Radar`, `tps-meter`
+* **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
+* **Offline Travel & Field Suite:** `TravelAgent`, `VisaBrowser`, `Travel-Prep`
+* **Language, Audio & MIDI Apps:** `alphabets`, `kanji`, `kanji-web`, `mylangapp`, `mylangapp-web`, `SLPR-The-Sleep-App`, `audio-prep-suite`, `YouTubeMovieToolkit`, `MIDI-Performer`
