@@ -1059,7 +1059,7 @@
   <div class="open-badge">Open to work</div>
 
   <p class="hero-summary">
-    Based in the Tri-Cities, WA. I design local-first AI tools, zero-training workflow accelerators, browser extensions, and offline field software built for speed, privacy, and immediate usability.
+    Based in the Tri-Cities, WA. I design local-first AI tools, guided workflow concepts, browser extensions, and offline field software with a focus on privacy and usability.
   </p>
 
   <div class="hero-ctas">
@@ -1139,7 +1139,7 @@
       <div class="mc-panel-header">
         <div>
           <div class="mc-panel-title">1-Click Workflow Multiplier</div>
-          <div class="mc-panel-sub">Collapse multi-step manual handoffs into a self-guiding browser micro-app requiring zero staff training.</div>
+          <div class="mc-panel-sub">Compare a sample manual workflow with a proposed guided flow. Times are illustrative assumptions, not measured results; proposed actions are not implemented here.</div>
         </div>
         <a href="workflow-multiplier.html" class="mc-studio-link">Launch Micro-App Studio →</a>
       </div>
@@ -1148,7 +1148,7 @@
           <option value="po">Scenario: Vendor PO &amp; Invoice Intake</option>
           <option value="field">Scenario: Field Inspection &amp; Ops Summary</option>
         </select>
-        <button class="wf-toggle-btn" id="wf-toggle" type="button">Collapse into Micro-App</button>
+        <button class="wf-toggle-btn" id="wf-toggle" type="button">Show Proposed Flow</button>
       </div>
       <div class="mc-metrics">
         <div class="mc-metric">
@@ -1156,12 +1156,12 @@
           <div class="mc-metric-val" id="wf-steps">4 Manual</div>
         </div>
         <div class="mc-metric">
-          <div class="mc-metric-label">Cycle Time / Batch</div>
+          <div class="mc-metric-label">Example Time / Batch</div>
           <div class="mc-metric-val green" id="wf-cycle">42 min</div>
         </div>
         <div class="mc-metric">
-          <div class="mc-metric-label">Training Required</div>
-          <div class="mc-metric-val green">0 min</div>
+          <div class="mc-metric-label">Scenario</div>
+          <div class="mc-metric-val">Concept</div>
         </div>
       </div>
       <div class="wf-nodes" id="wf-nodes"></div>
@@ -1325,19 +1325,19 @@
     <div class="featured-project">
       <div class="featured-header">
         <h3>1-Click Workflow Multiplier &amp; Micro-App Studio</h3>
-        <span class="featured-badge">Zero-Training UX · Interactive Demo</span>
+        <span class="featured-badge">Workflow Concept · Interactive Demo</span>
       </div>
-      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/workflow-preview.jpg" aria-label="Workflow studio preview">
-        <source src="media/workflow-preview.mp4" type="video/mp4">
+      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/workflow-preview.jpg?v=concept" aria-label="Workflow studio preview">
+        <source src="media/workflow-preview.mp4?v=concept" type="video/mp4">
       </video>
-      <p>Turns multi-step operational handoffs into a self-guiding browser mini-app with pre-loaded scenarios, custom workflow parsing, and live cycle-time calculation.</p>
+      <p>Explore a proposed workflow with sample scenarios, custom step parsing, and illustrative cycle-time estimates.</p>
       <div class="featured-outcome">
-        <strong>Browser demo:</strong> Explore sample workflow steps and a guided local preview without API keys.
+        <strong>Browser demo:</strong> Compare entered amounts or format sample text locally. It does not process files or execute the proposed workflow.
       </div>
       <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
-          Self-contained HTML/CSS/JS micro-app engine with preset operational scenarios, custom arrow/comma workflow parser, and zero external API dependencies.
+          A self-contained browser demo parses custom steps and calculates estimates from example assumptions. It does not measure time savings or connect to external systems.
         </div>
       </details>
       <div class="featured-link"><a class="primary-action" href="workflow-multiplier.html">Launch Live Demo →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/workflow-multiplier.html">GitHub →</a></div>
@@ -1530,8 +1530,8 @@
     </div>
 
     <div class="work-block">
-      <h3>Zero-training UX beats thick manuals</h3>
-      <p>Over 20 years in systems analysis and instructional design taught me that software succeeds when guidance is built directly into the interface—requiring zero formal training to use well.</p>
+      <h3>Built-in guidance beats thick manuals</h3>
+      <p>Over 20 years in systems analysis and instructional design taught me the value of building guidance directly into an interface.</p>
     </div>
 
     <div class="work-block">
@@ -1677,7 +1677,7 @@
       wfNodesEl.classList.toggle('automated', wfAutomated);
       wfStepsEl.textContent = wfAutomated ? '1 Guided Flow' : '4 Manual';
       wfCycleEl.textContent = wfAutomated ? item.autoTime : item.manualTime;
-      wfToggle.textContent = wfAutomated ? 'Reset to Manual Steps' : 'Collapse into Micro-App';
+      wfToggle.textContent = wfAutomated ? 'Show Manual Example' : 'Show Proposed Flow';
       wfToggle.classList.toggle('active', wfAutomated);
 
       wfNodesEl.innerHTML = list.map(n => `

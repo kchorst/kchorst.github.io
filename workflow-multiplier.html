@@ -12,7 +12,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Workflow Multiplier &amp; Micro-App Studio | Kevin C. Horst">
   <meta name="twitter:description" content="Explore preloaded workflow scenarios and build a guided browser-based workflow preview with no API keys.">
-  <title>1-Click Workflow Multiplier &amp; Zero-Training Micro-App Studio — Kevin C. Horst</title>
+  <title>Workflow Multiplier Concept Demo — Kevin C. Horst</title>
   <style>
     :root {
       --bg: #0f121d;
@@ -362,30 +362,31 @@
     <span class="pulse-dot"></span>
     <div>
       <div class="brand-title">1-Click Workflow Multiplier &amp; Micro-App Studio</div>
-      <div class="brand-sub">Zero-Training UX · Local Browser Execution · No API Keys</div>
+      <div class="brand-sub">Workflow Concept · Local Browser Demo · No API Keys</div>
     </div>
   </div>
   <a href="index.html" class="nav-back">← Back to Portfolio</a>
 </header>
 
 <div class="container">
-  <!-- LIVE TELEMETRY -->
+  <p>Concept demo: times and monthly savings are illustrative assumptions, not measured results. Proposed workflow steps are not implemented automations. The sample compares entered amounts or formats text; it does not read files, check external data, or execute a workflow.</p>
+
   <div class="telemetry">
     <div class="stat-card">
       <div class="stat-label">Workflow Mode</div>
       <div class="stat-val" id="stat-mode">Manual Steps</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Batch Cycle Time</div>
+      <div class="stat-label">Example Batch Time</div>
       <div class="stat-val green" id="stat-time">42 min</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Monthly Hours Freed</div>
+      <div class="stat-label">Example Monthly Savings</div>
       <div class="stat-val green" id="stat-hours">0 hrs</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Staff Training Needed</div>
-      <div class="stat-val green">0 min</div>
+      <div class="stat-label">Assumed Runs / Month</div>
+      <div class="stat-val" id="stat-runs">45</div>
     </div>
   </div>
 
@@ -404,33 +405,33 @@
           <option value="field">Field Technician Diagnostic Brief</option>
           <option value="onboarding">Client Intake &amp; Scope Packager</option>
         </select>
-        <button class="btn" id="collapse-btn" type="button">Collapse into Micro-App</button>
+        <button class="btn" id="collapse-btn" type="button">Show Proposed Flow</button>
       </div>
 
       <div class="node-list" id="node-list"></div>
 
       <div class="custom-box">
-        <label class="custom-label" for="custom-steps">Or paste any comma/arrow-separated team workflow to generate a custom micro-app:</label>
+        <label class="custom-label" for="custom-steps">Enter steps separated by commas or arrows to preview a workflow concept. The sample form uses the first three steps:</label>
         <textarea id="custom-steps" placeholder="Example: Receive client email -> Check rate sheet -> Calculate total -> Draft approval summary"></textarea>
-        <button class="btn btn-secondary" id="build-custom-btn" type="button">Generate Custom Micro-App</button>
+        <button class="btn btn-secondary" id="build-custom-btn" type="button">Preview Custom Workflow</button>
       </div>
     </div>
 
     <!-- RIGHT: LIVE SELF-GUIDING MICRO-APP -->
     <div class="card">
       <div class="card-head">
-        <div class="card-title">2. Generated Zero-Training Micro-App</div>
-        <span class="badge">Live Interactive Preview</span>
+        <div class="card-title">2. Sample Input &amp; Output</div>
+        <span class="badge">Interactive Concept</span>
       </div>
 
       <div class="microapp-shell">
         <div class="microapp-bar">
-          <span id="app-title-bar">MICRO-APP: VENDOR PO VERIFIER</span>
-          <span>SELF-GUIDING · LOCAL</span>
+          <span id="app-title-bar">SAMPLE: AMOUNT COMPARISON</span>
+          <span>PREVIEW · LOCAL</span>
         </div>
         <div id="microapp-fields"></div>
-        <button class="btn" id="run-microapp-btn" type="button" style="width:100%; margin-top:0.25rem;">Execute &amp; Generate Clean Output</button>
-        <div class="output-box" id="microapp-output">Click "Execute" to run the self-guiding micro-app with pre-loaded data.</div>
+        <button class="btn" id="run-microapp-btn" type="button" style="width:100%; margin-top:0.25rem;">Generate Sample Output</button>
+        <div class="output-box" id="microapp-output">Generate a sample output using the fields above.</div>
       </div>
     </div>
   </div>
@@ -440,7 +441,7 @@
   (function () {
     const presets = {
       po: {
-        title: 'MICRO-APP: VENDOR PO VERIFIER',
+        title: 'SAMPLE: AMOUNT COMPARISON',
         manualMin: 42,
         autoMin: 4,
         monthlyRuns: 45,
@@ -462,7 +463,7 @@
             return 'Enter valid, non-negative amounts for both the contract and invoice.';
           }
           const diff = invoice - contract;
-          const status = diff === 0 ? 'MATCHED — READY FOR 1-CLICK APPROVAL' : `VARIANCE DETECTED ($${diff.toFixed(2)}) — ROUTE FOR REVIEW`;
+          const status = diff === 0 ? 'AMOUNTS MATCH' : `AMOUNTS DIFFER BY $${diff.toFixed(2)}`;
           return `RECORD: ${vals.f1}\nCONTRACT: $${contract.toFixed(2)} | INVOICED: $${invoice.toFixed(2)}\nSTATUS: ${status}\nChecked locally using the entered amounts.`;
         }
       },
@@ -483,7 +484,7 @@
           { id: 'f3', label: 'Action Taken on Site', value: 'Cleared intake strainer; stabilized load at 75%' }
         ],
         run: (vals) => {
-          return `SHIFT HANDOFF BRIEF — ${vals.f1}\nCONDITION: ${vals.f2}\nMITIGATION: ${vals.f3}\nNEXT STEP: Schedule preventative seal inspection within 7 days.\nGENERATED: Self-guiding field template (0 min training required)`;
+          return `SAMPLE SHIFT HANDOFF — ${vals.f1}\nCONDITION: ${vals.f2}\nACTION TAKEN: ${vals.f3}\nReview this sample before use; no diagnosis or equipment check was performed.`;
         }
       },
       onboarding: {
@@ -503,7 +504,7 @@
           { id: 'f3', label: 'Target Turnaround (Days)', value: '10' }
         ],
         run: (vals) => {
-          return `SCOPE PACKAGE: ${vals.f1}\nDELIVERABLE: ${vals.f2}\nTARGET WINDOW: ${vals.f3} business days\nPREREQUISITES: Sample CSV export + single point of contact\nSTATUS: Ready to send (Saved ~45 min formatting overhead)`;
+          return `SAMPLE SCOPE SUMMARY: ${vals.f1}\nDELIVERABLE: ${vals.f2}\nTARGET WINDOW: ${vals.f3} business days\nReview this sample before use; no requirements or dependencies were verified.`;
         }
       }
     };
@@ -518,6 +519,7 @@
     const statMode = document.getElementById('stat-mode');
     const statTime = document.getElementById('stat-time');
     const statHours = document.getElementById('stat-hours');
+    const statRuns = document.getElementById('stat-runs');
     const flowBadge = document.getElementById('flow-badge');
     const appTitleBar = document.getElementById('app-title-bar');
     const microappFields = document.getElementById('microapp-fields');
@@ -541,16 +543,17 @@
       const savedPerRun = data.manualMin - data.autoMin;
       const monthlySaved = Math.round((savedPerRun * data.monthlyRuns) / 60);
 
-      statMode.textContent = collapsed ? '1-Click Micro-App' : 'Manual Steps';
+      statMode.textContent = collapsed ? 'Proposed Flow' : 'Manual Example';
       statTime.textContent = collapsed ? `${data.autoMin} min` : `${data.manualMin} min`;
       statHours.textContent = collapsed ? `${monthlySaved} hrs/mo` : '0 hrs';
-      flowBadge.textContent = collapsed ? '1 Unified Flow' : `${data.steps.length} Handoffs`;
-      collapseBtn.textContent = collapsed ? 'Expand Manual Steps' : 'Collapse into Micro-App';
+      statRuns.textContent = data.monthlyRuns;
+      flowBadge.textContent = collapsed ? 'Proposed Flow' : `${data.steps.length} Example Steps`;
+      collapseBtn.textContent = collapsed ? 'Show Manual Example' : 'Show Proposed Flow';
 
       nodeListEl.innerHTML = data.steps.map((s, idx) => `
         <div class="node ${collapsed ? 'collapsed' : ''}">
           <div>
-            <div class="node-step">${collapsed ? 'AUTOMATED' : 'STEP 0' + (idx + 1)}</div>
+            <div class="node-step">${collapsed ? 'PROPOSED' : 'STEP 0' + (idx + 1)}</div>
             <div class="node-name">${escapeHtml(s.name)}</div>
             <div class="node-desc">${escapeHtml(s.desc)}</div>
           </div>
@@ -576,7 +579,7 @@
       customData = null;
       currentKey = presetSelect.value;
       collapsed = false;
-      microappOutput.textContent = 'Click "Execute" to run the self-guiding micro-app with pre-loaded data.';
+      microappOutput.textContent = 'Generate a sample output using the fields above.';
       render();
     });
 
@@ -605,7 +608,7 @@
         monthlyRuns: 30,
         steps: parts.map(p => ({
           name: p,
-          desc: 'Converted from manual handoff to guided step',
+          desc: 'Example step in a proposed workflow',
           mTime: '12 min',
           aTime: 'Guided'
         })),
@@ -616,7 +619,7 @@
         })),
         run: (vals) => {
           const lines = Object.values(vals).map((v, i) => `STEP ${i + 1} (${parts[i]}): ${v}`);
-          return `CUSTOM MICRO-APP EXECUTED:\n${lines.join('\n')}\nRESULT: All ${parts.length} steps packaged locally with zero staff training.`;
+          return `SAMPLE INPUTS (${lines.length} of ${parts.length} steps):\n${lines.join('\n')}\nNo workflow steps were executed.`;
         }
       };
       collapsed = true;
