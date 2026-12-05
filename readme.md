@@ -21,6 +21,15 @@ I solve problems across hardware, technical learning, and business systems. For 
 
 ---
 
+## Labs on the portfolio
+
+The portfolio home page introduces two related demos in plain language so visitors know what they’re opening, especially on a phone. Each has a direct link for visitors who want to start there.
+
+- **[Four Guesses](https://labs.kchorst.com/)** uses a short deduction game to show what people and AI can infer from everyday details. The results suggest a practical privacy step and link to the check.
+- **[Online ID Check](https://labs.kchorst.com/self-check/)** uses a fictional example to show how it prepares suggested searches. Visitors review the exact terms, decide which searches to open, and use a follow-up checklist if they find something.
+
+See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-leave) for the visitor flow, source, and local verification steps.
+
 ## Core Suites & Tools
 
 * **Workflow Concepts:** An interactive browser demo explores sample handoffs and illustrative time estimates; it does not execute the proposed workflows — [kchorst.github.io/workflow-multiplier.html](https://kchorst.github.io/workflow-multiplier.html)
@@ -28,3 +37,7 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
 * **Offline Travel & Field Suite:** [TravelAgent](https://github.com/kchorst/TravelAgent), [VisaBrowser](https://github.com/kchorst/VisaBrowser) ([live app](https://kchorst.github.io/VisaBrowser/)), and [Travel-Prep](https://github.com/kchorst/Travel-Prep) ([live app](https://kchorst.github.io/Travel-Prep/)). Offline use requires prior setup or cached data; confirm current travel requirements with official sources.
 * **Language, Audio & MIDI Apps:** `alphabets`, `kanji`, `kanji-web`, `mylangapp`, `mylangapp-web`, `SLPR-The-Sleep-App`, `audio-prep-suite`, `YouTubeMovieToolkit`, `MIDI-Performer`
+
+## License
+
+The repository’s source code is licensed under [PolyForm Noncommercial 1.0.0](LICENSE.md).
