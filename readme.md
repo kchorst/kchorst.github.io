@@ -11,8 +11,8 @@ Tri-Cities, WA · Open to roles and contract work
 
 | Project | What it does | Links |
 | --- | --- | --- |
-| **Local vs. Cloud AI** `v1.0.0` | Compare monthly AI costs and see which requests must stay local. | [Live demo](https://kchorst.github.io/inference-accelerator.html) · [Source](https://github.com/kchorst/kchorst.github.io/blob/main/inference-accelerator.html) |
-| **AI Agent Script Builder** `v1.0.0` | Turn a procedure into a script for an employee assistant or customer chatbot. | [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/kchorst.github.io/blob/main/sop-wizard.html) |
+| **Local vs. Cloud AI** `v1.0.0` | Compare monthly AI costs and see which requests must stay local. | [Live demo](https://kchorst.github.io/inference-accelerator.html) · [Source](https://github.com/kchorst/Local-vs-Cloud-AI) |
+| **AI Agent Script Builder** `v1.0.0` | Turn a procedure into a script for an employee assistant or customer chatbot. | [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/AI-Agent-Script-Builder.) |
 | **AI or You** | Make workplace choices about what to hand to AI and what to check yourself. | [Play](https://kchorst.github.io/ai-or-you/) · [Source](https://github.com/kchorst/AI-or-You) |
 | **Four Guesses** | Use ordinary clues to see how people and AI can draw different conclusions. | [Play](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/labs/blob/main/index.html) |
 | **Online ID Check** | Prepare searches for old accounts and places your details might appear. | [Live demo](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/labs/tree/main/self-check) |
