@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot-check your AI work | AI or You?</title>
+<meta name="description" content="Copy a quick prompt to check AI sources, compare results, or preview an action before it runs.">
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #fff; --ground: #f6f6f8; --ink: #111118; --muted: #444450;
+  --accent: #2d5be3; --line: #d6d6de; --focus: #2d5be3;
+  --frame: #131724; --panel: #1c2337; --panel-hover: #25314c;
+  --game-ink: #fff1d6; --game-muted: #e1d0b0; --game-line: #53617d;
+  --cyan: #7dd3fc; --indigo: #a6b7ff; --result: #162e42;
+  --mono: "Courier New", Courier, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #13131a; --ground: #1c1c26; --ink: #f0f0f6; --muted: #b8b8c8;
+    --accent: #9cb4ff; --line: #434359; --focus: #9cb4ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(100% - 2rem, 43rem); margin-inline: auto; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { padding-block: .95rem; font: 700 1.08rem/1.25 var(--mono); }
+main { margin-block: clamp(.9rem, 6vw, 3rem) 1rem; }
+.card {
+  padding: clamp(.85rem, 4.5vw, 2rem); border-radius: 14px; color: var(--game-ink);
+  background: radial-gradient(ellipse at top right, #244163 0%, transparent 48%),
+              linear-gradient(145deg, var(--frame), #191e30);
+  border: 1px solid #6b8ef0a0; box-shadow: 0 16px 36px #10172d29;
+}
+.progress {
+  color: var(--cyan); font: 700 .875rem/1.3 var(--mono);
+  letter-spacing: .045em; margin: 0 0 .35rem;
+}
+.track { display: flex; gap: 4px; margin-block: 0 1.15rem; }
+.track span { flex: 1; height: 3px; border-radius: 4px; background: #39465f; }
+.track .complete { background: #6b8ef0; }
+.track .current { background: var(--cyan); }
+h1 { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif; font-size: clamp(1.28rem, 4.4vw, 1.85rem); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 1rem; }
+h2 { font-size: 1rem; line-height: 1.3; margin: 0; }
+.choices, .lean-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .75rem); }
+button {
+  font: inherit; font-weight: 650; cursor: pointer; color: var(--game-ink);
+  background: var(--panel); border: 1px solid var(--game-line); border-radius: 8px;
+  min-height: 44px; padding: .56rem .8rem;
+}
+.choice { text-align: left; min-height: 60px; padding: .65rem clamp(.45rem, 2.4vw, .85rem); overflow-wrap: break-word; line-height: 1.25; }
+button:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--indigo); }
+button:focus-visible, .card a:focus-visible, summary:focus-visible, .card [tabindex]:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+footer summary:focus-visible, footer a:focus-visible { outline-color: var(--focus); }
+.choice.chosen { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); background: var(--result); }
+.choice:disabled { cursor: default; }
+.choice:disabled:not(.chosen) { color: var(--game-muted); }
+.result { border-left: 3px solid var(--cyan); border-radius: 5px; background: var(--result); padding: .65rem .8rem; margin: .8rem 0 0; font-weight: 600; }
+.result:empty { border: 0; padding: 0; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.primary { background: #2d5be3; border-color: #6b8ef0; color: var(--game-ink); }
+.primary:hover:not(:disabled) { background: #2447b6; }
+.quiet { border-color: transparent; color: var(--game-muted); background: transparent; }
+.spot-link { align-self: center; margin-left: auto; padding: .35rem 0 .35rem .2rem; font-size: .875rem; }
+.lean-intro { margin: 0 0 .55rem; font-weight: 650; }
+.lean-bar { display: flex; height: 8px; overflow: hidden; border-radius: 8px; margin: 0 0 .8rem; }
+.lean-bar .delegate { background: var(--cyan); }
+.lean-bar .review { background: var(--indigo); }
+.lean-group { min-width: 0; border: 1px solid var(--game-line); border-radius: 8px; background: var(--panel); padding: clamp(.5rem, 2vw, .8rem); }
+.lean-group.delegate h2 { color: var(--cyan); }
+.lean-group.review h2 { color: var(--indigo); }
+.lean-description, .lean-empty { font-size: .875rem; color: var(--game-muted); margin: .3rem 0 .5rem; }
+.lean-list { font-size: .875rem; line-height: 1.4; padding: 0; margin: 0; list-style: none; }
+.lean-list li { padding-block: .3rem; border-top: 1px solid #44516c; }
+.takeaway { background: var(--result); border-radius: 6px; padding: .65rem .75rem; margin: .8rem 0; }
+.summary-list { list-style: none; padding: 0; margin: .45rem 0 0; }
+.summary-list li { padding: .55rem 0; border-top: 1px solid var(--game-line); }
+.summary-list strong, .summary-list span { display: block; }
+.summary-list span { color: var(--game-muted); }
+.intro-copy { margin: 0 0 .75rem; max-width: 33rem; }
+.intro-detail { font-size: .925rem; color: var(--game-muted); margin: 0 0 1rem; }
+.game-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 0; }
+.pitch { margin: 1rem 0 0; }
+a { color: var(--accent); text-underline-offset: .16em; }
+.card a { color: var(--cyan); }
+footer { margin-bottom: 2rem; color: var(--muted); font-size: .875rem; }
+summary { width: fit-content; cursor: pointer; padding: .25rem 0; }
+footer ul { padding-left: 1.2rem; }
+footer li { margin-bottom: .5rem; }
+
+.page-nav { display: flex; align-items: center; justify-content: space-between; gap: .45rem 1rem; flex-wrap: wrap; }
+.page-nav a { font-size: .95rem; }
+.check-intro { max-width: 32rem; margin: 0 0 1rem; }
+.check-context { margin: 0 0 1rem; }
+.check-label { font: 700 .875rem/1.3 var(--mono); color: var(--cyan); margin: 0 0 .4rem; }
+.prompt-card { padding: .75rem; background: var(--panel); border: 1px solid var(--game-line); border-radius: 8px; margin: 0 0 .6rem; }
+.prompt-card h3 { margin: 0 0 .25rem; font-size: .95rem; }
+.prompt-card blockquote { margin: 0 0 .35rem; }
+.prompt-card p { color: var(--game-muted); margin: .45rem 0; font-size: .9rem; }
+.prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+.prompt-actions button { font-size: .875rem; }
+.copy-status { color: var(--cyan); font-size: .875rem; }
+.prompt-copy-source { color: var(--game-ink); background: var(--frame); width: 100%; min-height: 5rem; font: inherit; }
+.prompt-group > summary { color: var(--cyan); font-weight: 700; min-height: 44px; padding-block: .5rem; }
+.page-rule { border: 0; border-top: 1px solid var(--game-line); margin: 1rem 0; }
+footer .page-nav { justify-content: flex-start; }
+</style>
+</head>
+<body>
+<header><nav class="wrap page-nav brand" aria-label="AI or You? navigation"><span>AI or You?</span><a id="back" href="./index.html">Play the game</a></nav></header>
+<main class="wrap">
+<article class="card">
+<h1>Spot-check your AI work</h1>
+<p class="check-intro">Ask a question, then check the answer against a source you can open or a result you can inspect.</p>
+<section id="context" class="check-context" hidden aria-labelledby="check-title">
+<p class="check-label">For this round</p>
+<div id="context-prompt"></div>
+</section>
+<details id="general" class="prompt-group" open>
+<summary>Prompts for any AI interaction</summary>
+<div id="general-prompts"></div>
+</details>
+<details id="examples" class="prompt-group">
+<summary>Find a prompt for a specific task</summary>
+<div id="example-prompts"></div>
+</details>
+<noscript><p>Enable JavaScript to view and copy the prompts.</p></noscript>
+</article>
+</main>
+<footer class="wrap">
+<p>Use sample data if the tool isn’t approved for your work. For an agent that can act, use draft or preview mode to check the action.</p>
+<nav class="page-nav" aria-label="Spot-check references">
+<a href="https://github.com/kchorst/AI-or-You/blob/main/DESIGN.md#after-the-game">The after-game exercise</a>
+<a href="https://www.cyber.gov.au/publication/engaging-with-artificial-intelligence">Workplace AI guidance</a>
+</nav>
+</footer>
+<script>
+const scenarios = [
+  [
+    "email",
+    "Draft a reply",
+    "List every promise, deadline, and next step in this reply. For each one, point to the part of my notes that supports it. Flag anything you added.",
+    "Compare those commitments with your notes before sending."
+  ],
+  [
+    "report",
+    "Brief from a report",
+    "Pick the three claims I’m most likely to repeat. Give me the page or section for each, and flag anything you inferred.",
+    "Open the source for the claim you’ll be asked to explain."
+  ],
+  [
+    "library",
+    "Catch up on a project",
+    "For each open item, give me the source file and date. List any files you couldn’t read and any records that contradict one another.",
+    "Open the latest record for one item before giving a status update."
+  ],
+  [
+    "tool",
+    "Compare AI tools",
+    "Use this sample task to show me a typical answer, a difficult case, and a case with missing information. Flag what you couldn’t verify.",
+    "Use the same authorized sample in each tool and compare the results."
+  ],
+  [
+    "revision",
+    "Check an AI revision",
+    "Show exactly what you changed. Separate my requested edits from any other changes.",
+    "Compare the revision with the original, especially names, dates, and commitments."
+  ],
+  [
+    "sending",
+    "Check before sending",
+    "Show me each proposed reply, who it goes to, and any promise it makes. Stop before sending.",
+    "Use draft or preview mode and inspect the recipients and commitments yourself."
+  ],
+  [
+    "calendar",
+    "Check a new schedule",
+    "Show me what you would move, what stays in place, and any conflicts the changes create. Stop before changing my calendar.",
+    "Check meeting times and the blocks you want to protect."
+  ],
+  [
+    "beta",
+    "Check before a beta",
+    "Give me five test cases: routine work, an edge case, missing information, conflicting information, and a case that should go to a person. Show the expected result for each.",
+    "Decide the expected results before you test and record what actually happens."
+  ],
+  [
+    "exception",
+    "Check an unusual request",
+    "Show what you’d offer the customer and which rule permits it. If there’s no permitted option, show what you’d hand off to a person. Stop before booking.",
+    "Compare the offer with the actual team schedule and booking rules."
+  ],
+  [
+    "time",
+    "Check whether AI saved time",
+    "Show which steps got faster and which still needed review or rework. State what you measured and what you estimated.",
+    "Compare total time on one finished task, including review."
+  ],
+  [
+    "recommendations",
+    "Compare two recommendations",
+    "Put the two recommendations side by side. For each, give the cited evidence, assumptions, and one fact that would change the recommendation.",
+    "Open the source behind the point where the recommendations diverge."
+  ],
+  [
+    "privacy",
+    "Check a proposed data rule",
+    "Using invented examples, show three prompts the rule should allow and three it should flag. Include one false alarm and explain why.",
+    "Use sample data and have the actual rules reviewed through your workplace process."
+  ]
+];
+const general = [
+  [
+    "Show your sources",
+    "Show your sources for the key claims. Give me a link, file name, page, or section I can open."
+  ],
+  [
+    "Validate your sources",
+    "For each source, explain which claim it supports, how current it is, and what you couldn’t verify."
+  ],
+  [
+    "Show the evidence",
+    "What evidence supports your conclusion? Separate what you found in the source from what you inferred."
+  ],
+  [
+    "Check whether the result holds up",
+    "How do you know the result is valid? Show what you checked, what you didn’t check, and what I can verify independently."
+  ],
+  [
+    "Show examples before proceeding",
+    "Show me three to five examples on sample data before proceeding, including one edge case. Stop after the examples."
+  ],
+  [
+    "Give me samples to choose from",
+    "Give me three samples to choose from, with one meaningful difference between them."
+  ],
+  [
+    "Challenge the answer",
+    "Are you sure about that? What’s the strongest reason you might be wrong, and what would change your answer?"
+  ],
+  [
+    "Offer alternatives",
+    "Give me one or two alternatives and explain the trade-off of each."
+  ],
+  [
+    "Explain the diagnosis",
+    "Walk me through your diagnosis step by step. For each step, show the evidence, what you ruled out, and what still needs checking."
+  ]
+];
+
+function add(parent, tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
+}
+
+function showPrompt(parent, title, prompt, check, id) {
+  const card = add(parent, 'article', '', 'prompt-card');
+  const heading = add(card, 'h3', title);
+  if (id) heading.id = id;
+  add(card, 'blockquote', prompt);
+  if (check) add(card, 'p', check);
+  const actions = add(card, 'div', '', 'prompt-actions');
+  const button = add(actions, 'button', 'Copy prompt', 'primary');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Copy prompt: ' + title);
+  const status = add(actions, 'span', '', 'copy-status');
+  status.setAttribute('role', 'status');
+  let field;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      status.textContent = 'Copied';
+    } catch {
+      if (!field) {
+        field = add(card, 'textarea', '', 'prompt-copy-source');
+        field.value = prompt;
+        field.readOnly = true;
+        field.setAttribute('aria-label', 'Prompt text to copy');
+      }
+      field.focus();
+      field.select();
+      status.textContent = 'Select and copy the prompt.';
+    }
+  });
+}
+
+const params = new URLSearchParams(window.location.search);
+const active = scenarios.find(([id]) => id === params.get('check'));
+if (params.get('from') === 'game') {
+  const back = document.getElementById('back');
+  back.textContent = 'Back to game';
+  back.href = './index.html#resume';
+  back.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !document.referrer) return;
+    const previous = new URL(document.referrer);
+    const expected = new URL('./index.html', window.location.href);
+    const folder = new URL('./', window.location.href);
+    if (previous.origin === expected.origin &&
+        (previous.pathname === expected.pathname || previous.pathname === folder.pathname)) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+}
+if (active) {
+  const [id, title, prompt, check] = active;
+  showPrompt(document.getElementById('context-prompt'), title, prompt, check, 'check-title');
+  document.getElementById('context').hidden = false;
+  document.getElementById('general').open = false;
+}
+general.forEach(([title, prompt]) => showPrompt(document.getElementById('general-prompts'), title, prompt));
+scenarios.filter(item => item !== active).forEach(([, title, prompt, check]) =>
+  showPrompt(document.getElementById('example-prompts'), title, prompt, check)
+);
+</script>
+</body>
+</html>
