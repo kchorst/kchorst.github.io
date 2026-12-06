@@ -15,7 +15,7 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
 * **AI or You:** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
 * **1-Click Workflow Multiplier Studio:** [Interactive Concept Demo](https://kchorst.github.io/workflow-multiplier.html)
-* **AI Agent Script Builder (v1.0.0):** [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/AI-Agent-Script-Builder.). Turn a written procedure into a script for an employee assistant or customer chatbot.
+* **AI Agent Script Builder (v1.0.0):** [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/AI-Agent-Script-Builder). Turn a written procedure into a script for an employee assistant or customer chatbot.
 * **Local vs. Cloud AI (v1.0.0):** [Live demo](https://kchorst.github.io/inference-accelerator.html) · [Source](https://github.com/kchorst/Local-vs-Cloud-AI). Compare monthly costs and see what can go to an approved cloud service.
 * **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/labs/blob/main/index.html).
 * **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/labs/tree/main/self-check).

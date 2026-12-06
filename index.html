@@ -186,6 +186,7 @@
 
     .hero-game { margin-bottom: 1.75rem; }
     .hero-game h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .hero-game .featured-media { margin: 0.75rem 0 0; }
 
     .open-badge {
       display: inline-flex;
@@ -574,7 +575,7 @@
       border-top: 1px solid var(--border);
     }
 
-    section[id], .hero-game { scroll-margin-top: 4rem; }
+    section[id], .featured-project[id] { scroll-margin-top: 4rem; }
 
     .section-label {
       font-family: var(--mono);
@@ -1030,7 +1031,7 @@
     @media (max-width: 600px) {
       nav { height: auto; padding: 0.5rem 1rem; flex-wrap: wrap; gap: 0.25rem 1rem; }
       .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 0.25rem 1rem; }
-      section[id], .hero-game { scroll-margin-top: 7rem; }
+      section[id], .featured-project[id] { scroll-margin-top: 7rem; }
       .wf-select { max-width: 100%; }
       .hero { padding: 3rem 1.25rem 2.5rem; }
       section { padding: 2.5rem 1.25rem; }
@@ -1070,6 +1071,7 @@
       <a class="btn btn-primary" href="/ai-or-you/">Play AI or You</a>
       <a class="btn" href="https://github.com/kchorst/AI-or-You">Source on GitHub</a>
     </div>
+    <a href="/ai-or-you/" aria-label="Open the AI or You game"><img class="featured-media" src="media/ai-or-you-preview.jpg" width="618" height="375" alt="AI or You shows the trade-off after you choose to write a workplace email yourself." loading="lazy" decoding="async"></a>
   </article>
 
   <section class="labs-invite" aria-labelledby="labs-invite-title">
@@ -1266,7 +1268,7 @@
       <div class="featured-link"><a href="https://github.com/kchorst/Ai-Chat-Navigator">View project →</a></div>
     </div>
 
-    <div class="featured-project">
+    <div class="featured-project" id="local-vs-cloud-ai">
       <div class="featured-header">
         <h3>Local vs. Cloud AI</h3>
       </div>
@@ -1275,13 +1277,13 @@
       <div class="featured-link"><a class="primary-action" href="inference-accelerator.html">Compare local and cloud AI →</a><a href="https://github.com/kchorst/Local-vs-Cloud-AI">GitHub →</a></div>
     </div>
 
-    <div class="featured-project">
+    <div class="featured-project" id="ai-agent-script-builder">
       <div class="featured-header">
         <h3>AI Agent Script Builder</h3>
       </div>
       <a href="sop-wizard.html" aria-label="Open AI Agent Script Builder"><img class="featured-media" src="media/sop-preview.jpg" width="960" height="698" alt="The script builder turns a written procedure into yes-or-no steps for an employee or customer AI agent." loading="lazy" decoding="async"></a>
       <p>Turn a procedure your team already follows into a script for an internal employee assistant or a chatbot on your website. Preview it and export it without writing code.</p>
-      <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Build an agent script →</a><a href="https://github.com/kchorst/AI-Agent-Script-Builder.">GitHub →</a></div>
+      <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Build an agent script →</a><a href="https://github.com/kchorst/AI-Agent-Script-Builder">GitHub →</a></div>
     </div>
 
     <div class="featured-project">
