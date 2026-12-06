@@ -13,11 +13,16 @@ I solve problems across hardware, technical learning, and business systems. For 
 ## Portfolio & Demos
 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
+* **AI or You?:** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
 * **1-Click Workflow Multiplier Studio:** [Interactive Concept Demo](https://kchorst.github.io/workflow-multiplier.html)
 * **SOP-to-Interactive Wizard:** [Live Browser Demo](https://kchorst.github.io/sop-wizard.html)
 * **Inference Accelerator:** [Live Browser Simulator](https://kchorst.github.io/inference-accelerator.html)
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)
 * **AI Services:** [kchorst.com/services](https://kchorst.com/services/) · **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
+
+### SOP Wizard chatbot export
+
+Build the flow, then choose **Copy chatbot input** to paste its JSON into a chatbot builder or **Download JSON** to hand it to a developer. The export includes every question, both answers with their actions, the next step or end of the flow, and instructions to clarify uncertain answers and refer exceptions to a person. Practice answers are excluded. The wizard generates the export in your browser.
 
 ---
 

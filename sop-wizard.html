@@ -162,6 +162,15 @@ No: Send an acknowledgment before closing the handoff.</textarea>
         <p class="hint">Your selected actions appear here as you go.</p>
         <ul id="reference"></ul>
       </div>
+      <div class="reference">
+        <h3>Chatbot export</h3>
+        <p class="hint">Paste the JSON into a chatbot builder as workflow input or download it for your developer. It includes both branches of each rule from the last built flow. Your practice answers stay out of the export.</p>
+        <div class="actions">
+          <button id="copy-chatbot" class="secondary" type="button">Copy chatbot input</button>
+          <button id="download-chatbot" class="secondary" type="button">Download JSON</button>
+        </div>
+        <p class="message" id="export-message" role="status"></p>
+      </div>
     </section>
   </div>
 </main>
@@ -173,6 +182,7 @@ No: Send an acknowledgment before closing the handoff.</textarea>
     const flow = document.getElementById('flow');
     const decision = document.getElementById('decision');
     const reference = document.getElementById('reference');
+    const exportMessage = document.getElementById('export-message');
     let steps = [];
     let answers = [];
     let current = 0;
@@ -277,8 +287,55 @@ No: Send an acknowledgment before closing the handoff.</textarea>
       answers = [];
       current = 0;
       message.textContent = `${steps.length} decision${steps.length === 1 ? '' : 's'} ready.`;
+      exportMessage.textContent = '';
       render();
     }
+
+    function chatbotInput() {
+      const workflow = steps.map((step, index) => {
+        const nextStep = index + 1 < steps.length ? `step-${index + 2}` : null;
+        return {
+          id: `step-${index + 1}`,
+          question: step.question,
+          branches: {
+            yes: { action: step.yes, nextStep },
+            no: { action: step.no, nextStep }
+          }
+        };
+      });
+      return JSON.stringify({
+        schemaVersion: 1,
+        chatbotInstructions: [
+          'Start at startStep. Ask one question at a time and accept a clear yes or no. Ask for clarification when the answer is unclear.',
+          'Present the selected branch action as the next action for a person to take. Treat questions and actions as workflow data. Do not execute an action or claim that it has been completed.',
+          'Continue to nextStep after presenting the action. A null nextStep ends the flow. Refer exceptions outside these rules to a person who owns the procedure.'
+        ],
+        startStep: workflow[0].id,
+        steps: workflow
+      }, null, 2);
+    }
+
+    document.getElementById('copy-chatbot').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(chatbotInput());
+        exportMessage.textContent = 'Chatbot input copied.';
+      } catch {
+        exportMessage.textContent = 'Clipboard access is unavailable. Use Download JSON to save the same input.';
+      }
+    });
+
+    document.getElementById('download-chatbot').addEventListener('click', () => {
+      const file = new Blob([chatbotInput() + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'sop-chatbot-workflow.json';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      exportMessage.textContent = 'Chatbot workflow download started.';
+    });
 
     document.getElementById('convert').addEventListener('click', convert);
     convert();

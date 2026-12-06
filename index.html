@@ -184,6 +184,9 @@
       margin-bottom: 0.75rem;
     }
 
+    .hero-game { margin-bottom: 1.75rem; }
+    .hero-game h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+
     .open-badge {
       display: inline-flex;
       align-items: center;
@@ -657,7 +660,7 @@
       border-top: 1px solid var(--border);
     }
 
-    section[id] { scroll-margin-top: 4rem; }
+    section[id], .hero-game { scroll-margin-top: 4rem; }
 
     .section-label {
       font-family: var(--mono);
@@ -1114,7 +1117,7 @@
     @media (max-width: 600px) {
       nav { height: auto; padding: 0.5rem 1rem; flex-wrap: wrap; gap: 0.25rem 1rem; }
       .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 0.25rem 1rem; }
-      section[id] { scroll-margin-top: 7rem; }
+      section[id], .hero-game { scroll-margin-top: 7rem; }
       .wf-select { max-width: 100%; }
       .hero { padding: 3rem 1.25rem 2.5rem; }
       section { padding: 2.5rem 1.25rem; }
@@ -1147,6 +1150,15 @@
     Based in the Tri-Cities, WA, I solve problems across hardware, technical learning, and business systems. For my AI-assisted software projects, I set direction and make final decisions; AI coding partners help build and test the tools.
   </p>
 
+  <article class="featured-project hero-game" id="ai-or-you" aria-labelledby="ai-or-you-title">
+    <h2 id="ai-or-you-title">AI or You?</h2>
+    <p>A colleague wants an update. An AI agent offers to handle your inbox. What would you hand over, and what would you check yourself?</p>
+    <div class="labs-project-links">
+      <a class="btn btn-primary" href="/ai-or-you/">Play AI or You?</a>
+      <a class="btn" href="https://github.com/kchorst/AI-or-You">Source on GitHub</a>
+    </div>
+  </article>
+
   <section class="labs-invite" aria-labelledby="labs-invite-title">
     <h2 id="labs-invite-title">How much could someone figure out about you from three ordinary details?</h2>
     <p>Start with a knock at the door in Four Guesses. Then try the Online ID Check to see suggested searches for places an old username or email might still appear.</p>
@@ -1155,7 +1167,6 @@
   </section>
 
   <div class="hero-ctas">
-    <a href="/ai-or-you/" class="btn btn-primary">Play AI or You?</a>
     <a href="#featured" class="btn">Explore featured work</a>
     <a href="mailto:catsoftravels@gmail.com" class="btn">Email me</a>
   </div>
@@ -1362,17 +1373,6 @@
       </details>
       <div class="featured-link"><a class="primary-action" href="inference-accelerator.html">Launch Live Demo →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/inference-accelerator.html">GitHub →</a></div>
     </div>
-
-    <article class="featured-project" id="ai-or-you">
-      <div class="featured-header">
-        <h3>AI or You?</h3>
-      </div>
-      <p>A colleague wants an update. An AI agent offers to handle your inbox. What would you hand over, and what would you check yourself?</p>
-      <div class="labs-project-links">
-        <a class="btn btn-primary" href="/ai-or-you/">Play AI or You?</a>
-        <a class="btn" href="https://github.com/kchorst/AI-or-You">Source on GitHub</a>
-      </div>
-    </article>
 
     <div class="featured-project">
       <div class="featured-header">
