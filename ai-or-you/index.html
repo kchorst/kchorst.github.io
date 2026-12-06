@@ -69,7 +69,20 @@ footer summary:focus-visible, footer a:focus-visible { outline-color: var(--focu
 .primary { background: #2d5be3; border-color: #6b8ef0; color: var(--game-ink); }
 .primary:hover:not(:disabled) { background: #2447b6; }
 .quiet { border-color: transparent; color: var(--game-muted); background: transparent; }
-.spot-link { align-self: center; margin-left: auto; padding: .35rem 0 .35rem .2rem; font-size: .875rem; }
+.round-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.round-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.round-forward { grid-column: 2; justify-self: end; }
+.prompt-trigger { font-size: .875rem; text-decoration: underline; text-underline-offset: .18em; }
+.check-dialog {
+  width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--game-line);
+  border-radius: 12px; background: var(--panel); color: var(--game-ink); padding: 1.15rem;
+  box-shadow: 0 12px 36px #0b122ab0;
+}
+.check-dialog::backdrop { background: #0b122aae; }
+.check-dialog h2 { color: var(--cyan); }
+.check-dialog p { margin-block: .65rem .9rem; }
+.check-dialog form { display: flex; justify-content: flex-end; }
+.check-dialog button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .lean-intro { margin: 0 0 .55rem; font-weight: 650; }
 .lean-bar { display: flex; height: 8px; overflow: hidden; border-radius: 8px; margin: 0 0 .8rem; }
 .lean-bar .delegate { background: var(--cyan); }
@@ -121,71 +134,64 @@ const personal = [
     title: 'A colleague’s email',
     priorities: ["Draft with AI", "Write in your own voice"],
     speedChoice: 0,
-    check: 'email',
     situation: 'A colleague emails for a project update. You have the latest status in your notes.',
     choices: ['Give AI your notes and ask it to draft a reply', 'Write the reply yourself'],
     reveals: ['You have a draft ready and in AI speak.', 'Your decision, your words, and your tone, but also your time.'],
-    tip: 'Read the reply once in your own voice before you send it.'
+    prompt: "Which promises or deadlines in this draft aren’t in my notes?"
   },
   {
     title: 'The project update',
     priorities: ["Get a quick briefing", "Build your own conclusions"],
     speedChoice: 0,
-    check: 'report',
     situation: 'You’re giving the team a project update based on a long report.',
     choices: ['Ask AI for a briefing', 'Read it yourself'],
     reveals: ['Quick response, but AI conclusions.', 'Time needed to craft your own update.'],
-    tip: 'Open the source for the point you’re most likely to be asked about.'
+    prompt: "Show the page or section behind each conclusion I plan to share."
   },
   {
     title: 'The shared folder',
     priorities: ["Get a quick overview", "Read the project records"],
     speedChoice: 0,
-    check: 'library',
     situation: 'You’re taking over a project. Its records are in a shared folder.',
     choices: ['Ask AI where things stand', 'Go through the files yourself'],
     reveals: ['Quick overview. AI’s conclusions.', 'You plow through it all. Your analysis, your decision.'],
-    tip: 'Check the file and date behind any open item you plan to repeat.'
+    prompt: "Which files support this status, and which files did you miss?"
   },
   {
     title: 'The company AI',
     priorities: ["Stay with the company tool", "Use the tool that works better for you"],
     speedChoice: 1,
-    check: 'tool',
     situation: 'You keep reworking the answers from the company’s AI. You know another tool that might work better.',
     choices: ['Stick with the company AI', 'Switch to your preferred AI'],
     reveals: ['Convenient agent with flawed answers in your field.', 'Your tool is better, yet is it approved for the content?'],
-    tip: 'Check whether the tool is approved for the content you plan to use.'
+    prompt: "Give both tools the same sample task. What could I compare in their answers?"
   },
   {
     title: 'The agent’s draft',
     priorities: ["Delegate the revision", "Own every edit"],
     speedChoice: 0,
-    check: 'revision',
     situation: 'The agent drafted a project handoff. Two action items need new owners.',
     choices: ['Ask the agent to revise it', 'Make the edits yourself'],
     reveals: ['Quick fix, but you’ll probably review it again.', 'Takes longer, but every edit is yours.'],
-    tip: 'When AI revises a draft, check what changed beyond the requested edit.'
+    prompt: "What changed beyond the edits I asked for?"
   },
   {
     title: 'Routine replies',
     priorities: ["Hand off routine replies", "Review replies in your name"],
     speedChoice: 0,
-    check: 'sending',
     situation: 'An AI agent offers to handle routine replies in your inbox.',
     choices: ['Let the agent send', 'Review before sending'],
     reveals: ['Less inbox work, but AI’s replies are in your name.', 'You own the replies as before, but the agent could speed things up.'],
-    tip: 'Decide which commitments always need your approval.'
+    prompt: "Show me the replies and who would get them before you send anything."
   },
   {
     title: 'Your workday',
     priorities: ["Delegate calendar changes", "Keep control of your calendar"],
     speedChoice: 0,
-    check: 'calendar',
     situation: 'An AI scheduler offers to rearrange your workday around meetings and tasks.',
     choices: ['Let AI rearrange your day', 'Review the plan first'],
     reveals: ['Less calendar work, but AI decides what moves.', 'You decide what moves, but you still spend the time.'],
-    tip: 'Mark the calendar blocks the scheduler should leave alone.'
+    prompt: "What would you move, and what would you leave in place?"
   }
 ];
 
@@ -194,51 +200,46 @@ const lead = [
     title: 'The limited beta',
     priorities: ["Get user feedback sooner", "Test more edge cases"],
     speedChoice: 0,
-    check: 'beta',
     situation: 'The agent passed the everyday tests. A small group is ready to try it.',
     choices: ['Start the limited beta', 'Test more edge cases yourself'],
     reveals: ['Real feedback sooner, but testers may hit an edge case first.', 'You test with edge cases, but users can’t use the tool yet.'],
-    tip: 'Give beta testers a clear way to flag unexpected behavior.'
+    prompt: "Give me one everyday test, one edge case, and one case that should go to a person."
   },
   {
     title: 'The Saturday appointment',
     priorities: ["Let the agent handle it", "Reschedule accurately yourself"],
     speedChoice: 0,
-    check: 'exception',
     situation: 'An online customer service agent reschedules appointments. A customer asks for Saturday, but your team works weekdays.',
     choices: ['Let the agent reschedule', 'Reschedule it yourself'],
     reveals: ['The agent books Saturday, and a teammate has to fix it.', 'You book a slot your team can cover, but it takes time away from your own work.'],
-    tip: 'Decide when appointment requests should go to a person.'
+    prompt: "What can you offer within our working hours? Stop before booking."
   },
   {
     title: 'Time back',
     priorities: ["Take on more work now", "Protect time for existing projects"],
     speedChoice: 0,
-    check: 'time',
     situation: 'AI has freed up time for your team. In a staff meeting, your manager says another project needs an owner.',
     choices: ['Offer to take it on', 'Keep the time open'],
     reveals: ['Your team steps up, but existing projects lose time.', 'You dodge the extra work, but another team gets the chance to shine.'],
-    tip: 'Count time saved after review and rework before committing it.'
+    prompt: "How much time did we save after review and corrections?"
   },
   {
     title: 'Two recommendations',
     priorities: ["Make a quick decision", "Investigate both recommendations"],
     speedChoice: 0,
-    check: 'recommendations',
     situation: 'Two teams used different AI tools to review the same proposal and came back with opposing recommendations.',
     choices: ['Pick one recommendation', 'Investigate both sides'],
     reveals: ['Quick decision, but you discount the other AI’s recommendation.', 'A better-grounded decision, but it takes time.'],
-    tip: 'Find the source or assumption that would change the decision.'
+    prompt: "What evidence supports each recommendation, and where do they differ?"
   },
   {
     title: 'Customer information',
     priorities: ["Automate prompt filtering", "Set rules with the team and HR"],
     speedChoice: 0,
-    check: 'privacy',
     situation: 'IT flags that your team may be sending confidential customer information to a public AI tool. How do you prevent it from happening again?',
     choices: ['Have IT filter prompts for customer information', 'Set rules with the team and HR'],
     reveals: ['Fast and automatic, but false alarms can make the team feel mistrusted.', 'Takes more time, but the team helps set rules HR can enforce.'],
-    tip: 'Make it clear which customer information may go into which tool.'
+    prompt: "Using invented examples, show what the filter should allow and what it should flag."
   }
 ];
 
@@ -275,10 +276,9 @@ function restore() {
   return true;
 }
 
-function spotLink(parent, label, check, finished = false) {
-  const link = add(parent, 'a', label, 'spot-link');
-  const suffix = check ? '?check=' + encodeURIComponent(check) : '';
-  link.href = './spot-check.html' + suffix;
+function spotLink(parent) {
+  const link = add(parent, 'a', 'AI prompts for checking work');
+  link.href = './spot-check.html';
   link.target = '_blank';
   link.rel = 'noopener';
   link.addEventListener('click', event => {
@@ -288,12 +288,12 @@ function spotLink(parent, label, check, finished = false) {
         section: rounds === lead ? 'lead' : 'personal',
         index,
         choices: played.map(({option}) => option),
-        finished
+        finished: true
       }));
     } catch { return; }
     event.preventDefault();
     history.replaceState(null, '', '#resume');
-    window.location.assign(link.href + (suffix ? '&' : '?') + 'from=game');
+    window.location.assign(link.href + '?from=game');
   });
 }
 
@@ -328,6 +328,20 @@ function introduce() {
   button(actions, 'Play AI or You?', 'primary', () => render());
 }
 
+function showPrompt(round) {
+  const dialog = add(game, 'dialog', '', 'check-dialog');
+  dialog.setAttribute('aria-labelledby', 'suggested-prompt-title');
+  const title = add(dialog, 'h2', 'Suggested AI prompt');
+  title.id = 'suggested-prompt-title';
+  add(dialog, 'p', round.prompt);
+  const actions = add(dialog, 'form');
+  actions.method = 'dialog';
+  const close = add(actions, 'button', 'Close', 'primary');
+  close.autofocus = true;
+  dialog.addEventListener('close', () => dialog.remove(), {once: true});
+  dialog.showModal();
+}
+
 function render() {
   game.replaceChildren();
   const round = rounds[index];
@@ -350,7 +364,7 @@ function render() {
   const result = add(game, 'p', '', 'result');
   result.setAttribute('aria-live', 'polite');
   result.tabIndex = -1;
-  const actions = add(game, 'div', '', 'actions');
+  const actions = add(game, 'div', '', 'actions round-actions');
 
   function reveal() {
     buttons.forEach((item, i) => {
@@ -363,13 +377,18 @@ function render() {
 
   function updateActions() {
     actions.replaceChildren();
-    if (picked !== null && index + 1 < rounds.length) {
-      button(actions, 'Next', 'primary', () => { index++; render(); });
-    } else if (picked !== null && rounds === personal) {
-      button(actions, 'Play as team lead', 'primary', () => { rounds = lead; index = 0; render(); });
+    const secondary = add(actions, 'div', '', 'round-secondary');
+    const finalRound = picked !== null && rounds === lead && index + 1 === lead.length;
+    if (!finalRound) button(secondary, 'Finish', 'quiet', finish);
+    if (picked === null) return;
+    button(secondary, 'Try this', 'quiet prompt-trigger', () => showPrompt(round));
+    if (index + 1 < rounds.length) {
+      button(actions, 'Next', 'primary round-forward', () => { index++; render(); });
+    } else if (rounds === personal) {
+      button(actions, 'Play as team lead', 'primary round-forward', () => { rounds = lead; index = 0; render(); });
+    } else {
+      button(actions, 'Finish', 'primary round-forward', finish);
     }
-    button(actions, 'Finish', picked !== null && rounds === lead && index + 1 === lead.length ? 'primary' : 'quiet', finish);
-    if (picked !== null) spotLink(actions, 'Spot-check this', round.check);
   }
 
   if (picked === null) updateActions();
@@ -394,6 +413,14 @@ function showLean() {
   const grid = add(game, 'div', '', 'lean-grid');
   addLeanGroup(grid, 'Speed & delegation', 'Move faster, with AI output you may still need to screen.', 'delegate', delegate);
   addLeanGroup(grid, 'Time & oversight', 'Take time to check accuracy or stand behind the result.', 'review', review);
+  return delegate.length;
+}
+
+function suggestNext(delegated, total) {
+  if (delegated === 0) return 'Try handing AI one low-stakes first draft and see what it saves you after review.';
+  if (delegated > total / 2) return 'Before AI speaks for you, check what it’s promising or claiming in your name.';
+  if (delegated < total / 2) return 'Try giving AI one routine step you usually keep, then check the result yourself.';
+  return 'On your next task, decide what AI can handle and what you’ll check before it goes out.';
 }
 
 function addLeanGroup(grid, title, description, className, entries) {
@@ -413,9 +440,8 @@ function finish() {
   game.replaceChildren();
   heading(played.length ? 'How you leaned' : 'Before you go', true);
   if (played.length) {
-    const last = played[played.length - 1];
-    showLean();
-    add(game, 'p', last.round.tip, 'takeaway');
+    const delegated = showLean();
+    add(game, 'p', suggestNext(delegated, played.length), 'takeaway');
     const recap = add(game, 'details');
     add(recap, 'summary', 'Your choices');
     const list = add(recap, 'ul', '', 'summary-list');
@@ -429,9 +455,9 @@ function finish() {
   }
 
   const practice = add(game, 'p', '', 'game-links');
-  if (played.length) spotLink(practice, 'Spot-check your AI work', null, true);
+  if (played.length) spotLink(practice);
   else {
-    const checks = add(practice, 'a', 'Spot-check your AI work');
+    const checks = add(practice, 'a', 'AI prompts for checking work');
     checks.href = './spot-check.html';
   }
   const back = add(practice, 'a', 'Back to the portfolio');
