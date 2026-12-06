@@ -13,7 +13,7 @@ I solve problems across hardware, technical learning, and business systems. For 
 ## Portfolio & Demos
 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
-* **AI or You?:** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
+* **AI or You:** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
 * **1-Click Workflow Multiplier Studio:** [Interactive Concept Demo](https://kchorst.github.io/workflow-multiplier.html)
 * **SOP-to-Interactive Wizard:** [Live Browser Demo](https://kchorst.github.io/sop-wizard.html)
 * **Inference Accelerator:** [Live Browser Simulator](https://kchorst.github.io/inference-accelerator.html)

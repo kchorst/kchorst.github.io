@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI or You? | A workplace game by Kevin Horst</title>
+<title>AI or You | A workplace game by Kevin Horst</title>
 <meta name="description" content="Make a few everyday workplace calls about AI. See what you gain, what you give up, and where you keep the final say.">
-<meta property="og:title" content="AI or You?">
+<meta property="og:title" content="AI or You">
 <meta property="og:description" content="A short workplace game about when to hand a task to AI and when to keep the final say.">
 <meta property="og:url" content="https://kchorst.github.io/ai-or-you/">
 <link rel="canonical" href="https://kchorst.github.io/ai-or-you/">
@@ -111,8 +111,8 @@ footer li { margin-bottom: .5rem; }
 </style>
 </head>
 <body>
-<header><div class="wrap brand">AI or You?</div></header>
-<main class="wrap"><section class="card" id="game" aria-label="AI or You?"></section></main>
+<header><div class="wrap brand">AI or You</div></header>
+<main class="wrap"><section class="card" id="game" aria-label="AI or You"></section></main>
 <footer class="wrap">
 <details>
 <summary>References</summary>
@@ -341,7 +341,7 @@ function introduce() {
   add(game, 'p', 'A colleague needs an update. An agent offers to answer your inbox. Make the call and see the trade-off.', 'intro-copy');
   add(game, 'p', 'Seven quick choices, with five optional team-lead choices afterward. Finish whenever you like.', 'intro-detail');
   const actions = add(game, 'div', '', 'actions');
-  button(actions, 'Play AI or You?', 'primary', () => render());
+  button(actions, 'Play AI or You', 'primary', () => render());
 }
 
 function startTeamLead() {
