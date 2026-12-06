@@ -69,7 +69,7 @@ footer summary:focus-visible, footer a:focus-visible { outline-color: var(--focu
 .primary { background: #2d5be3; border-color: #6b8ef0; color: var(--game-ink); }
 .primary:hover:not(:disabled) { background: #2447b6; }
 .quiet { border-color: transparent; color: var(--game-muted); background: transparent; }
-.round-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.round-actions { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content); align-items: start; }
 .round-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
 .round-forward { grid-column: 2; justify-self: end; }
 .prompt-trigger { font-size: .875rem; text-decoration: underline; text-underline-offset: .18em; }
@@ -167,8 +167,8 @@ const personal = [
     situation: 'You keep reworking the answers from the company’s AI. You know another tool that might work better.',
     choices: ['Stick with the company AI', 'Switch to your preferred AI'],
     reveals: ['Convenient agent with flawed answers in your field.', 'Your tool is better, yet is it approved for the content?'],
-    prompt: "Give both tools the same sample task. What could I compare in their answers?",
-    experiments: {1: 'Run the same sample task in both tools, then see how AI rates the two outputs against your criteria.'}
+    prompt: 'Here’s a sample task you keep getting wrong and an example of a good answer. What detail did you miss? Try again using that detail.',
+    experiments: {1: 'Check whether your preferred AI is approved for the material. Try it on a fictional version of a task the company AI keeps getting wrong. See whether it gets right the part you usually redo.'}
   },
   {
     title: 'The agent’s draft',
@@ -177,8 +177,8 @@ const personal = [
     situation: 'The agent drafted a project handoff. Two action items need new owners.',
     choices: ['Ask the agent to revise it', 'Make the edits yourself'],
     reveals: ['Quick fix, but you’ll probably review it again.', 'Takes longer, but every edit is yours.'],
-    prompt: "What changed beyond the edits I asked for?",
-    experiments: {1: 'Give AI the revised action list and ask it to find the note that confirms each owner.'}
+    prompt: 'Compare the original and revised handoff. Show me who owns each of the two action items now, and flag any other edits you made.',
+    experiments: {1: 'After you update the two owners, ask AI to scan the handoff for any places that still assign those tasks to the previous owners.'}
   },
   {
     title: 'Routine replies',
@@ -275,9 +275,10 @@ function restore() {
   clearResume();
   if (!saved || !Array.isArray(saved.choices) || !saved.choices.length ||
       !saved.choices.every(choice => choice === 0 || choice === 1)) return false;
-  const all = [...personal, ...lead];
   const deck = saved.section === 'lead' ? lead : personal;
-  const offset = deck === lead ? personal.length : 0;
+  const offset = deck === lead ? (saved.personalCount ?? personal.length) : 0;
+  if (!Number.isInteger(offset) || offset < 0 || offset > personal.length) return false;
+  const all = deck === lead ? [...personal.slice(0, offset), ...lead] : personal;
   if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= deck.length ||
       saved.choices.length > all.length ||
       (saved.choices.length !== offset + saved.index + 1 &&
@@ -301,6 +302,7 @@ function spotLink(parent) {
       sessionStorage.setItem(resumeKey, JSON.stringify({
         section: rounds === lead ? 'lead' : 'personal',
         index,
+        personalCount: played.filter(({round}) => personal.includes(round)).length,
         choices: played.map(({option}) => option),
         finished: true
       }));
@@ -340,6 +342,12 @@ function introduce() {
   add(game, 'p', 'Seven quick choices, with five optional team-lead choices afterward. Finish whenever you like.', 'intro-detail');
   const actions = add(game, 'div', '', 'actions');
   button(actions, 'Play AI or You?', 'primary', () => render());
+}
+
+function startTeamLead() {
+  rounds = lead;
+  index = 0;
+  render();
 }
 
 function showPrompt(round, option) {
@@ -400,7 +408,7 @@ function render() {
     if (index + 1 < rounds.length) {
       button(actions, 'Next', 'primary round-forward', () => { index++; render(); });
     } else if (rounds === personal) {
-      button(actions, 'Play as team lead', 'primary round-forward', () => { rounds = lead; index = 0; render(); });
+      button(actions, 'Play 5 team-lead rounds', 'primary round-forward', startTeamLead);
     } else {
       button(actions, 'Finish', 'primary round-forward', finish);
     }
@@ -469,6 +477,10 @@ function finish() {
     add(game, 'p', 'Before your next AI handoff, decide what you’ll check yourself.', 'takeaway');
   }
 
+  if (rounds === personal) {
+    const next = add(game, 'div', '', 'actions');
+    button(next, 'Play 5 team-lead rounds', 'primary', startTeamLead);
+  }
   const practice = add(game, 'p', '', 'game-links');
   if (played.length) spotLink(practice);
   else {
