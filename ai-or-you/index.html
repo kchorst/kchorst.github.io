@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI or You? | A workplace game by Kevin Horst</title>
+<meta name="description" content="Make a few everyday workplace calls about AI. See what you gain, what you give up, and where you keep the final say.">
+<meta property="og:title" content="AI or You?">
+<meta property="og:description" content="A short workplace game about when to hand a task to AI and when to keep the final say.">
+<meta property="og:url" content="https://kchorst.github.io/ai-or-you/">
+<link rel="canonical" href="https://kchorst.github.io/ai-or-you/">
+<style>
+:root {
+  color-scheme: light dark;
+  --surface: #fff; --ground: #f6f6f8; --ink: #111118; --muted: #444450;
+  --accent: #2d5be3; --line: #d6d6de; --focus: #2d5be3;
+  --frame: #131724; --panel: #1c2337; --panel-hover: #25314c;
+  --game-ink: #fff1d6; --game-muted: #e1d0b0; --game-line: #53617d;
+  --cyan: #7dd3fc; --indigo: #a6b7ff; --result: #162e42;
+  --mono: "Courier New", Courier, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #13131a; --ground: #1c1c26; --ink: #f0f0f6; --muted: #b8b8c8;
+    --accent: #9cb4ff; --line: #434359; --focus: #9cb4ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(100% - 2rem, 43rem); margin-inline: auto; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { padding-block: .95rem; font: 700 1.08rem/1.25 var(--mono); }
+main { margin-block: clamp(.9rem, 6vw, 3rem) 1rem; }
+.card {
+  padding: clamp(.85rem, 4.5vw, 2rem); border-radius: 14px; color: var(--game-ink);
+  background: radial-gradient(ellipse at top right, #244163 0%, transparent 48%),
+              linear-gradient(145deg, var(--frame), #191e30);
+  border: 1px solid #6b8ef0a0; box-shadow: 0 16px 36px #10172d29;
+}
+.progress {
+  color: var(--cyan); font: 700 .875rem/1.3 var(--mono);
+  letter-spacing: .045em; margin: 0 0 .35rem;
+}
+.track { display: flex; gap: 4px; margin-block: 0 1.15rem; }
+.track span { flex: 1; height: 3px; border-radius: 4px; background: #39465f; }
+.track .complete { background: #6b8ef0; }
+.track .current { background: var(--cyan); }
+h1 { font-family: Georgia, "Noto Serif", "DejaVu Serif", serif; font-size: clamp(1.28rem, 4.4vw, 1.85rem); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 1rem; }
+h2 { font-size: 1rem; line-height: 1.3; margin: 0; }
+.choices, .lean-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.4rem, 2vw, .75rem); }
+button {
+  font: inherit; font-weight: 650; cursor: pointer; color: var(--game-ink);
+  background: var(--panel); border: 1px solid var(--game-line); border-radius: 8px;
+  min-height: 44px; padding: .56rem .8rem;
+}
+.choice { text-align: left; min-height: 60px; padding: .65rem clamp(.45rem, 2.4vw, .85rem); overflow-wrap: break-word; line-height: 1.25; }
+button:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--indigo); }
+button:focus-visible, .card a:focus-visible, summary:focus-visible, .card [tabindex]:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+footer summary:focus-visible, footer a:focus-visible { outline-color: var(--focus); }
+.choice.chosen { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); background: var(--result); }
+.choice:disabled { cursor: default; }
+.choice:disabled:not(.chosen) { color: var(--game-muted); }
+.result { border-left: 3px solid var(--cyan); border-radius: 5px; background: var(--result); padding: .65rem .8rem; margin: .8rem 0 0; font-weight: 600; }
+.result:empty { border: 0; padding: 0; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.primary { background: #2d5be3; border-color: #6b8ef0; color: var(--game-ink); }
+.primary:hover:not(:disabled) { background: #2447b6; }
+.quiet { border-color: transparent; color: var(--game-muted); background: transparent; }
+.lean-intro { margin: 0 0 .55rem; font-weight: 650; }
+.lean-bar { display: flex; height: 8px; overflow: hidden; border-radius: 8px; margin: 0 0 .8rem; }
+.lean-bar .delegate { background: var(--cyan); }
+.lean-bar .review { background: var(--indigo); }
+.lean-group { min-width: 0; border: 1px solid var(--game-line); border-radius: 8px; background: var(--panel); padding: clamp(.5rem, 2vw, .8rem); }
+.lean-group.delegate h2 { color: var(--cyan); }
+.lean-group.review h2 { color: var(--indigo); }
+.lean-description, .lean-empty { font-size: .875rem; color: var(--game-muted); margin: .3rem 0 .5rem; }
+.lean-list { font-size: .875rem; line-height: 1.4; padding: 0; margin: 0; list-style: none; }
+.lean-list li { padding-block: .3rem; border-top: 1px solid #44516c; }
+.takeaway { background: var(--result); border-radius: 6px; padding: .65rem .75rem; margin: .8rem 0; }
+.summary-list { list-style: none; padding: 0; margin: .45rem 0 0; }
+.summary-list li { padding: .55rem 0; border-top: 1px solid var(--game-line); }
+.summary-list strong, .summary-list span { display: block; }
+.summary-list span { color: var(--game-muted); }
+.intro-copy { margin: 0 0 .75rem; max-width: 33rem; }
+.intro-detail { font-size: .925rem; color: var(--game-muted); margin: 0 0 1rem; }
+.game-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0 0; }
+.pitch { margin: 1rem 0 0; }
+a { color: var(--accent); text-underline-offset: .16em; }
+.card a { color: var(--cyan); }
+footer { margin-bottom: 2rem; color: var(--muted); font-size: .875rem; }
+summary { width: fit-content; cursor: pointer; padding: .25rem 0; }
+footer ul { padding-left: 1.2rem; }
+footer li { margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap brand">AI or You?</div></header>
+<main class="wrap"><section class="card" id="game" aria-label="AI or You?"></section></main>
+<footer class="wrap">
+<details>
+<summary>References</summary>
+<p>These are fictional workplace scenarios. The sources document related uses and concerns. <a href="https://github.com/kchorst/AI-or-You/blob/main/REFERENCES.md">See the evidence for each round</a>.</p>
+<ul>
+<li>Workplace writing and email: <a href="https://www.gallup.com/workplace/712736/organizational-adoption-jumps-six-points.aspx">Gallup’s workplace AI survey</a> and <a href="https://www.deloitte.com/uk/en/issues/generative-ai/genai-workforce-survey-productivity.html">Deloitte’s UK workforce survey</a>.</li>
+<li>Document summaries and internal search: <a href="https://www.gov.uk/government/publications/an-evaluation-of-dwps-microsoft-copilot-365-trial/an-evaluation-of-dwps-microsoft-365-copilot-trial">UK Department for Work and Pensions trial</a>. The <a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html">cross-government trial</a> describes difficulty identifying which files a folder-based agent used. Whole-project synthesis is an anticipatory round.</li>
+<li>Automatic email and scheduling: <a href="https://www.salesforce.com/customer-stories/agentforce-for-sales">Salesforce’s own deployment</a> and <a href="https://reclaim.ai/customers/vella">Reclaim’s Vella case study</a> document specific deployments. Broad adoption rates for either workflow remain unclear.</li>
+<li>Agent rollout and handoffs: <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025">McKinsey’s survey on agent adoption</a> and <a href="https://arxiv.org/abs/2605.14830">the Alibaba customer-service field experiment</a>. The Saturday booking is fictional.</li>
+<li>Time savings and review: <a href="https://www.census.gov/library/stories/2026/08/ai-use-at-work.html">U.S. Census Bureau survey of time saved</a> and <a href="https://assets.kpmg.com/content/dam/kpmg/au/pdf/2025/trust-in-ai-global-insights-2025-full-report.pdf#page=78">University of Melbourne and KPMG survey on checking AI output</a>.</li>
+<li>Customer information and safeguards: <a href="https://www.pewresearch.org/wp-content/uploads/sites/20/2025/04/pi_2025.04.03_us-public-and-ai-experts_report.pdf#page=28">Pew’s survey of concerns</a>, <a href="https://assets.kpmg.com/content/dam/kpmg/au/pdf/2025/trust-in-ai-global-insights-2025-full-report.pdf#page=78">the Melbourne/KPMG survey on sharing company information</a>, and <a href="https://www.netskope.com/resources/cloud-and-threat-reports/cloud-and-threat-report-2026">Netskope’s detected policy violations</a>. The exact rate for sharing confidential customer data specifically remains unclear. <a href="https://www.cyber.gov.au/publication/engaging-with-artificial-intelligence">Australian Cyber Security Centre guidance</a> covers sensitive information and organizational approval.</li>
+</ul>
+</details>
+</footer>
+<noscript><p class="wrap">Enable JavaScript to play.</p></noscript>
+<script>
+const personal = [
+  {
+    title: 'A colleague’s email',
+    priorities: ["Draft with AI", "Write in your own voice"],
+    speedChoice: 0,
+    situation: 'A colleague emails for a project update. You have the latest status in your notes.',
+    choices: ['Give AI your notes and ask it to draft a reply', 'Write the reply yourself'],
+    reveals: ['You have a draft ready and in AI speak.', 'Your decision, your words, and your tone, but also your time.'],
+    tip: 'Read the reply once in your own voice before you send it.'
+  },
+  {
+    title: 'The project update',
+    priorities: ["Get a quick briefing", "Build your own conclusions"],
+    speedChoice: 0,
+    situation: 'You’re giving the team a project update based on a long report.',
+    choices: ['Ask AI for a briefing', 'Read it yourself'],
+    reveals: ['Quick response, but AI conclusions.', 'Time needed to craft your own update.'],
+    tip: 'Open the source for the point you’re most likely to be asked about.'
+  },
+  {
+    title: 'The shared folder',
+    priorities: ["Get a quick overview", "Read the project records"],
+    speedChoice: 0,
+    situation: 'You’re taking over a project. Its records are in a shared folder.',
+    choices: ['Ask AI where things stand', 'Go through the files yourself'],
+    reveals: ['Quick overview. AI’s conclusions.', 'You plow through it all. Your analysis, your decision.'],
+    tip: 'Check the file and date behind any open item you plan to repeat.'
+  },
+  {
+    title: 'The company AI',
+    priorities: ["Stay with the company tool", "Use the tool that works better for you"],
+    speedChoice: 1,
+    situation: 'You keep reworking the answers from the company’s AI. You know another tool that might work better.',
+    choices: ['Stick with the company AI', 'Switch to your preferred AI'],
+    reveals: ['Convenient agent with flawed answers in your field.', 'Your tool is better, yet is it approved for the content?'],
+    tip: 'Check whether the tool is approved for the content you plan to use.'
+  },
+  {
+    title: 'The agent’s draft',
+    priorities: ["Delegate the revision", "Own every edit"],
+    speedChoice: 0,
+    situation: 'The agent drafted a project handoff. Two action items need new owners.',
+    choices: ['Ask the agent to revise it', 'Make the edits yourself'],
+    reveals: ['Quick fix, but you’ll probably review it again.', 'Takes longer, but every edit is yours.'],
+    tip: 'When AI revises a draft, check what changed beyond the requested edit.'
+  },
+  {
+    title: 'Routine replies',
+    priorities: ["Hand off routine replies", "Review replies in your name"],
+    speedChoice: 0,
+    situation: 'An AI agent offers to handle routine replies in your inbox.',
+    choices: ['Let the agent send', 'Review before sending'],
+    reveals: ['Less inbox work, but AI’s replies are in your name.', 'You own the replies as before, but the agent could speed things up.'],
+    tip: 'Decide which commitments always need your approval.'
+  },
+  {
+    title: 'Your workday',
+    priorities: ["Delegate calendar changes", "Keep control of your calendar"],
+    speedChoice: 0,
+    situation: 'An AI scheduler offers to rearrange your workday around meetings and tasks.',
+    choices: ['Let AI rearrange your day', 'Review the plan first'],
+    reveals: ['Less calendar work, but AI decides what moves.', 'You decide what moves, but you still spend the time.'],
+    tip: 'Mark the calendar blocks the scheduler should leave alone.'
+  }
+];
+
+const lead = [
+  {
+    title: 'The limited beta',
+    priorities: ["Get user feedback sooner", "Test more edge cases"],
+    speedChoice: 0,
+    situation: 'The agent passed the everyday tests. A small group is ready to try it.',
+    choices: ['Start the limited beta', 'Test more edge cases yourself'],
+    reveals: ['Real feedback sooner, but testers may hit an edge case first.', 'You test with edge cases, but users can’t use the tool yet.'],
+    tip: 'Give beta testers a clear way to flag unexpected behavior.'
+  },
+  {
+    title: 'The Saturday appointment',
+    priorities: ["Let the agent handle it", "Reschedule accurately yourself"],
+    speedChoice: 0,
+    situation: 'An online customer service agent reschedules appointments. A customer asks for Saturday, but your team works weekdays.',
+    choices: ['Let the agent reschedule', 'Reschedule it yourself'],
+    reveals: ['The agent books Saturday, and a teammate has to fix it.', 'You book a slot your team can cover, but it takes time away from your own work.'],
+    tip: 'Decide when appointment requests should go to a person.'
+  },
+  {
+    title: 'Time back',
+    priorities: ["Take on more work now", "Protect time for existing projects"],
+    speedChoice: 0,
+    situation: 'AI has freed up time for your team. In a staff meeting, your manager says another project needs an owner.',
+    choices: ['Offer to take it on', 'Keep the time open'],
+    reveals: ['Your team steps up, but existing projects lose time.', 'You dodge the extra work, but another team gets the chance to shine.'],
+    tip: 'Count time saved after review and rework before committing it.'
+  },
+  {
+    title: 'Two recommendations',
+    priorities: ["Make a quick decision", "Investigate both recommendations"],
+    speedChoice: 0,
+    situation: 'Two teams used different AI tools to review the same proposal and came back with opposing recommendations.',
+    choices: ['Pick one recommendation', 'Investigate both sides'],
+    reveals: ['Quick decision, but you discount the other AI’s recommendation.', 'A better-grounded decision, but it takes time.'],
+    tip: 'Find the source or assumption that would change the decision.'
+  },
+  {
+    title: 'Customer information',
+    priorities: ["Automate prompt filtering", "Set rules with the team and HR"],
+    speedChoice: 0,
+    situation: 'IT flags that your team may be sending confidential customer information to a public AI tool. How do you prevent it from happening again?',
+    choices: ['Have IT filter prompts for customer information', 'Set rules with the team and HR'],
+    reveals: ['Fast and automatic, but false alarms can make the team feel mistrusted.', 'Takes more time, but the team helps set rules HR can enforce.'],
+    tip: 'Make it clear which customer information may go into which tool.'
+  }
+];
+
+const game = document.getElementById('game');
+let rounds = personal;
+let index = 0;
+let played = [];
+
+function add(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function button(parent, label, className, action) {
+  const element = add(parent, 'button', label, className);
+  element.type = 'button';
+  element.addEventListener('click', action);
+  return element;
+}
+
+function heading(text, focus) {
+  const h = add(game, 'h1', text);
+  h.tabIndex = -1;
+  if (focus) h.focus();
+  return h;
+}
+
+function introduce() {
+  game.replaceChildren();
+  heading('What would you hand to AI at work?', false);
+  add(game, 'p', 'A colleague needs an update. An agent offers to answer your inbox. Make the call and see the trade-off.', 'intro-copy');
+  add(game, 'p', 'Seven quick choices, with five optional team-lead choices afterward. Finish whenever you like.', 'intro-detail');
+  const actions = add(game, 'div', '', 'actions');
+  button(actions, 'Play AI or You?', 'primary', () => render());
+}
+
+function render() {
+  game.replaceChildren();
+  const round = rounds[index];
+  const section = rounds === personal ? 'Personal' : 'Team lead';
+  add(game, 'p', section + ' ' + (index + 1) + ' of ' + rounds.length, 'progress');
+  const track = add(game, 'div', '', 'track');
+  track.setAttribute('aria-hidden', 'true');
+  rounds.forEach((_, position) => add(track, 'span', '', position === index ? 'current' : position < index ? 'complete' : ''));
+  heading(round.situation, true);
+  const choices = add(game, 'div', '', 'choices');
+  let selected = false;
+  const buttons = round.choices.map((label, option) => button(choices, label, 'choice', () => {
+    if (selected) return;
+    selected = true;
+    played.push({round, option});
+    buttons.forEach((item, i) => {
+      item.disabled = true;
+      item.classList.toggle('chosen', i === option);
+    });
+    result.textContent = round.reveals[option];
+    updateActions();
+    result.focus();
+  }));
+  const result = add(game, 'p', '', 'result');
+  result.setAttribute('aria-live', 'polite');
+  result.tabIndex = -1;
+  const actions = add(game, 'div', '', 'actions');
+
+  function updateActions() {
+    actions.replaceChildren();
+    if (selected && index + 1 < rounds.length) {
+      button(actions, 'Next', 'primary', () => { index++; render(); });
+    } else if (selected && rounds === personal) {
+      button(actions, 'Play as team lead', 'primary', () => { rounds = lead; index = 0; render(); });
+    }
+    button(actions, 'Finish', selected && rounds === lead && index + 1 === lead.length ? 'primary' : 'quiet', finish);
+  }
+
+  updateActions();
+}
+
+function showLean() {
+  const delegate = played.filter(({round, option}) => option === round.speedChoice);
+  const review = played.filter(({round, option}) => option !== round.speedChoice);
+  const headline = delegate.length === review.length
+    ? 'You split your choices between speed and oversight.'
+    : delegate.length > review.length
+      ? 'You leaned toward speed and delegation.'
+      : 'You leaned toward taking time and keeping oversight.';
+  add(game, 'p', headline, 'lean-intro');
+
+  const bar = add(game, 'div', '', 'lean-bar');
+  bar.setAttribute('aria-hidden', 'true');
+  add(bar, 'span', '', 'delegate').style.flexGrow = delegate.length;
+  add(bar, 'span', '', 'review').style.flexGrow = review.length;
+
+  const grid = add(game, 'div', '', 'lean-grid');
+  addLeanGroup(grid, 'Speed & delegation', 'Move faster, with AI output you may still need to screen.', 'delegate', delegate);
+  addLeanGroup(grid, 'Time & oversight', 'Take time to check accuracy or stand behind the result.', 'review', review);
+}
+
+function addLeanGroup(grid, title, description, className, entries) {
+  const group = add(grid, 'section', '', 'lean-group ' + className);
+  const count = entries.length;
+  add(group, 'h2', title + ' (' + count + ')');
+  add(group, 'p', description, 'lean-description');
+  if (!count) {
+    add(group, 'p', 'No picks this run.', 'lean-empty');
+    return;
+  }
+  const list = add(group, 'ul', '', 'lean-list');
+  entries.forEach(({round, option}) => add(list, 'li', round.priorities[option]));
+}
+
+function finish() {
+  game.replaceChildren();
+  heading(played.length ? 'How you leaned' : 'Before you go', true);
+  if (played.length) {
+    const last = played[played.length - 1];
+    showLean();
+    add(game, 'p', last.round.tip, 'takeaway');
+    const recap = add(game, 'details');
+    add(recap, 'summary', 'Your choices');
+    const list = add(recap, 'ul', '', 'summary-list');
+    played.forEach(({round, option}) => {
+      const item = add(list, 'li');
+      add(item, 'strong', round.title + ' — ' + round.choices[option]);
+      add(item, 'span', round.reveals[option]);
+    });
+  } else {
+    add(game, 'p', 'Before your next AI handoff, decide what you’ll check yourself.', 'takeaway');
+  }
+
+  const practice = add(game, 'p', '', 'game-links');
+  const exercise = add(practice, 'a', 'Try it on a real task');
+  exercise.href = 'https://github.com/kchorst/AI-or-You/blob/main/DESIGN.md#after-the-game';
+  const back = add(practice, 'a', 'Back to the portfolio');
+  back.href = 'https://kchorst.github.io/#ai-or-you';
+
+  const pitch = add(game, 'p', '', 'pitch');
+  const profile = add(pitch, 'a', 'Hiring? Meet Kevin Horst.');
+  profile.href = 'https://github.com/kchorst';
+  const actions = add(game, 'div', '', 'actions');
+  button(actions, 'Play again', 'primary', () => {
+    rounds = personal;
+    index = 0;
+    played = [];
+    render();
+  });
+}
+
+introduce();
+</script>
+</body>
+</html>
