@@ -137,7 +137,8 @@ const personal = [
     situation: 'A colleague emails for a project update. You have the latest status in your notes.',
     choices: ['Give AI your notes and ask it to draft a reply', 'Write the reply yourself'],
     reveals: ['You have a draft ready and in AI speak.', 'Your decision, your words, and your tone, but also your time.'],
-    prompt: "Which promises or deadlines in this draft aren’t in my notes?"
+    prompt: "Which promises or deadlines in this draft aren’t in my notes?",
+    experiments: {1: 'Let AI read your draft alongside the earlier thread and flag any new promises.'}
   },
   {
     title: 'The project update',
@@ -146,7 +147,8 @@ const personal = [
     situation: 'You’re giving the team a project update based on a long report.',
     choices: ['Ask AI for a briefing', 'Read it yourself'],
     reveals: ['Quick response, but AI conclusions.', 'Time needed to craft your own update.'],
-    prompt: "Show the page or section behind each conclusion I plan to share."
+    prompt: "Show the page or section behind each conclusion I plan to share.",
+    experiments: {1: 'Invite AI to challenge your conclusion and cite the passage that makes the strongest case against it.'}
   },
   {
     title: 'The shared folder',
@@ -155,7 +157,8 @@ const personal = [
     situation: 'You’re taking over a project. Its records are in a shared folder.',
     choices: ['Ask AI where things stand', 'Go through the files yourself'],
     reveals: ['Quick overview. AI’s conclusions.', 'You plow through it all. Your analysis, your decision.'],
-    prompt: "Which files support this status, and which files did you miss?"
+    prompt: "Which files support this status, and which files did you miss?",
+    experiments: {1: 'Cross-check your assessment with AI against the meeting notes and decision log. See where the records support your reading and where they differ.'}
   },
   {
     title: 'The company AI',
@@ -164,7 +167,8 @@ const personal = [
     situation: 'You keep reworking the answers from the company’s AI. You know another tool that might work better.',
     choices: ['Stick with the company AI', 'Switch to your preferred AI'],
     reveals: ['Convenient agent with flawed answers in your field.', 'Your tool is better, yet is it approved for the content?'],
-    prompt: "Give both tools the same sample task. What could I compare in their answers?"
+    prompt: "Give both tools the same sample task. What could I compare in their answers?",
+    experiments: {1: 'Run the same sample task in both tools, then see how AI rates the two outputs against your criteria.'}
   },
   {
     title: 'The agent’s draft',
@@ -173,7 +177,8 @@ const personal = [
     situation: 'The agent drafted a project handoff. Two action items need new owners.',
     choices: ['Ask the agent to revise it', 'Make the edits yourself'],
     reveals: ['Quick fix, but you’ll probably review it again.', 'Takes longer, but every edit is yours.'],
-    prompt: "What changed beyond the edits I asked for?"
+    prompt: "What changed beyond the edits I asked for?",
+    experiments: {1: 'Give AI the revised action list and ask it to find the note that confirms each owner.'}
   },
   {
     title: 'Routine replies',
@@ -182,7 +187,8 @@ const personal = [
     situation: 'An AI agent offers to handle routine replies in your inbox.',
     choices: ['Let the agent send', 'Review before sending'],
     reveals: ['Less inbox work, but AI’s replies are in your name.', 'You own the replies as before, but the agent could speed things up.'],
-    prompt: "Show me the replies and who would get them before you send anything."
+    prompt: "Show me the replies and who would get them before you send anything.",
+    experiments: {1: 'Show AI a few examples of what your team considers routine. See which new drafts it flags for approval and why.'}
   },
   {
     title: 'Your workday',
@@ -191,7 +197,8 @@ const personal = [
     situation: 'An AI scheduler offers to rearrange your workday around meetings and tasks.',
     choices: ['Let AI rearrange your day', 'Review the plan first'],
     reveals: ['Less calendar work, but AI decides what moves.', 'You decide what moves, but you still spend the time.'],
-    prompt: "What would you move, and what would you leave in place?"
+    prompt: "What would you move, and what would you leave in place?",
+    experiments: {1: 'Walk AI through both schedules and ask what would have to move, shrink, or drop in each.'}
   }
 ];
 
@@ -203,7 +210,8 @@ const lead = [
     situation: 'The agent passed the everyday tests. A small group is ready to try it.',
     choices: ['Start the limited beta', 'Test more edge cases yourself'],
     reveals: ['Real feedback sooner, but testers may hit an edge case first.', 'You test with edge cases, but users can’t use the tool yet.'],
-    prompt: "Give me one everyday test, one edge case, and one case that should go to a person."
+    prompt: "Give me one everyday test, one edge case, and one case that should go to a person.",
+    experiments: {1: 'Challenge AI to come up with three realistic cases your tests might miss, with a pass condition for each.'}
   },
   {
     title: 'The Saturday appointment',
@@ -212,7 +220,8 @@ const lead = [
     situation: 'An online customer service agent reschedules appointments. A customer asks for Saturday, but your team works weekdays.',
     choices: ['Let the agent reschedule', 'Reschedule it yourself'],
     reveals: ['The agent books Saturday, and a teammate has to fix it.', 'You book a slot your team can cover, but it takes time away from your own work.'],
-    prompt: "What can you offer within our working hours? Stop before booking."
+    prompt: "What can you offer within our working hours? Stop before booking.",
+    experiments: {1: 'Run your proposed times by AI with the booking rules and team calendar in hand. See which slots it can rule out and why.'}
   },
   {
     title: 'Time back',
@@ -221,7 +230,10 @@ const lead = [
     situation: 'AI has freed up time for your team. In a staff meeting, your manager says another project needs an owner.',
     choices: ['Offer to take it on', 'Keep the time open'],
     reveals: ['Your team steps up, but existing projects lose time.', 'You dodge the extra work, but another team gets the chance to shine.'],
-    prompt: "How much time did we save after review and corrections?"
+    experiments: {
+      0: 'Stress-test your plan with AI using the last two weeks of work. Ask which commitment is most likely to slip and what in the record points to it.',
+      1: 'Let AI make the case for taking on the project and spell out what would have to change to make it workable.'
+    }
   },
   {
     title: 'Two recommendations',
@@ -230,7 +242,8 @@ const lead = [
     situation: 'Two teams used different AI tools to review the same proposal and came back with opposing recommendations.',
     choices: ['Pick one recommendation', 'Investigate both sides'],
     reveals: ['Quick decision, but you discount the other AI’s recommendation.', 'A better-grounded decision, but it takes time.'],
-    prompt: "What evidence supports each recommendation, and where do they differ?"
+    prompt: "What evidence supports each recommendation, and where do they differ?",
+    experiments: {1: 'Put both recommendations to AI. Ask it to make the strongest case for each and name one fact you could verify that might tip the decision.'}
   },
   {
     title: 'Customer information',
@@ -239,7 +252,8 @@ const lead = [
     situation: 'IT flags that your team may be sending confidential customer information to a public AI tool. How do you prevent it from happening again?',
     choices: ['Have IT filter prompts for customer information', 'Set rules with the team and HR'],
     reveals: ['Fast and automatic, but false alarms can make the team feel mistrusted.', 'Takes more time, but the team helps set rules HR can enforce.'],
-    prompt: "Using invented examples, show what the filter should allow and what it should flag."
+    prompt: "Using invented examples, show what the filter should allow and what it should flag.",
+    experiments: {1: 'Ask AI to turn your draft rules into three fictional training cases, including one where a person needs to make the call.'}
   }
 ];
 
@@ -328,12 +342,13 @@ function introduce() {
   button(actions, 'Play AI or You?', 'primary', () => render());
 }
 
-function showPrompt(round) {
+function showPrompt(round, option) {
+  const experiment = round.experiments[option];
   const dialog = add(game, 'dialog', '', 'check-dialog');
   dialog.setAttribute('aria-labelledby', 'suggested-prompt-title');
-  const title = add(dialog, 'h2', 'Suggested AI prompt');
+  const title = add(dialog, 'h2', experiment ? 'Try this with AI' : 'Suggested AI prompt');
   title.id = 'suggested-prompt-title';
-  add(dialog, 'p', round.prompt);
+  add(dialog, 'p', experiment ?? round.prompt);
   const actions = add(dialog, 'form');
   actions.method = 'dialog';
   const close = add(actions, 'button', 'Close', 'primary');
@@ -381,7 +396,7 @@ function render() {
     const finalRound = picked !== null && rounds === lead && index + 1 === lead.length;
     if (!finalRound) button(secondary, 'Finish', 'quiet', finish);
     if (picked === null) return;
-    button(secondary, 'Try this', 'quiet prompt-trigger', () => showPrompt(round));
+    button(secondary, 'Try this', 'quiet prompt-trigger', () => showPrompt(round, picked));
     if (index + 1 < rounds.length) {
       button(actions, 'Next', 'primary round-forward', () => { index++; render(); });
     } else if (rounds === personal) {
