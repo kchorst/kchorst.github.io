@@ -423,92 +423,6 @@
       text-decoration: none;
     }
 
-    .mc-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .mc-metric {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: var(--radius);
-      padding: 0.85rem 1rem;
-    }
-
-    .mc-metric-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .mc-metric-val {
-      font-family: var(--mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-top: 0.2rem;
-    }
-
-    .mc-metric-val.green {
-      color: #4ade80;
-    }
-
-    /* Slider & Stream Bar */
-    .mc-control-box {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-    }
-
-    .mc-slider-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 12px;
-      margin-bottom: 0.6rem;
-      color: #cbd5e1;
-    }
-
-    .mc-slider {
-      width: 100%;
-      accent-color: #38bdf8;
-      cursor: pointer;
-      margin-bottom: 1rem;
-    }
-
-    .stream-bar {
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      display: flex;
-      background: rgba(255, 255, 255, 0.08);
-      margin-bottom: 0.6rem;
-    }
-
-    .stream-local {
-      background: linear-gradient(90deg, #06b6d4, #38bdf8);
-      transition: width 0.2s ease;
-    }
-
-    .stream-cloud {
-      background: linear-gradient(90deg, #6366f1, #8b5cf6);
-      transition: width 0.2s ease;
-    }
-
-    .stream-legend {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
     /* Workflow Nodes */
     .wf-toolbar {
       display: flex;
@@ -1107,7 +1021,6 @@
     }
 
     @media (max-width: 720px) {
-      .mc-metrics,
       .wf-nodes,
       .travel-grid {
         grid-template-columns: 1fr;
@@ -1358,41 +1271,19 @@
         <h3>Inference Accelerator Simulator</h3>
         <span class="featured-badge">Local AI · Interactive Demo</span>
       </div>
-      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/inference-preview.jpg" aria-label="Inference simulator preview">
-        <source src="media/inference-preview.mp4" type="video/mp4">
-      </video>
-      <p>Explore a sample local-and-cloud task split and see the resulting illustrative routing and latency estimates.</p>
-      <div class="featured-outcome">
-        <strong>Browser demo:</strong> No API keys or model connection required.
-      </div>
-      <details class="spec-drawer">
-        <summary>Architecture &amp; Specs</summary>
-        <div class="spec-drawer-body">
-          A local browser calculator uses sample assumptions; it does not route requests or measure real inference performance.
-        </div>
-      </details>
-      <div class="featured-link"><a class="primary-action" href="inference-accelerator.html">Launch Live Demo →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/inference-accelerator.html">GitHub →</a></div>
+      <img class="featured-media" src="media/inference-preview.jpg" alt="The simulator compares monthly costs and shows which requests stay local under a privacy rule." loading="lazy" decoding="async">
+      <p>When should AI run on your own equipment, and when is it worth using the cloud? Compare monthly costs and see how a privacy rule changes what you can send.</p>
+      <div class="featured-link"><a class="primary-action" href="inference-accelerator.html">Compare local and cloud AI →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/inference-accelerator.html">GitHub →</a></div>
     </div>
 
     <div class="featured-project">
       <div class="featured-header">
-        <h3>SOP-to-Interactive Wizard</h3>
+        <h3>AI Agent Script Builder</h3>
         <span class="featured-badge">Guided Decisions · Interactive Demo</span>
       </div>
-      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/sop-preview.jpg" aria-label="SOP wizard preview">
-        <source src="media/sop-preview.mp4" type="video/mp4">
-      </video>
-      <p>Turn simple written decision rules into a clickable yes-or-no flow and a quick-reference card, with sample notes ready to try.</p>
-      <div class="featured-outcome">
-        <strong>Browser demo:</strong> Runs locally with no API keys.
-      </div>
-      <details class="spec-drawer">
-        <summary>Architecture &amp; Specs</summary>
-        <div class="spec-drawer-body">
-          A self-contained browser demo parses question, Yes, and No lines locally. It does not interpret arbitrary prose or verify procedures.
-        </div>
-      </details>
-      <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Launch Live Demo →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/sop-wizard.html">GitHub →</a></div>
+      <img class="featured-media" src="media/sop-preview.jpg" alt="The script builder turns a written procedure into yes-or-no steps for an employee or customer AI agent." loading="lazy" decoding="async">
+      <p>Turn a procedure your team already follows into a script for an internal employee assistant or a chatbot on your website. Preview it and export it without writing code.</p>
+      <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Build an agent script →</a><a href="https://github.com/kchorst/kchorst.github.io/blob/main/sop-wizard.html">GitHub →</a></div>
     </div>
 
     <div class="featured-project">
@@ -1470,54 +1361,13 @@
         <span>Interactive Sandbox · Zero Setup</span>
       </div>
       <div class="mc-tabs" role="tablist">
-        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
-        <button class="mc-tab" role="tab" aria-selected="false" data-tab="workflow">AI or You</button>
+        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="workflow">AI or You</button>
         <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
       </div>
     </div>
 
-    <!-- TAB 1: INFERENCE ACCELERATOR -->
-    <div class="mc-panel active" id="panel-inference">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">High-Throughput Inference Accelerator</div>
-          <div class="mc-panel-sub">Simulate routing routine work locally while reserving cloud seats for deep reasoning. Values are illustrative, not measured.</div>
-        </div>
-        <a href="inference-accelerator.html" class="mc-studio-link">Open Inference Simulator →</a>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Local Edge Share</div>
-          <div class="mc-metric-val" id="inf-local-pct">75%</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Avg Response Latency</div>
-          <div class="mc-metric-val green" id="inf-latency">45 ms</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Avg Rate / Request</div>
-          <div class="mc-metric-val" id="inf-tps">142 tok/s</div>
-        </div>
-      </div>
-      <div class="mc-control-box">
-        <div class="mc-slider-row">
-          <span>Task Complexity Mix (Drag to adjust workload)</span>
-          <span id="inf-slider-label">25% Deep Reasoning / 75% Routine</span>
-        </div>
-        <input type="range" min="5" max="90" value="25" class="mc-slider" id="inf-slider" aria-label="Task complexity slider">
-        <div class="stream-bar">
-          <div class="stream-local" id="inf-bar-local" style="width: 75%;"></div>
-          <div class="stream-cloud" id="inf-bar-cloud" style="width: 25%;"></div>
-        </div>
-        <div class="stream-legend">
-          <span>● Local Edge Node (gemma-3-4b / Zero Queue)</span>
-          <span>● Cloud Frontier API</span>
-        </div>
-      </div>
-    </div>
-
     <!-- TAB 2: AI OR YOU -->
-    <div class="mc-panel" id="panel-workflow">
+    <div class="mc-panel active" id="panel-workflow">
       <div class="mc-panel-header">
         <div>
           <div class="mc-panel-title">AI or You</div>
@@ -1737,31 +1587,6 @@
         if (target) target.classList.add('active');
       });
     });
-
-    // Tab 1: Inference Accelerator Slider
-    const slider = document.getElementById('inf-slider');
-    const localPctEl = document.getElementById('inf-local-pct');
-    const latencyEl = document.getElementById('inf-latency');
-    const tpsEl = document.getElementById('inf-tps');
-    const sliderLabel = document.getElementById('inf-slider-label');
-    const barLocal = document.getElementById('inf-bar-local');
-    const barCloud = document.getElementById('inf-bar-cloud');
-
-    if (slider) {
-      slider.addEventListener('input', () => {
-        const cloudPct = parseInt(slider.value, 10);
-        const localPct = 100 - cloudPct;
-        const avgLatency = Math.round((localPct * 0.22) + (cloudPct * 1.15));
-        const effTps = Math.round((localPct * 1.65) + (cloudPct * 0.72));
-
-        localPctEl.textContent = localPct + '%';
-        latencyEl.textContent = avgLatency + ' ms';
-        tpsEl.textContent = effTps + ' tok/s';
-        sliderLabel.textContent = cloudPct + '% Deep Reasoning / ' + localPct + '% Routine';
-        barLocal.style.width = localPct + '%';
-        barCloud.style.width = cloudPct + '%';
-      });
-    }
 
     // Tab 3: Travel planning illustration
     const travelScenarios = {

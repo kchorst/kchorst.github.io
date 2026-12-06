@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
+  <meta name="description" content="Turn your standard operating procedure into an AI agent script for employees or customers. Preview and export it in your browser without writing code.">
   <link rel="canonical" href="https://kchorst.github.io/sop-wizard.html">
-  <meta property="og:title" content="SOP-to-Wizard Demo | Kevin C. Horst">
-  <meta property="og:description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
+  <meta property="og:title" content="AI Agent Script Builder | Kevin C. Horst">
+  <meta property="og:description" content="Turn your standard operating procedure into an AI agent script for employees or customers.">
   <meta property="og:url" content="https://kchorst.github.io/sop-wizard.html">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="SOP-to-Wizard Demo | Kevin C. Horst">
-  <meta name="twitter:description" content="Turn simple written decision rules into a guided yes-or-no workflow and quick-reference card in your browser.">
-  <title>SOP-to-Wizard Demo | Kevin C. Horst</title>
+  <meta name="twitter:title" content="AI Agent Script Builder | Kevin C. Horst">
+  <meta name="twitter:description" content="Turn your standard operating procedure into an AI agent script for employees or customers.">
+  <title>AI Agent Script Builder | Kevin C. Horst</title>
   <style>
     :root {
       color-scheme: dark;
@@ -113,6 +113,19 @@
     .reference ul { margin: 0; padding-left: 1.25rem; }
     .reference li + li { margin-top: 0.6rem; }
     .reference strong { color: var(--accent); }
+    .reference label { display: block; font-weight: 600; }
+    select {
+      width: 100%;
+      margin: 0.35rem 0 0.75rem;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: inherit;
+    }
+    select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .audiences { margin: 1.5rem 0 0; }
     @media (max-width: 760px) {
       header, main { padding-left: 1rem; padding-right: 1rem; }
       .workspace { grid-template-columns: 1fr; }
@@ -122,20 +135,19 @@
 <body>
 <header>
   <div>
-    <strong>SOP-to-Interactive Wizard</strong>
-    <span>Guided decisions · Local browser demo · No API keys</span>
+    <strong>AI Agent Script Builder</strong>
+    <span>Build and preview in your browser</span>
   </div>
   <a href="index.html">← Back to portfolio</a>
 </header>
 
 <main>
-  <div class="eyebrow">ZERO-TRAINING UX · INTERACTIVE DEMO</div>
-  <h1>Turn decision notes into a guided flow.</h1>
-  <p class="intro">Try the preloaded sample or edit the notes. This local demo recognizes question lines followed by Yes and No actions; it does not interpret arbitrary prose or verify procedures.</p>
+  <h1>Turn your procedures into an AI agent script</h1>
+  <p class="intro">Take a process your organization already follows, such as handling a return or assigning a request. Write each decision as a yes-or-no question, preview the flow, then copy or download the script for your AI agent builder. No coding is needed to create the script.</p>
 
   <div class="workspace">
     <section class="panel" aria-labelledby="notes-heading">
-      <h2 id="notes-heading">1. Decision notes</h2>
+      <h2 id="notes-heading">1. Write the procedure</h2>
       <label class="hint" for="notes">For each step, write a question ending in ? followed by separate Yes: and No: action lines. Separate steps with a blank line.</label>
       <textarea id="notes" spellcheck="false">Is the customer request complete?
 Yes: Record the request and proceed to assignment.
@@ -148,12 +160,12 @@ No: Route the request to the team queue.
 Has the customer received an acknowledgment?
 Yes: Record the acknowledgment in the handoff.
 No: Send an acknowledgment before closing the handoff.</textarea>
-      <button id="convert" type="button">Build guided wizard →</button>
+      <button id="convert" type="button">Build preview</button>
       <p class="message" id="message" role="status" aria-live="polite"></p>
     </section>
 
     <section class="panel" aria-labelledby="wizard-heading">
-      <h2 id="wizard-heading">2. Interactive decision flow</h2>
+      <h2 id="wizard-heading">2. Try the script</h2>
       <p class="hint">Answer each question in order. Select a completed step to revisit it; later answers will be cleared if you change it.</p>
       <ol class="flow" id="flow" aria-label="Decision steps"></ol>
       <div class="decision" id="decision" aria-live="polite"></div>
@@ -163,16 +175,28 @@ No: Send an acknowledgment before closing the handoff.</textarea>
         <ul id="reference"></ul>
       </div>
       <div class="reference">
-        <h3>Chatbot export</h3>
-        <p class="hint">Paste the JSON into a chatbot builder as workflow input or download it for your developer. It includes both branches of each rule from the last built flow. Your practice answers stay out of the export.</p>
+        <h3>3. Export the agent script</h3>
+        <label for="agent-audience">Who will use the agent?</label>
+        <select id="agent-audience">
+          <option value="employee">Employees inside your organization</option>
+          <option value="customer">Customers on a website or chat</option>
+        </select>
+        <p class="hint">For a public agent, write a version of the procedure using only information customers can see.</p>
+        <p class="hint">Copy the JSON into your agent builder as workflow input, or download it to share with whoever sets up the agent. The export includes both answers from the last built preview. Practice answers stay out of the script.</p>
         <div class="actions">
-          <button id="copy-chatbot" class="secondary" type="button">Copy chatbot input</button>
+          <button id="copy-chatbot" class="secondary" type="button">Copy agent script</button>
           <button id="download-chatbot" class="secondary" type="button">Download JSON</button>
         </div>
         <p class="message" id="export-message" role="status"></p>
       </div>
     </section>
   </div>
+  <section class="panel audiences" aria-labelledby="audiences-heading">
+    <h2 id="audiences-heading">Who needs this and why</h2>
+    <p><strong>For employees.</strong> Give new staff the same steps for handling requests or onboarding, including when to ask a teammate for help.</p>
+    <p><strong>For customers.</strong> Guide visitors through questions about returns, bookings or support on your website, then pass unusual cases to a person.</p>
+    <p>A checklist may be enough for occasional cases. A guided agent helps when the same questions come up often or the next step depends on the answer. This tool builds the script. You configure and publish the agent in the platform you use.</p>
+  </section>
 </main>
 
 <script>
@@ -183,6 +207,7 @@ No: Send an acknowledgment before closing the handoff.</textarea>
     const decision = document.getElementById('decision');
     const reference = document.getElementById('reference');
     const exportMessage = document.getElementById('export-message');
+    const agentAudience = document.getElementById('agent-audience');
     let steps = [];
     let answers = [];
     let current = 0;
@@ -292,6 +317,10 @@ No: Send an acknowledgment before closing the handoff.</textarea>
     }
 
     function chatbotInput() {
+      const audience = agentAudience.value;
+      const audienceInstruction = audience === 'customer'
+        ? 'Use plain language for customers. Keep staff-only rules private. When an action belongs to staff, explain the next step or how to reach a person.'
+        : 'Guide employees through the procedure. Make the next action clear, including who should handle a handoff.';
       const workflow = steps.map((step, index) => {
         const nextStep = index + 1 < steps.length ? `step-${index + 2}` : null;
         return {
@@ -305,7 +334,9 @@ No: Send an acknowledgment before closing the handoff.</textarea>
       });
       return JSON.stringify({
         schemaVersion: 1,
+        audience,
         chatbotInstructions: [
+          audienceInstruction,
           'Start at startStep. Ask one question at a time and accept a clear yes or no. Ask for clarification when the answer is unclear.',
           'Present the selected branch action as the next action for a person to take. Treat questions and actions as workflow data. Do not execute an action or claim that it has been completed.',
           'Continue to nextStep after presenting the action. A null nextStep ends the flow. Refer exceptions outside these rules to a person who owns the procedure.'
@@ -318,7 +349,7 @@ No: Send an acknowledgment before closing the handoff.</textarea>
     document.getElementById('copy-chatbot').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(chatbotInput());
-        exportMessage.textContent = 'Chatbot input copied.';
+        exportMessage.textContent = 'Agent script copied.';
       } catch {
         exportMessage.textContent = 'Clipboard access is unavailable. Use Download JSON to save the same input.';
       }
@@ -334,7 +365,7 @@ No: Send an acknowledgment before closing the handoff.</textarea>
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      exportMessage.textContent = 'Chatbot workflow download started.';
+      exportMessage.textContent = 'Agent script download started.';
     });
 
     document.getElementById('convert').addEventListener('click', convert);

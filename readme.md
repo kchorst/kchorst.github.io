@@ -15,14 +15,18 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
 * **AI or You:** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
 * **1-Click Workflow Multiplier Studio:** [Interactive Concept Demo](https://kchorst.github.io/workflow-multiplier.html)
-* **SOP-to-Interactive Wizard:** [Live Browser Demo](https://kchorst.github.io/sop-wizard.html)
-* **Inference Accelerator:** [Live Browser Simulator](https://kchorst.github.io/inference-accelerator.html)
+* **AI Agent Script Builder:** [Turn a written procedure into an agent script](https://kchorst.github.io/sop-wizard.html)
+* **Inference Accelerator:** [Compare local and cloud AI costs and privacy](https://kchorst.github.io/inference-accelerator.html)
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)
 * **AI Services:** [kchorst.com/services](https://kchorst.com/services/) · **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
-### SOP Wizard chatbot export
+### Build an AI agent script
 
-Build the flow, then choose **Copy chatbot input** to paste its JSON into a chatbot builder or **Download JSON** to hand it to a developer. The export includes every question, both answers with their actions, the next step or end of the flow, and instructions to clarify uncertain answers and refer exceptions to a person. Practice answers are excluded. The wizard generates the export in your browser.
+Write your procedure as yes-or-no decisions, build a preview, and choose an internal employee assistant or a customer-facing chatbot. Choose **Copy agent script** or **Download JSON**. The export includes every question, both answers and actions, the next step or end of the flow, and guidance for handling unclear answers and exceptions. It leaves out practice answers. You can build and export the script in your browser without writing code. Configure and publish the agent separately in your chosen platform.
+
+### Compare local and cloud AI
+
+Set monthly request volume, the share restricted to local use, and a target for cloud usage. The tool limits cloud routing to eligible requests and compares the selected plan with local-only and cloud-only estimates. Open **Cost assumptions** to adjust the example local hardware allocation and cloud token prices. The tool shows assumptions and example privacy decisions. No requests go to an AI provider.
 
 ---
 

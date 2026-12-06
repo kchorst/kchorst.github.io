@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <meta name="description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
   <link rel="canonical" href="https://kchorst.github.io/inference-accelerator.html">
   <meta property="og:title" content="Inference Accelerator Simulator | Kevin C. Horst">
-  <meta property="og:description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <meta property="og:description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
   <meta property="og:url" content="https://kchorst.github.io/inference-accelerator.html">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Inference Accelerator Simulator | Kevin C. Horst">
-  <meta name="twitter:description" content="Explore an illustrative local and cloud AI workload split with a browser-based inference routing simulator.">
+  <meta name="twitter:description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
   <title>Inference Accelerator Simulator | Kevin C. Horst</title>
   <style>
     :root {
@@ -92,7 +92,13 @@
     .stream p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     details { margin-top: 1.25rem; color: var(--muted); }
     summary { cursor: pointer; color: var(--ink); font-weight: 600; }
-    .links { margin-top: 1.5rem; }
+    .costs { margin-top: 1.25rem; }
+    .costs dl { margin: 0; }
+    .costs dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+    .costs dd { margin: 0; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+    .examples, .links { margin-top: 1.5rem; }
+    .examples ul { padding-left: 1.25rem; }
+    .examples li + li { margin-top: 0.55rem; }
     [hidden] { display: none !important; }
     @media (max-width: 760px) {
       header, main { padding-left: 1rem; padding-right: 1rem; }
@@ -117,34 +123,44 @@
 </header>
 
 <main>
-  <div class="eyebrow">LOCAL AI · INTERACTIVE SIMULATION</div>
-  <h1>Explore a local-and-cloud workload split.</h1>
-  <p class="intro">Adjust a sample batch and complexity mix to see how routing could distribute work. This is a calculator, not a benchmark: it does not connect to models, send tasks, or measure actual performance.</p>
+  <h1>Run AI locally or send it to the cloud?</h1>
+  <p class="intro">Compare monthly costs and see which requests can leave your organization. Try a support team workload with public help articles and private customer records. The calculator runs in your browser and sends no tasks to AI.</p>
 
   <div class="workspace">
     <section class="panel" aria-labelledby="inputs-heading">
-      <h2 id="inputs-heading">1. Configure the sample</h2>
-      <p class="hint">The slider sets the target share sent to a hypothetical cloud model. The remainder is assigned to local execution.</p>
-      <label for="complexity">Cloud / deep-reasoning share: <output id="mix" for="complexity">25%</output></label>
-      <input id="complexity" type="range" min="0" max="100" value="25">
-      <label for="batch">Tasks in the batch</label>
-      <input id="batch" type="number" min="1" max="10000" step="1" value="100" inputmode="numeric" aria-describedby="batch-hint message">
-      <p id="batch-hint" class="hint">Enter a whole number from 1 to 10,000.</p>
-      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <h2 id="inputs-heading">Workload and privacy</h2>
+      <label for="batch">Requests per month</label>
+      <input id="batch" type="number" min="1" max="1000000" step="1" value="10000" inputmode="numeric" aria-describedby="batch-hint">
+      <p id="batch-hint" class="hint">Enter a whole number from 1 to 1,000,000.</p>
+
+      <label for="restricted">Must stay local <output id="restricted-share" for="restricted">30%</output></label>
+      <input id="restricted" type="range" min="0" max="100" value="30" aria-describedby="restricted-hint">
+      <p id="restricted-hint" class="hint">Requests your policy keeps on your device or internal network, such as customer records with personal details. The restricted count rounds up.</p>
+
+      <label for="complexity">Cloud target <output id="mix" for="complexity">25%</output></label>
+      <input id="complexity" type="range" min="0" max="100" value="25" aria-describedby="cloud-hint">
+      <p id="cloud-hint" class="hint">Share of all requests you want to send to an approved cloud service. Only cloud-eligible requests can count toward this target.</p>
+      <p class="message" id="message" role="status"></p>
       <details>
-        <summary>Sample assumptions</summary>
-        <p>Local: 22 ms response latency and 165 tokens/s per request. Cloud: 115 ms and 72 tokens/s per request. These are illustrative inputs, not measured results; actual hardware, network, model, and workload will differ.</p>
+        <summary>Cost assumptions</summary>
+        <label for="hardware">Local hardware allocation per month (USD)</label>
+        <input id="hardware" type="number" min="0" max="100000" step="0.01" value="15" inputmode="decimal">
+        <p class="hint">Enter 0 to compare electricity only on equipment you already own.</p>
+        <label for="input-price">Cloud cost per million input tokens (USD)</label>
+        <input id="input-price" type="number" min="0" max="100000" step="0.01" value="0.75" inputmode="decimal">
+        <label for="output-price">Cloud cost per million output tokens (USD)</label>
+        <input id="output-price" type="number" min="0" max="100000" step="0.01" value="4.50" inputmode="decimal">
+        <p class="hint">Each cloud request assumes 1,500 input tokens and 500 output tokens. Default rates use the GPT-5.4 mini example. <a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a></p>
+        <p class="hint">Each local request assumes 8 seconds at an incremental 120 W and $0.18 per kWh. Hardware allocation applies when the plan runs any requests locally. Estimates exclude idle power, staff time, taxes, model tuning, retries, and provider add-ons.</p>
       </details>
     </section>
 
     <section class="panel" aria-labelledby="results-heading">
-      <h2 id="results-heading">2. Routing preview</h2>
+      <h2 id="results-heading">Where the requests go</h2>
       <div id="results" aria-live="polite">
         <div class="metrics">
-          <div class="metric"><span class="metric-label">Local tasks</span><strong class="metric-value" id="local-count"></strong></div>
-          <div class="metric"><span class="metric-label">Cloud tasks</span><strong class="metric-value" id="cloud-count"></strong></div>
-          <div class="metric"><span class="metric-label">Sample average latency</span><strong class="metric-value" id="latency"></strong></div>
-          <div class="metric"><span class="metric-label">Sample average per-request rate</span><strong class="metric-value" id="rate"></strong></div>
+          <div class="metric"><span class="metric-label">Stay local</span><strong class="metric-value" id="local-count"></strong></div>
+          <div class="metric"><span class="metric-label">Go to approved cloud</span><strong class="metric-value" id="cloud-count"></strong></div>
         </div>
         <div class="track" aria-hidden="true">
           <div class="track-local" id="local-track"></div>
@@ -152,63 +168,93 @@
         </div>
         <div class="streams">
           <div class="stream">
-            <h3>Local edge</h3>
+            <h3>Local</h3>
             <p id="local-detail"></p>
-            <p>Sample: 22 ms · 165 tokens/s per request</p>
           </div>
           <div class="stream cloud">
-            <h3>Cloud frontier</h3>
+            <h3>Cloud</h3>
             <p id="cloud-detail"></p>
-            <p>Sample: 115 ms · 72 tokens/s per request</p>
           </div>
         </div>
-        <details>
-          <summary>How the estimate works</summary>
-          <p>Cloud tasks are the rounded batch size multiplied by the target cloud share. Local tasks are the remainder. Latency and per-request token rate are task-weighted averages of the sample values. They are not aggregate throughput or total batch completion time and do not model queueing or concurrency.</p>
-        </details>
+        <div class="costs">
+          <h3>Estimated monthly cost in USD</h3>
+          <dl>
+            <div><dt>Selected plan</dt><dd id="selected-cost"></dd></div>
+            <div><dt>Local only</dt><dd id="local-cost"></dd></div>
+            <div><dt>Cloud only (comparison)</dt><dd id="cloud-cost"></dd></div>
+          </dl>
+          <p class="hint" id="cloud-availability">Cloud-only pricing assumes every request is eligible. The selected privacy rule blocks this option.</p>
+          <p class="hint" id="cost-breakdown"></p>
+        </div>
       </div>
     </section>
   </div>
+
+  <section class="panel examples" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">What can go where</h2>
+    <ul>
+      <li><strong>Keep private records local.</strong> Summarize an employee or customer record on approved equipment. Check who can access local prompts, logs and backups, and whether the software can call cloud services. <a href="https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features">Example local-only setting</a></li>
+      <li><strong>Send only approved material.</strong> Use a cloud model to draft from a public help article, or send a redacted excerpt if your policy permits it. Cloud may help with peak demand or when it performs better on the task. The service receives what you send, so check retention, logging and access for your account. <a href="https://developers.openai.com/api/docs/guides/your-data">Example API data controls</a></li>
+      <li><strong>Pause when the approved route cannot do the job.</strong> If a local model cannot answer from a private file, use a human reviewer or send a smaller, approved excerpt. A lower price or a faster model does not change what can leave.</li>
+    </ul>
+  </section>
   <p class="links">Related tools: <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> · <a href="https://github.com/kchorst/tps-meter">tps-meter</a> · <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> · <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a></p>
 </main>
 
 <script>
   (function () {
-    const complexity = document.getElementById('complexity');
-    const batch = document.getElementById('batch');
-    const mix = document.getElementById('mix');
-    const message = document.getElementById('message');
-    const results = document.getElementById('results');
+    const el = id => document.getElementById(id);
+    const batch = el('batch');
+    const restricted = el('restricted');
+    const complexity = el('complexity');
+    const hardware = el('hardware');
+    const inputPrice = el('input-price');
+    const outputPrice = el('output-price');
+    const message = el('message');
+    const results = el('results');
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const electricityPerRequest = 0.12 * (8 / 3600) * 0.18;
 
     function update() {
-      const cloudShare = Number(complexity.value);
-      const total = Number(batch.value);
-      mix.textContent = cloudShare + '%';
-      if (!batch.value || !Number.isInteger(total) || total < 1 || total > 10000) {
-        message.textContent = 'Enter a whole number of tasks from 1 to 10,000.';
-        results.hidden = true;
+      const total = batch.valueAsNumber;
+      const cloudShare = complexity.valueAsNumber;
+      const restrictedShare = restricted.valueAsNumber;
+      el('mix').textContent = cloudShare + '%';
+      el('restricted-share').textContent = restrictedShare + '%';
+      const invalidVolume = !batch.value || !batch.validity.valid;
+      const invalidPrice = [hardware, inputPrice, outputPrice].some(field => !field.value || !field.validity.valid);
+      results.hidden = invalidVolume || invalidPrice;
+      if (results.hidden) {
+        message.textContent = invalidVolume ? 'Enter a whole number of requests from 1 to 1,000,000.' : 'Check the cost assumptions. Use amounts between $0 and $100,000 with no more than two decimal places.';
         return;
       }
 
-      const cloud = Math.round(total * cloudShare / 100);
+      const localOnly = Math.ceil(total * restrictedShare / 100);
+      const target = Math.round(total * cloudShare / 100);
+      const cloud = Math.min(target, total - localOnly);
       const local = total - cloud;
-      const actualCloudShare = cloud / total * 100;
-      const latency = (local * 22 + cloud * 115) / total;
-      const rate = (local * 165 + cloud * 72) / total;
+      const cloudPerRequest = (1500 * inputPrice.valueAsNumber + 500 * outputPrice.valueAsNumber) / 1000000;
+      const estimateLocal = count => count ? hardware.valueAsNumber + count * electricityPerRequest : 0;
+      const localSpend = estimateLocal(local);
+      const cloudSpend = cloud * cloudPerRequest;
+
       message.textContent = '';
-      results.hidden = false;
-      document.getElementById('local-count').textContent = local.toLocaleString();
-      document.getElementById('cloud-count').textContent = cloud.toLocaleString();
-      document.getElementById('latency').textContent = latency.toFixed(1) + ' ms';
-      document.getElementById('rate').textContent = rate.toFixed(1) + ' tok/s';
-      document.getElementById('local-detail').textContent = local.toLocaleString() + ' tasks in this sample batch';
-      document.getElementById('cloud-detail').textContent = cloud.toLocaleString() + ' tasks in this sample batch';
-      document.getElementById('local-track').style.width = (100 - actualCloudShare) + '%';
-      document.getElementById('cloud-track').style.width = actualCloudShare + '%';
+      el('local-count').textContent = local.toLocaleString();
+      el('cloud-count').textContent = cloud.toLocaleString();
+      el('local-detail').textContent = `${localOnly.toLocaleString()} restricted and ${(local - localOnly).toLocaleString()} cloud-eligible requests stay here.`;
+      el('cloud-detail').textContent = cloud < target
+        ? `Privacy rules kept ${(target - cloud).toLocaleString()} of the requested cloud jobs local.`
+        : cloud ? 'Only cloud-eligible requests go here.' : 'No requests go to the cloud.';
+      el('local-track').style.width = (local / total * 100) + '%';
+      el('cloud-track').style.width = (cloud / total * 100) + '%';
+      el('selected-cost').textContent = money.format(localSpend + cloudSpend);
+      el('local-cost').textContent = money.format(estimateLocal(total));
+      el('cloud-cost').textContent = money.format(total * cloudPerRequest);
+      el('cloud-availability').hidden = !localOnly;
+      el('cost-breakdown').textContent = `Selected plan: ${money.format(localSpend)} local plus ${money.format(cloudSpend)} cloud.`;
     }
 
-    complexity.addEventListener('input', update);
-    batch.addEventListener('input', update);
+    [batch, restricted, complexity, hardware, inputPrice, outputPrice].forEach(field => field.addEventListener('input', update));
     update();
   })();
 </script>
