@@ -79,6 +79,7 @@ const repoImages = {
   'audio-prep-suite': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Audio%20Prep%20Suite%201.jpg',
   'LLM-Radar': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM%20Radar%201.jpg',
   'LLM-Tester': 'media/llm-tester-popup.png',
+  'tps-meter': 'media/tps-meter-popup.png',
   'MIDI-Library-Manager': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Library%20Manager%201.jpg',
   'MIDI-Remixer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Remixer%201.jpg',
   'SLPR-The-Sleep-App': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/SLPR%201.png',
@@ -170,7 +171,7 @@ const repoDescriptions = {
   "LLM-Parametizer": "Comprehensive local LLM management suite for selecting, downloading, chatting, RAG setup, autotuning, benchmarking, and reporting.",
   "LLM-Tester": "Browser extension designed to discover locally running LLM endpoints and test chat functionality.",
   "Ai-Chat-Navigator": "Browser extension to view, search, and distill all your AI chat histories.",
-  "tps-meter": "Super simple Chrome extension for real-time tokens-per-second measurement against local LLM endpoints.",
+  "tps-meter": "Stable browser extension for benchmarking Ollama, LM Studio, and llama.cpp with backend-reported token counts, document context, and model comparisons.",
   "Textify": "Browser extension for experimenting with creative filters and transformations on webpage images.",
   "Web-Time-Machine": "Edge/Chromium browser extension providing a quick look at early eras of website design (CERN, AOL/Prodigy, Web 2.0).",
   "Sentinel-Plus": "Productivity and web utility extension.",
@@ -213,7 +214,8 @@ function renderRepoCard(repo) {
       ? '<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">'
       : '';
     var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match' :
-      repo.name === 'LLM-Tester' ? 'LLM Tester popup showing no local LLM found' : displayName + ' preview';
+      repo.name === 'LLM-Tester' ? 'LLM Tester popup showing no local LLM found' :
+      repo.name === 'tps-meter' ? 'TPS Meter benchmark popup with illustrative example values' : displayName + ' preview';
     imageHtml = '<div class="repo-image"><picture>' + stillImage + '<img src="' + imageUrl + '" alt="' + escapeHtml(imageAlt) + '" loading="lazy" /></picture></div>';
   }
   
