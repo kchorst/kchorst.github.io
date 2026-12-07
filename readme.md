@@ -20,7 +20,7 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/Four-Guesses).
 * **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/Online-ID-Check).
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)
-* **AI Services:** [kchorst.com/services](https://kchorst.com/services/) · **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
+* **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
 ### Build an AI agent script
 
