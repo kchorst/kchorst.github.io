@@ -1248,10 +1248,10 @@
         <h3>AI Chat Navigator</h3>
         <span class="featured-badge">Manifest V3 · Knowledge Workflow</span>
       </div>
-      <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png" alt="AI Chat Navigator app preview" loading="lazy" decoding="async">
-      <p>A Chrome side panel for finding conversations across Claude, Gemini, and Perplexity, with transcript and distillation tools on supported platforms.</p>
+      <img class="featured-media" src="media/ai-chat-navigator-v15.png" alt="AI Chat Navigator v15 side panel showing sample conversations" loading="lazy" decoding="async">
+      <p>A Chrome side panel for finding conversations across Claude, Gemini, Perplexity, and ChatGPT, with new experimental Copilot history support.</p>
       <div class="featured-outcome">
-        <strong>Verified scope:</strong> The extension targets three platforms; transcript extraction supports Claude and Gemini, not Perplexity.
+        <strong>v15 preview:</strong> Adds multi-chat selection, digest exports, experimental bulk deletion, provider icons, and automatic filtering for the active AI tab. Copilot history is experimental; transcript extraction is not available for Copilot. Deletion and distillation need further signed-in testing.
       </div>
       <details class="spec-drawer">
         <summary>Case Study &amp; Architecture</summary>
@@ -1261,7 +1261,7 @@
           <strong>Decision:</strong> Different clients exposed different page structures. My AI partner and I examined browser developer tools and page sources; when we could not work out a client's structure, I left it out of scope.<br>
           <strong>Outcome:</strong> I find the tool useful for locating threads and topics and getting summaries that remind me of decisions and their reasoning. This is my personal experience, not a measured productivity claim.<br>
           <strong>My role:</strong> I served as planner and sponsor, setting direction and making final decisions; my AI partner acted as lead developer.<br>
-          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/Ai-Chat-Navigator/blob/main/manifest.json">manifest</a> names the three supported platforms; the <a href="https://github.com/kchorst/Ai-Chat-Navigator#known-limitations">README</a> documents transcript support and limitations.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/Ai-Chat-Navigator">repository</a> documents the published version and its limitations.<br>
           <strong>Limitations:</strong> Platform UI changes can break selectors. The project is source-available under the PolyForm Noncommercial license.
         </div>
       </details>
