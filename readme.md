@@ -17,8 +17,8 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **1-Click Workflow Multiplier Studio:** [Interactive Concept Demo](https://kchorst.github.io/workflow-multiplier.html)
 * **AI Agent Script Builder (v1.0.0):** [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/AI-Agent-Script-Builder). Turn a written procedure into a script for an employee assistant or customer chatbot.
 * **Local vs. Cloud AI (v1.0.0):** [Live demo](https://kchorst.github.io/inference-accelerator.html) · [Source](https://github.com/kchorst/Local-vs-Cloud-AI). Compare monthly costs and see what can go to an approved cloud service.
-* **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/labs/blob/main/index.html).
-* **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/labs/tree/main/self-check).
+* **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/Four-Guesses).
+* **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/Online-ID-Check).
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)
 * **AI Services:** [kchorst.com/services](https://kchorst.com/services/) · **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
