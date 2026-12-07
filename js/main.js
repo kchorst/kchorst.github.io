@@ -78,7 +78,7 @@ const repoImages = {
   'mylangapp-web': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Mylangapp1.png',
   'audio-prep-suite': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Audio%20Prep%20Suite%201.jpg',
   'LLM-Radar': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM%20Radar%201.jpg',
-  'LLM-Tester': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM%20Tester%201.jpg',
+  'LLM-Tester': 'media/llm-tester-popup.png',
   'MIDI-Library-Manager': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Library%20Manager%201.jpg',
   'MIDI-Remixer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI%20Remixer%201.jpg',
   'SLPR-The-Sleep-App': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/SLPR%201.png',
@@ -212,7 +212,8 @@ function renderRepoCard(repo) {
     var stillImage = repo.name === 'Textify'
       ? '<source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">'
       : '';
-    var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match' : displayName + ' preview';
+    var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match' :
+      repo.name === 'LLM-Tester' ? 'LLM Tester popup showing no local LLM found' : displayName + ' preview';
     imageHtml = '<div class="repo-image"><picture>' + stillImage + '<img src="' + imageUrl + '" alt="' + escapeHtml(imageAlt) + '" loading="lazy" /></picture></div>';
   }
   
