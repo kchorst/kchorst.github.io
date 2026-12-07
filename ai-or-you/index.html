@@ -33,6 +33,7 @@ body {
 .wrap { width: min(100% - 2rem, 43rem); margin-inline: auto; }
 header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .brand { padding-block: .95rem; font: 700 1.08rem/1.25 var(--mono); }
+.version { margin-inline-start: .5rem; color: var(--muted); font-size: .8rem; font-weight: 400; }
 main { margin-block: clamp(.9rem, 6vw, 3rem) 1rem; }
 .card {
   padding: clamp(.85rem, 4.5vw, 2rem); border-radius: 14px; color: var(--game-ink);
@@ -111,7 +112,7 @@ footer li { margin-bottom: .5rem; }
 </style>
 </head>
 <body>
-<header><div class="wrap brand">AI or You</div></header>
+<header><div class="wrap brand">AI or You <span class="version">v1.0</span></div></header>
 <main class="wrap"><section class="card" id="game" aria-label="AI or You"></section></main>
 <footer class="wrap">
 <details>
@@ -339,7 +340,7 @@ function introduce() {
   game.replaceChildren();
   heading('What would you hand to AI at work?', false);
   add(game, 'p', 'A colleague needs an update. An agent offers to answer your inbox. Make the call and see the trade-off.', 'intro-copy');
-  add(game, 'p', 'Seven quick choices, with five optional team-lead choices afterward. Finish whenever you like.', 'intro-detail');
+  add(game, 'p', 'Play seven personal scenarios, then see your results or try five optional team scenarios. Finish whenever you like.', 'intro-detail');
   const actions = add(game, 'div', '', 'actions');
   button(actions, 'Play AI or You', 'primary', () => render());
 }
@@ -368,7 +369,7 @@ function showPrompt(round, option) {
 function render() {
   game.replaceChildren();
   const round = rounds[index];
-  const section = rounds === personal ? 'Personal' : 'Team lead';
+  const section = rounds === personal ? 'Personal' : 'Team scenario';
   add(game, 'p', section + ' ' + (index + 1) + ' of ' + rounds.length, 'progress');
   const track = add(game, 'div', '', 'track');
   track.setAttribute('aria-hidden', 'true');
@@ -401,14 +402,15 @@ function render() {
   function updateActions() {
     actions.replaceChildren();
     const secondary = add(actions, 'div', '', 'round-secondary');
-    const finalRound = picked !== null && rounds === lead && index + 1 === lead.length;
+    const finalRound = picked !== null && index + 1 === rounds.length;
     if (!finalRound) button(secondary, 'Finish', 'quiet', finish);
+    else if (rounds === personal) button(secondary, 'See my results', 'quiet', finish);
     if (picked === null) return;
     button(secondary, 'Try this', 'quiet prompt-trigger', () => showPrompt(round, picked));
     if (index + 1 < rounds.length) {
       button(actions, 'Next', 'primary round-forward', () => { index++; render(); });
     } else if (rounds === personal) {
-      button(actions, 'Play 5 team-lead rounds', 'primary round-forward', startTeamLead);
+      button(actions, 'Continue to team scenarios', 'primary round-forward', startTeamLead);
     } else {
       button(actions, 'Finish', 'primary round-forward', finish);
     }
@@ -479,7 +481,7 @@ function finish() {
 
   if (rounds === personal) {
     const next = add(game, 'div', '', 'actions');
-    button(next, 'Play 5 team-lead rounds', 'primary', startTeamLead);
+    button(next, 'Continue to team scenarios', 'primary', startTeamLead);
   }
   const practice = add(game, 'p', '', 'game-links');
   if (played.length) spotLink(practice);
