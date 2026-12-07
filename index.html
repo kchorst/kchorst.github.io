@@ -477,26 +477,6 @@
       color: #94a3b8;
     }
 
-    /* Workflow Nodes */
-    .wf-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .wf-select {
-      font-family: var(--mono);
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #1e2438;
-      color: #f0f2f8;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
     .wf-toggle-btn {
       font-family: var(--mono);
       font-size: 12px;
@@ -514,49 +494,6 @@
       background: #16a34a;
       border-color: #4ade80;
       color: #ffffff;
-    }
-
-    .wf-nodes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-    }
-
-    .wf-node {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      padding: 0.75rem;
-      font-size: 12px;
-      transition: all 0.25s ease;
-    }
-
-    .wf-node-step {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: #94a3b8;
-      margin-bottom: 0.25rem;
-    }
-
-    .wf-node-name {
-      font-weight: 600;
-      color: #f8fafc;
-      margin-bottom: 0.35rem;
-    }
-
-    .wf-node-time {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #fbbf24;
-    }
-
-    .wf-nodes.automated .wf-node {
-      border-color: rgba(74, 222, 128, 0.45);
-      background: rgba(22, 163, 74, 0.14);
-    }
-
-    .wf-nodes.automated .wf-node-time {
-      color: #4ade80;
     }
 
     /* Travel Suite Interactive Preview */
@@ -994,7 +931,6 @@
 
     @media (max-width: 720px) {
       .mc-metrics,
-      .wf-nodes,
       .travel-grid {
         grid-template-columns: 1fr;
       }
@@ -1042,7 +978,6 @@
   </section>
 
   <div class="hero-ctas">
-    <a href="workflow-multiplier.html" class="btn btn-primary">Launch Micro-App Studio →</a>
     <a href="#featured" class="btn">Explore featured work</a>
     <a href="https://github.com/kchorst" class="btn">GitHub</a>
     <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
@@ -1068,7 +1003,6 @@
       </div>
       <div class="mc-tabs" role="tablist">
         <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
-        <button class="mc-tab" role="tab" aria-selected="false" data-tab="workflow">Workflow Multiplier</button>
         <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
       </div>
     </div>
@@ -1110,39 +1044,6 @@
           <span>● Cloud Frontier API</span>
         </div>
       </div>
-    </div>
-
-    <!-- TAB 2: WORKFLOW MULTIPLIER -->
-    <div class="mc-panel" id="panel-workflow">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">1-Click Workflow Multiplier</div>
-          <div class="mc-panel-sub">Collapse multi-step manual handoffs into a self-guiding browser micro-app requiring zero staff training.</div>
-        </div>
-        <a href="workflow-multiplier.html" class="mc-studio-link">Launch Micro-App Studio →</a>
-      </div>
-      <div class="wf-toolbar">
-        <select class="wf-select" id="wf-preset" aria-label="Select workflow scenario">
-          <option value="po">Scenario: Vendor PO &amp; Invoice Intake</option>
-          <option value="field">Scenario: Field Inspection &amp; Ops Summary</option>
-        </select>
-        <button class="wf-toggle-btn" id="wf-toggle" type="button">Collapse into Micro-App</button>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Active Handoff Steps</div>
-          <div class="mc-metric-val" id="wf-steps">4 Manual</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Cycle Time / Batch</div>
-          <div class="mc-metric-val green" id="wf-cycle">42 min</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Training Required</div>
-          <div class="mc-metric-val green">0 min</div>
-        </div>
-      </div>
-      <div class="wf-nodes" id="wf-nodes"></div>
     </div>
 
     <!-- TAB 3: OFFLINE TRAVEL SUITE -->
@@ -1298,24 +1199,6 @@
           <a class="btn" href="https://github.com/kchorst/labs/tree/main/self-check" aria-label="Online ID Check source on GitHub">Source on GitHub</a>
         </div>
       </article>
-    </div>
-
-    <div class="featured-project">
-      <div class="featured-header">
-        <h3>1-Click Workflow Multiplier &amp; Micro-App Studio</h3>
-        <span class="featured-badge">Zero-Training UX · Interactive Demo</span>
-      </div>
-      <p>Turns multi-step operational handoffs into a self-guiding browser mini-app with pre-loaded scenarios, custom workflow parsing, and live cycle-time calculation.</p>
-      <div class="featured-outcome">
-        <strong>Outcome:</strong> Eliminates manual re-keying and training overhead by packaging repeatable workflows into instant, local browser tools.
-      </div>
-      <details class="spec-drawer">
-        <summary>Architecture &amp; Specs</summary>
-        <div class="spec-drawer-body">
-          Self-contained HTML/CSS/JS micro-app engine with preset operational scenarios, custom arrow/comma workflow parser, and zero external API dependencies.
-        </div>
-      </details>
-      <div class="featured-link"><a href="workflow-multiplier.html">Open Micro-App Studio →</a></div>
     </div>
 
     <div class="featured-project">
@@ -1521,77 +1404,6 @@
         barLocal.style.width = localPct + '%';
         barCloud.style.width = cloudPct + '%';
       });
-    }
-
-    // Tab 2: Workflow Multiplier
-    const wfData = {
-      po: {
-        manualTime: '42 min',
-        autoTime: '4 min',
-        manual: [
-          { step: 'STEP 01', name: 'Read PDF PO Email', time: '10 min manual' },
-          { step: 'STEP 02', name: 'Cross-Check Stock CSV', time: '14 min manual' },
-          { step: 'STEP 03', name: 'Key Invoice Fields', time: '12 min manual' },
-          { step: 'STEP 04', name: 'Format Approval Note', time: '6 min manual' }
-        ],
-        auto: [
-          { step: 'AUTO 01', name: 'Drop PDF into Micro-App', time: '15 sec guided' },
-          { step: 'AUTO 02', name: 'Auto-Match SKU & Totals', time: 'Instant local' },
-          { step: 'AUTO 03', name: 'One-Click Exception Check', time: '2 min review' },
-          { step: 'AUTO 04', name: 'Export Ready Payload', time: 'Instant' }
-        ]
-      },
-      field: {
-        manualTime: '55 min',
-        autoTime: '6 min',
-        manual: [
-          { step: 'STEP 01', name: 'Transcribe Field Notes', time: '20 min manual' },
-          { step: 'STEP 02', name: 'Look Up Spec Thresholds', time: '15 min manual' },
-          { step: 'STEP 03', name: 'Build Status Table', time: '12 min manual' },
-          { step: 'STEP 04', name: 'Email Dispatch Summary', time: '8 min manual' }
-        ],
-        auto: [
-          { step: 'AUTO 01', name: 'Paste Raw Field Notes', time: '10 sec' },
-          { step: 'AUTO 02', name: 'Auto-Tag Spec Flags', time: 'Instant local' },
-          { step: 'AUTO 03', name: 'Interactive Sign-Off', time: '4 min guided' },
-          { step: 'AUTO 04', name: '1-Click Brief Output', time: 'Instant' }
-        ]
-      }
-    };
-
-    const wfPreset = document.getElementById('wf-preset');
-    const wfToggle = document.getElementById('wf-toggle');
-    const wfNodesEl = document.getElementById('wf-nodes');
-    const wfStepsEl = document.getElementById('wf-steps');
-    const wfCycleEl = document.getElementById('wf-cycle');
-    let wfAutomated = false;
-
-    function renderWorkflow() {
-      if (!wfPreset || !wfNodesEl) return;
-      const item = wfData[wfPreset.value];
-      const list = wfAutomated ? item.auto : item.manual;
-      wfNodesEl.classList.toggle('automated', wfAutomated);
-      wfStepsEl.textContent = wfAutomated ? '1 Guided Flow' : '4 Manual';
-      wfCycleEl.textContent = wfAutomated ? item.autoTime : item.manualTime;
-      wfToggle.textContent = wfAutomated ? 'Reset to Manual Steps' : 'Collapse into Micro-App';
-      wfToggle.classList.toggle('active', wfAutomated);
-
-      wfNodesEl.innerHTML = list.map(n => `
-        <div class="wf-node">
-          <div class="wf-node-step">${n.step}</div>
-          <div class="wf-node-name">${n.name}</div>
-          <div class="wf-node-time">${n.time}</div>
-        </div>
-      `).join('');
-    }
-
-    if (wfPreset && wfToggle) {
-      wfPreset.addEventListener('change', renderWorkflow);
-      wfToggle.addEventListener('click', () => {
-        wfAutomated = !wfAutomated;
-        renderWorkflow();
-      });
-      renderWorkflow();
     }
 
     // Tab 3: Offline Travel Suite Toggle

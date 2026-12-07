@@ -4,7 +4,6 @@
 Tri-Cities, WA · Open to roles and contract work
 
 * **Interactive Portfolio & Live Demos:** [kchorst.github.io](https://kchorst.github.io)
-* **1-Click Workflow Multiplier Studio:** [Live Browser Demo](https://kchorst.github.io/workflow-multiplier.html)
 * **Release Dispatches:** [kchorst.com](https://kchorst.com) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
 ## Live demos and source
@@ -32,7 +31,6 @@ See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-lea
 
 ## Core Suites & Tools
 
-* **Workflow & Zero-Training Micro-Apps:** Self-guiding browser tools that collapse multi-step operational handoffs with zero training overhead — [kchorst.github.io/workflow-multiplier.html](https://kchorst.github.io/workflow-multiplier.html)
 * **Local LLM & Inference Utilities:** `LLM-Parametizer`, `LLM-Tester`, `LLM-Radar`, `tps-meter`
 * **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
 * **Offline Travel & Field Suite:** `TravelAgent`, `VisaBrowser`, `Travel-Prep`
