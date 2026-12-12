@@ -16,6 +16,7 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **AI or You (v1.0):** [Play the workplace decision game](https://kchorst.github.io/ai-or-you/) · [View source](https://github.com/kchorst/AI-or-You)
 * **AI Agent Script Builder (v1.0.0):** [Live demo](https://kchorst.github.io/sop-wizard.html) · [Source](https://github.com/kchorst/AI-Agent-Script-Builder). Turn a written procedure into a script for an employee assistant or customer chatbot.
 * **Local vs. Cloud AI (v1.0.0):** [Live demo](https://kchorst.github.io/inference-accelerator.html) · [Source](https://github.com/kchorst/Local-vs-Cloud-AI). Compare monthly costs and see what can go to an approved cloud service.
+* **Sports Links:** [Live page](https://kchorst.github.io/SportsLinks/) · [Source](https://github.com/kchorst/SportsLinks). Recent game highlights from official YouTube channels, on one page.
 * **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/Four-Guesses).
 * **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/Online-ID-Check).
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)

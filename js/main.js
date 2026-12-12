@@ -58,6 +58,7 @@ const repoCategories = {
   'mylangapp': ['standalone-apps'],
   'mylangapp-web': ['standalone-apps'],
   'SLPR-The-Sleep-App': ['standalone-apps'],
+  'SportsLinks': ['standalone-apps'],
   'LLM-Parametizer': ['llm-related'],
   'audio-prep-suite': ['audio-video'],
   'YouTubeMovieToolkit': ['audio-video'],
@@ -90,12 +91,14 @@ const repoImages = {
   'LLM-Parametizer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM-Parametizer.png',
   'Sentinel-Plus': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Sentinel-Plus.png',
   'MIDI-Performer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI-Performer.png',
-  'Ai-Chat-Navigator': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png'
+  'Ai-Chat-Navigator': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png',
+  'SportsLinks': 'media/sports-links-preview.png'
 };
 
 const repoDemos = {
   'VisaBrowser': 'https://kchorst.github.io/VisaBrowser/',
-  'Travel-Prep': 'https://kchorst.github.io/Travel-Prep/'
+  'Travel-Prep': 'https://kchorst.github.io/Travel-Prep/',
+  'SportsLinks': 'https://kchorst.github.io/SportsLinks/'
 };
 
 // Repositories to exclude (portfolio/meta)
@@ -189,6 +192,7 @@ const repoDescriptions = {
 ,
   'VisaBrowser': 'Mobile-friendly visa and entry-requirements browser with passport-specific destination guidance and offline access.',
   'Travel-Prep': 'Offline-capable travel reference and trip planner with sourced destination profiles, preparation guidance, and country itineraries.',
+  'SportsLinks': 'Recent game highlights from official YouTube channels on one page, rebuilt on a schedule with GitHub Actions. Source available for noncommercial use.',
   'TravelAgent': 'Offline trip planner for Windows with a local language model, offline Wikipedia and Wikivoyage route checks, and printable maps. Source available for noncommercial use.'
 };
 
@@ -215,6 +219,7 @@ function renderRepoCard(repo) {
       : '';
     var imageAlt = repo.name === 'TravelAgent' ? 'TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match' :
       repo.name === 'LLM-Tester' ? 'LLM Tester popup showing no local LLM found' :
+      repo.name === 'SportsLinks' ? 'Sports Links settings panel showing sports as checkboxes with the number of recent games next to each one' :
       repo.name === 'tps-meter' ? 'TPS Meter benchmark popup with illustrative example values' : displayName + ' preview';
     imageHtml = '<div class="repo-image"><picture>' + stillImage + '<img src="' + imageUrl + '" alt="' + escapeHtml(imageAlt) + '" loading="lazy" /></picture></div>';
   }
