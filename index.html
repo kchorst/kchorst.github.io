@@ -1286,6 +1286,33 @@
       <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Build an agent script →</a><a href="https://github.com/kchorst/AI-Agent-Script-Builder">GitHub →</a></div>
     </div>
 
+    <div class="featured-project" id="sports-links">
+      <div class="featured-header">
+        <h3>Sports Links</h3>
+        <span class="featured-badge">Static Site · YouTube API · Automation</span>
+      </div>
+      <a href="https://kchorst.github.io/SportsLinks/" aria-label="Open Sports Links"><img class="featured-media" src="media/sports-links-preview.png" width="1200" height="359" alt="Sports Links settings panel showing sports as checkboxes with the number of recent games next to each one." loading="lazy" decoding="async"></a>
+      <p>One page of recent game highlights from official league and broadcaster YouTube channels. Pick your sports and favorite teams or players, and watched games drop off the list.</p>
+      <div class="featured-outcome">
+        <strong>How it stays current:</strong> A scheduled GitHub Actions job rebuilds the list about every 30 minutes. Videos play on YouTube; nothing is hosted here.
+      </div>
+      <details class="spec-drawer">
+        <summary>Case Study &amp; Architecture</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> Highlights are spread across many YouTube channels, mixed in with previews, interviews, and full-game videos. I wanted one page that shows only the recent games for the sports I follow.<br>
+          <strong>Approach:</strong> A GitHub Actions workflow reads each channel&rsquo;s recent uploads through the YouTube Data API, applies title rules for each sport, matches the same game across channels, and publishes a static page to GitHub Pages. There is no server. Sports, favorites, and watched games stay in the visitor&rsquo;s browser.<br>
+          <strong>What broke:</strong> One failed deploy left the page showing an old list. The log showed GitHub&rsquo;s deploy step could not find the built artifact.<br>
+          <strong>Decision:</strong> I treated it as a reliability problem, not a wording problem. One failing channel now keeps its last good videos instead of failing the whole update, the deploy retries once, a failed run opens a GitHub issue, and the page shows a notice only when something is actually wrong.<br>
+          <strong>Decision:</strong> Title rules differ by sport. For example, MLS keeps only titles with &ldquo;highlights,&rdquo; and the World Cup tab appears only during senior tournaments and leaves out youth events. Visitors can request a sport through a GitHub issue; an automatic check confirms the channel exists and has posted recently, and I decide each request.<br>
+          <strong>Outcome:</strong> The page is live and updates on a schedule. I have not measured its uptime or how often a game is missed.<br>
+          <strong>My role:</strong> I chose the sports, channels, labels, and rules, reviewed each version of the screens, and made the final decisions. An AI partner wrote the code and tests.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/SportsLinks/blob/main/.github/workflows/update.yml">update workflow</a> and <a href="https://github.com/kchorst/SportsLinks/blob/main/config.json">config.json</a> show the schedule, channels, and filters.<br>
+          <strong>Limitations:</strong> A game can be missing, or filed under the wrong sport, when a channel&rsquo;s titles don&rsquo;t follow the usual pattern. Titles and thumbnails can show results. Not affiliated with any league or channel. The project is source-available under the PolyForm Noncommercial license.
+        </div>
+      </details>
+      <div class="featured-link"><a class="primary-action" href="https://kchorst.github.io/SportsLinks/">Open Sports Links &rarr;</a><a href="https://github.com/kchorst/SportsLinks">GitHub &rarr;</a></div>
+    </div>
+
     <div class="featured-project">
       <div class="featured-header">
         <h3>Textify</h3>
@@ -1481,7 +1508,8 @@
         <a href="https://github.com/kchorst/kanji-web">kanji-web</a> •
         <a href="https://github.com/kchorst/mylangapp">mylangapp</a> •
         <a href="https://github.com/kchorst/mylangapp-web">mylangapp-web</a> •
-        <a href="https://github.com/kchorst/SLPR-The-Sleep-App">SLPR-The-Sleep-App</a>
+        <a href="https://github.com/kchorst/SLPR-The-Sleep-App">SLPR-The-Sleep-App</a> •
+        <a href="https://github.com/kchorst/SportsLinks">SportsLinks</a>
       </div>
     </div>
 
