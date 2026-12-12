@@ -676,6 +676,18 @@
       border-radius: 4px;
     }
 
+    #sports-links .featured-media { height:auto; max-height:none; margin-bottom:.4rem }
+    #sports-links .featured-header { margin-bottom:16px }
+    .sports-preview { display:block; background:#11151f; color:#fff; border-radius:var(--radius); overflow:hidden; margin-bottom:1rem; text-decoration:none }
+    .sports-strip { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; background:#36466a; color:white; font:600 14px/1.4 system-ui; padding:10px 12px }
+    .sports-strip span { color:#dce8ff; font-size:13px }
+    .sports-games:not(:empty) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); padding:8px; gap:8px }
+    .sports-game { background:#1a2030; border-radius:6px; overflow:hidden; color:#f3f5fc; font:600 13px/1.35 system-ui }
+    .sports-game img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block }
+    .sports-game small { display:block; color:#adc7ff; padding:7px 8px 0 }
+    .sports-game span { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin:4px 8px 10px; overflow-wrap:anywhere }
+    @media(max-width:600px) { .sports-games:not(:empty) { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+
     .featured-media {
       display: block;
       width: 100%;
@@ -1158,7 +1170,10 @@
         <h3>Sports Links</h3>
         <span class="featured-badge">Static Site · YouTube API · Automation</span>
       </div>
-      <a href="https://kchorst.github.io/SportsLinks/" aria-label="Open Sports Links"><img class="featured-media" src="media/sports-links-preview.png" width="1200" height="359" alt="Sports Links settings panel showing sports as checkboxes with the number of recent games next to each one." loading="lazy" decoding="async"></a>
+      <a class="sports-preview" href="https://kchorst.github.io/SportsLinks/" aria-label="Open Sports Links">
+        <span class="sports-strip">Game highlights <span>Open Sports Links &rarr;</span></span>
+        <span class="sports-games"></span>
+      </a>
       <p>One page of recent game highlights from official league and broadcaster YouTube channels. Pick your sports and favorite teams or players, and watched games drop off the list.</p>
       <div class="featured-outcome">
         <strong>How it stays current:</strong> A scheduled GitHub Actions job rebuilds the list about every 30 minutes. Videos play on YouTube; nothing is hosted here.
@@ -1166,6 +1181,7 @@
       <details class="spec-drawer">
         <summary>Case Study &amp; Architecture</summary>
         <div class="spec-drawer-body">
+          <figure style="margin:0 0 1rem"><img class="featured-media" src="media/sports-links-preview.png" width="1200" height="359" alt="Sports Links settings panel showing sports as checkboxes with the number of recent games next to each one." loading="lazy" decoding="async"><figcaption>Choose sports and add favorite teams or players.</figcaption></figure>
           <strong>Problem:</strong> Highlights are spread across many YouTube channels, mixed in with previews, interviews, and full-game videos. I wanted one page that shows only the recent games for the sports I follow.<br>
           <strong>Approach:</strong> A GitHub Actions workflow reads each channel&rsquo;s recent uploads through the YouTube Data API, applies title rules for each sport, matches the same game across channels, and publishes a static page to GitHub Pages. There is no server. Sports, favorites, and watched games stay in the visitor&rsquo;s browser.<br>
           <strong>What broke:</strong> One failed deploy left the page showing an old list. The log showed GitHub&rsquo;s deploy step could not find the built artifact.<br>
@@ -1680,6 +1696,41 @@
   }
   previewMotion.addEventListener('change', updateDemoPreviews);
   updateDemoPreviews();
+</script>
+<script>
+(async function showSportsHighlights() {
+  const grid = document.querySelector('.sports-games');
+  try {
+    const response = await fetch(new URL('data.json', grid.parentElement.href));
+    if (!response.ok) return;
+    const {items, sports} = await response.json();
+    const games = items.filter(item => item.title && item.links?.length)
+      .sort((a,b) => Date.parse(b.published) - Date.parse(a.published));
+    const first = new Map();
+    for (const game of games) if (!first.has(game.sport)) first.set(game.sport, game);
+    const choices = [...new Set([...first.values(), ...games])].slice(0,4);
+    for (const game of choices) {
+      const card = document.createElement('span');
+      card.className = 'sports-game';
+      const image = new Image();
+      image.alt = '';
+      image.referrerPolicy = 'no-referrer';
+      image.onerror = () => image.remove();
+      if (/^https:\/\/i[0-9]*\.ytimg\.com\//.test(game.thumb)) {
+        image.src = game.thumb;
+        card.append(image);
+      }
+      const label = document.createElement('small');
+      label.textContent = sports[game.sport]?.short || game.sport;
+      const title = document.createElement('span');
+      title.textContent = game.title;
+      card.append(label, title);
+      grid.append(card);
+    }
+  } catch {
+    // Keep the direct app link available when the feed is offline.
+  }
+})();
 </script>
 <script src="js/main.js?v=portfolio-20261204-travelagent"></script>
 
