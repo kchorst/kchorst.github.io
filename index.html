@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kevin C. Horst — Business Systems Analyst, Local AI Tools, Workflow Automation, Chrome Extensions, and Offline Travel Software.">
-  <meta property="og:title" content="Kevin C. Horst — Business Systems Analyst | Local AI, Workflow Automation & Offline Tools">
-  <meta property="og:description" content="Interactive demos and local-first software across Chrome extensions, local LLMs, workflow automation, and offline travel tools.">
-  <meta property="og:url" content="https://kchorst.github.io">
+  <meta name="description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
+  <link rel="canonical" href="https://kchorst.github.io/">
+  <meta property="og:title" content="Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education">
+  <meta property="og:description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
+  <meta property="og:url" content="https://kchorst.github.io/">
   <meta property="og:type" content="website">
-  <title>Kevin C. Horst — Business Systems Analyst | Local AI, Workflow Automation &amp; Offline Tools</title>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education">
+  <meta name="twitter:description" content="Hands-on hardware, technical education, business systems analysis, and AI-assisted projects by Kevin C. Horst.">
+  <title>Kevin C. Horst | Business Analysis, Hardware &amp; Technical Education</title>
   <style>
     :root {
       --ink: #111118;
@@ -144,6 +148,7 @@
 
     .hero h1 em {
       font-style: normal;
+      font-size: clamp(1.25rem, 3vw, 2rem);
       color: var(--accent);
     }
 
@@ -154,6 +159,34 @@
       line-height: 1.7;
       margin-bottom: 1.75rem;
     }
+
+    .hero-experience {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.75rem;
+      color: var(--ink-mid);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-experience p {
+      padding: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .hero-experience strong { display: block; color: var(--ink); margin-bottom: 0.35rem; }
+
+    .hero-evidence-heading {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-game { margin-bottom: 1.75rem; }
+    .hero-game h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .hero-game .featured-media { margin: 0.75rem 0 0; }
 
     .open-badge {
       display: inline-flex;
@@ -391,90 +424,24 @@
       text-decoration: none;
     }
 
-    .mc-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .mc-metric {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: var(--radius);
-      padding: 0.85rem 1rem;
-    }
-
-    .mc-metric-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .mc-metric-val {
-      font-family: var(--mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-top: 0.2rem;
-    }
-
-    .mc-metric-val.green {
-      color: #4ade80;
-    }
-
-    /* Slider & Stream Bar */
-    .mc-control-box {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-    }
-
-    .mc-slider-row {
+    /* Workflow Nodes */
+    .wf-toolbar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-family: var(--mono);
-      font-size: 12px;
-      margin-bottom: 0.6rem;
-      color: #cbd5e1;
-    }
-
-    .mc-slider {
-      width: 100%;
-      accent-color: #38bdf8;
-      cursor: pointer;
+      gap: 0.75rem;
       margin-bottom: 1rem;
     }
 
-    .stream-bar {
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      display: flex;
-      background: rgba(255, 255, 255, 0.08);
-      margin-bottom: 0.6rem;
-    }
-
-    .stream-local {
-      background: linear-gradient(90deg, #06b6d4, #38bdf8);
-      transition: width 0.2s ease;
-    }
-
-    .stream-cloud {
-      background: linear-gradient(90deg, #6366f1, #8b5cf6);
-      transition: width 0.2s ease;
-    }
-
-    .stream-legend {
-      display: flex;
-      justify-content: space-between;
+    .wf-select {
       font-family: var(--mono);
-      font-size: 11px;
-      color: #94a3b8;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #1e2438;
+      color: #f0f2f8;
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .wf-toggle-btn {
@@ -494,6 +461,49 @@
       background: #16a34a;
       border-color: #4ade80;
       color: #ffffff;
+    }
+
+    .wf-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+
+    .wf-node {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-size: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .wf-node-step {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .wf-node-name {
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 0.35rem;
+    }
+
+    .wf-node-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #fbbf24;
+    }
+
+    .wf-nodes.automated .wf-node {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(22, 163, 74, 0.14);
+    }
+
+    .wf-nodes.automated .wf-node-time {
+      color: #4ade80;
     }
 
     /* Travel Suite Interactive Preview */
@@ -523,19 +533,38 @@
       color: #ffffff;
     }
 
-    .travel-pill {
-      font-family: var(--mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(74, 222, 128, 0.16);
-      color: #4ade80;
-    }
-
     .travel-item p {
       font-size: 12px;
       color: #a8b2cc;
       line-height: 1.5;
+    }
+
+    .travel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .travel-controls label {
+      display: grid;
+      gap: 0.3rem;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .travel-note {
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .travel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
     }
 
     /* SECTIONS */
@@ -545,6 +574,8 @@
       padding: 3.5rem 2rem;
       border-top: 1px solid var(--border);
     }
+
+    section[id], .featured-project[id] { scroll-margin-top: 4rem; }
 
     .section-label {
       font-family: var(--mono);
@@ -645,6 +676,27 @@
       border-radius: 4px;
     }
 
+    .featured-media {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: var(--surface-3);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .featured-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .featured-media-grid figure { margin: 0; min-width: 0; }
+    .featured-media-grid .featured-media { margin-bottom: 0.35rem; }
+    .featured-media-grid figcaption { color: var(--ink-muted); font-size: 12px; }
+
     .featured-project p {
       font-size: 14px;
       color: var(--ink-mid);
@@ -696,10 +748,24 @@
       line-height: 1.6;
     }
 
+    .featured-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
     .featured-link a {
       font-size: 13px;
       color: var(--accent);
       font-weight: 600;
+    }
+
+    .featured-link .primary-action {
+      padding: 0.5rem 0.8rem;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--surface);
     }
 
     .featured-link a:hover {
@@ -818,11 +884,13 @@
 
     .repo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
       gap: 1.25rem;
     }
 
     .repo-card {
+      position: relative;
+      display: block;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -859,12 +927,20 @@
     }
 
     .repo-name {
-      font-size: 1rem;
+      font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.6rem);
       font-weight: 700;
       color: var(--ink);
       margin: 0;
       letter-spacing: -0.01em;
       line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-name a { color: inherit; }
+    .repo-name a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
     }
 
     .repo-link {
@@ -890,6 +966,22 @@
     .repo-arrow {
       font-size: 1.25rem;
       line-height: 1;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .repo-card:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .repo-demo {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .repo-description {
@@ -930,15 +1022,17 @@
     }
 
     @media (max-width: 720px) {
-      .mc-metrics,
+      .wf-nodes,
       .travel-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 600px) {
-      nav { padding: 0 1rem; }
-      .nav-links { gap: 1rem; }
+      nav { height: auto; padding: 0.5rem 1rem; flex-wrap: wrap; gap: 0.25rem 1rem; }
+      .nav-links { flex: 1 1 100%; flex-wrap: wrap; gap: 0.25rem 1rem; }
+      section[id], .featured-project[id] { scroll-margin-top: 7rem; }
+      .wf-select { max-width: 100%; }
       .hero { padding: 3rem 1.25rem 2.5rem; }
       section { padding: 2.5rem 1.25rem; }
       .work-grid, .repo-grid { grid-template-columns: 1fr; }
@@ -961,14 +1055,24 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">Business Systems Analyst &amp; AI Solutions Architect</div>
-  <h1>Kevin C. Horst<br><em>I build solutions.</em></h1>
+  <div class="hero-eyebrow">Practical problem-solving</div>
+  <h1>Kevin C. Horst<br><em>Business Systems Analyst · Hardware Technician · Technical Educator</em></h1>
 
   <div class="open-badge">Open to work</div>
 
   <p class="hero-summary">
-    Based in the Tri-Cities, WA. I design local-first AI tools, zero-training workflow accelerators, browser extensions, and offline field software built for speed, privacy, and immediate usability.
+    Based in the Tri-Cities, WA, I solve problems across hardware, technical learning, and business systems. For my AI-assisted software projects, I set direction and make final decisions; AI coding partners help build and test the tools.
   </p>
+
+  <article class="featured-project hero-game" id="ai-or-you" aria-labelledby="ai-or-you-title">
+    <h2 id="ai-or-you-title">AI or You</h2>
+    <p>A colleague wants an update. An AI agent offers to handle your inbox. What would you hand over, and what would you check yourself?</p>
+    <div class="labs-project-links">
+      <a class="btn btn-primary" href="/ai-or-you/">Play AI or You</a>
+      <a class="btn" href="https://github.com/kchorst/AI-or-You">Source on GitHub</a>
+    </div>
+    <a href="/ai-or-you/" aria-label="Open the AI or You game"><img class="featured-media" src="media/ai-or-you-preview.jpg" width="618" height="375" alt="AI or You shows the trade-off after you choose to write a workplace email yourself." loading="lazy" decoding="async"></a>
+  </article>
 
   <section class="labs-invite" aria-labelledby="labs-invite-title">
     <h2 id="labs-invite-title">How much could someone figure out about you from three ordinary details?</h2>
@@ -979,9 +1083,29 @@
 
   <div class="hero-ctas">
     <a href="#featured" class="btn">Explore featured work</a>
-    <a href="https://github.com/kchorst" class="btn">GitHub</a>
-    <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
-    <a href="https://kchorst.com" class="btn">Dispatches (kchorst.com)</a>
+    <a href="mailto:catsoftravels@gmail.com" class="btn">Email me</a>
+  </div>
+
+  <div class="hero-experience">
+    <p><strong>Hardware &amp; manufacturing:</strong> Hands-on experience in analysis, calibration, and repair of electronics, wood, and metal, using hand and power tools for cleaning, calibrating, aligning, rebuilding, and testing.</p>
+    <p><strong>Technical learning:</strong> Experience developing documentation, training, and hands-on technical instruction. Interactive workshops and boot camps are a specialty. At Microsoft (1993–2000), I developed and delivered hands-on workshops and more than 100 System Builder Road Show events. The program was successful enough that Microsoft created a new group and hired some of my team.</p>
+    <p><strong>Analysis &amp; solutions:</strong> Experience translating needs into solutions at the United Nations, Microsoft Corporation, and various universities and colleges. At ICAO, I helped replace a paper-based location-indicator process with a SharePoint system, reducing request turnaround from months to minutes.</p>
+  </div>
+
+  <h2 class="hero-evidence-heading">Hands-on hardware</h2>
+  <div class="featured-media-grid">
+    <figure>
+      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/hardware-rv-preview.jpg" aria-label="RV systems video preview">
+        <source src="media/hardware-rv-preview.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>RV systems:</strong> Electrical, plumbing, heating, cooling, and chassis components.</figcaption>
+    </figure>
+    <figure>
+      <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/hardware-espresso-preview.jpg" aria-label="Espresso machine systems video preview">
+        <source src="media/hardware-espresso-preview.mp4" type="video/mp4">
+      </video>
+      <figcaption><strong>Espresso machines:</strong> Water systems, pumps, circuits, sensors, and calibration.</figcaption>
+    </figure>
   </div>
 
   <div class="tag-row">
@@ -994,180 +1118,8 @@
     <span class="tag">Audio / MIDI</span>
   </div>
 
-  <!-- INTERACTIVE MISSION CONTROL STAGE -->
-  <div class="mc-stage" aria-label="Interactive Portfolio Sandbox">
-    <div class="mc-topbar">
-      <div class="mc-status">
-        <span class="mc-dot"></span>
-        <span>Interactive Sandbox · Zero Setup</span>
-      </div>
-      <div class="mc-tabs" role="tablist">
-        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="inference">Inference Accelerator</button>
-        <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
-      </div>
-    </div>
 
-    <!-- TAB 1: INFERENCE ACCELERATOR -->
-    <div class="mc-panel active" id="panel-inference">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">High-Throughput Inference Accelerator</div>
-          <div class="mc-panel-sub">Route routine extraction and formatting to local edge models while reserving cloud seats for deep reasoning.</div>
-        </div>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Local Edge Share</div>
-          <div class="mc-metric-val" id="inf-local-pct">75%</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Avg Response Latency</div>
-          <div class="mc-metric-val green" id="inf-latency">38 ms</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Effective Throughput</div>
-          <div class="mc-metric-val" id="inf-tps">142 tok/s</div>
-        </div>
-      </div>
-      <div class="mc-control-box">
-        <div class="mc-slider-row">
-          <span>Task Complexity Mix (Drag to adjust workload)</span>
-          <span id="inf-slider-label">25% Deep Reasoning / 75% Routine</span>
-        </div>
-        <input type="range" min="5" max="90" value="25" class="mc-slider" id="inf-slider" aria-label="Task complexity slider">
-        <div class="stream-bar">
-          <div class="stream-local" id="inf-bar-local" style="width: 75%;"></div>
-          <div class="stream-cloud" id="inf-bar-cloud" style="width: 25%;"></div>
-        </div>
-        <div class="stream-legend">
-          <span>● Local Edge Node (gemma-3-4b / Zero Queue)</span>
-          <span>● Cloud Frontier API</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: OFFLINE TRAVEL SUITE -->
-    <div class="mc-panel" id="panel-travel">
-      <div class="mc-panel-header">
-        <div>
-          <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
-          <div class="mc-panel-sub">Three purpose-built offline tools for route intelligence, passport rules, and destination readiness without live connectivity.</div>
-        </div>
-        <button class="wf-toggle-btn" id="travel-offline-btn" type="button">Simulate Airplane Mode</button>
-      </div>
-      <div class="mc-metrics">
-        <div class="mc-metric">
-          <div class="mc-metric-label">Network Status</div>
-          <div class="mc-metric-val green" id="travel-net">Online · Synced</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">Local Data Readiness</div>
-          <div class="mc-metric-val green" id="travel-ready">100% Cached</div>
-        </div>
-        <div class="mc-metric">
-          <div class="mc-metric-label">External API Dependency</div>
-          <div class="mc-metric-val">None</div>
-        </div>
-      </div>
-      <div class="travel-grid">
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">TravelAgent</span>
-            <span class="travel-pill" id="pill-1">Local LLM + Kiwix</span>
-          </div>
-          <p>Windows offline trip planner combining a local language model, offline Wikipedia/Wikivoyage route checks, and printable maps.</p>
-        </div>
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">VisaBrowser</span>
-            <span class="travel-pill" id="pill-2">Offline Rules</span>
-          </div>
-          <p>Mobile-friendly visa and entry-requirements browser delivering passport-specific destination guidance offline.</p>
-        </div>
-        <div class="travel-item">
-          <div class="travel-item-head">
-            <span class="travel-item-title">Travel-Prep</span>
-            <span class="travel-pill" id="pill-3">Country Profiles</span>
-          </div>
-          <p>Offline-capable travel reference and trip planner with sourced destination profiles, logistics, and country itineraries.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
-
-<!-- PROJECT CATEGORIES -->
-<section id="categories">
-  <div class="section-label">What I build</div>
-  <div class="section-title">My Development Focus</div>
-
-  <div class="work-grid">
-    <div class="work-block">
-      <h3>🤖 Local LLM &amp; Inference Tools</h3>
-      <p>Tools for working with local Large Language Models including parameter exploration, cross-device benchmarking, and throughput testing. Privacy-focused solutions that keep AI execution local.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> • 
-        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> • 
-        <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a> • 
-        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> • 
-        <a href="https://github.com/kchorst/tps-meter">tps-meter</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>🌐 Browser Extensions</h3>
-      <p>Chrome and browser extensions that streamline daily workflows, organize multi-platform AI sessions, and optimize webpage media. Built with Manifest V3 and modern browser APIs.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> • 
-        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> • 
-        <a href="https://github.com/kchorst/Sentinel-Plus">Sentinel-Plus</a> • 
-        <a href="https://github.com/kchorst/Textify">Textify</a> • 
-        <a href="https://github.com/kchorst/tps-meter">tps-meter</a> • 
-        <a href="https://github.com/kchorst/Web-Time-Machine">Web-Time-Machine</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>🌍 Offline Travel &amp; Field Tools</h3>
-      <p>Offline-first applications for checking passport-specific entry requirements, researching sourced destination profiles, and planning routes using local LLMs and offline wikis.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/TravelAgent">TravelAgent</a> • 
-        <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser</a> • 
-        <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>📱 Standalone &amp; Language Apps</h3>
-      <p>React Native, Expo, and web applications for language learning, writing systems, and daily utilities. Deployed across mobile and PWA targets.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/alphabets">alphabets</a> • 
-        <a href="https://github.com/kchorst/kanji">kanji</a> • 
-        <a href="https://github.com/kchorst/kanji-web">kanji-web</a> • 
-        <a href="https://github.com/kchorst/mylangapp">mylangapp</a> • 
-        <a href="https://github.com/kchorst/mylangapp-web">mylangapp-web</a> • 
-        <a href="https://github.com/kchorst/SLPR-The-Sleep-App">SLPR-The-Sleep-App</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>🎵 Audio / Video Toolkits</h3>
-      <p>Python toolkits for audio preparation, video automation, and content creation pipelines built for musicians and media creators.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/audio-prep-suite">audio-prep-suite</a> • 
-        <a href="https://github.com/kchorst/YouTubeMovieToolkit">YouTube Movie Toolkit</a>
-      </div>
-    </div>
-
-    <div class="work-block">
-      <h3>🎹 MIDI Performance Tools</h3>
-      <p>Specialized tools for MIDI file processing, score-to-audio alignment, and expressive musical performance analysis.</p>
-      <div class="repo-links">
-        <a href="https://github.com/kchorst/MIDI-Performer">MIDI-Performer</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- FEATURED PROJECTS -->
 <section id="featured">
@@ -1179,24 +1131,24 @@
     <div class="labs-projects">
       <article class="featured-project" id="four-guesses">
         <div class="featured-header"><h3>Four Guesses</h3></div>
-        <a class="labs-preview" href="media/four-guesses.jpg" aria-label="Enlarge the Four Guesses screenshot">
+        <a class="labs-preview" href="https://labs.kchorst.com/" aria-label="Play Four Guesses">
           <img src="media/four-guesses.jpg" width="1363" height="936" alt="The Four Guesses example asks who’s knocking, with four answers and a button to reveal more clues." loading="lazy" decoding="async">
         </a>
         <p>You hear a knock at your front door. Use a few clues to guess who’s there and see how people and AI can draw different conclusions from ordinary details.</p>
         <div class="labs-project-links">
           <a class="btn btn-primary" href="https://labs.kchorst.com/">Play Four Guesses</a>
-          <a class="btn" href="https://github.com/kchorst/labs#try-the-tools" aria-label="Four Guesses source on GitHub">Source on GitHub</a>
+          <a class="btn" href="https://github.com/kchorst/Four-Guesses" aria-label="Four Guesses source on GitHub">Source on GitHub</a>
         </div>
       </article>
       <article class="featured-project" id="online-id-check">
         <div class="featured-header"><h3>Online ID Check</h3></div>
-        <a class="labs-preview" href="media/online-id-check.jpg" aria-label="Enlarge the Online ID Check screenshot">
+        <a class="labs-preview" href="https://labs.kchorst.com/self-check/" aria-label="Open Online ID Check">
           <img src="media/online-id-check.jpg" width="1363" height="936" alt="The Online ID Check shows two suggested searches for a fictional username." loading="lazy" decoding="async">
         </a>
         <p>Try a fictional example, then prepare searches for places an old username or email might still appear. You choose which searches to open and decide what the results mean.</p>
         <div class="labs-project-links">
           <a class="btn btn-primary" href="https://labs.kchorst.com/self-check/">Open Online ID Check</a>
-          <a class="btn" href="https://github.com/kchorst/labs/tree/main/self-check" aria-label="Online ID Check source on GitHub">Source on GitHub</a>
+          <a class="btn" href="https://github.com/kchorst/Online-ID-Check" aria-label="Online ID Check source on GitHub">Source on GitHub</a>
         </div>
       </article>
     </div>
@@ -1206,17 +1158,89 @@
         <h3>Offline Travel &amp; Field Intelligence Suite</h3>
         <span class="featured-badge">Offline-First · Local LLM</span>
       </div>
+      <div class="featured-media-grid">
+        <figure>
+          <a href="media/travelagent-maui-preview.png"><img class="featured-media" src="media/travelagent-maui-preview.png" alt="TravelAgent showing a local-model draft for a Maui trip and no close Wikivoyage match" loading="lazy" decoding="async"></a>
+          <figcaption>TravelAgent: a local-model Maui idea; no close Wikivoyage match found. Select the image to enlarge.</figcaption>
+        </figure>
+        <figure>
+          <a href="media/travelagent-links-preview.png"><img class="featured-media" src="media/travelagent-links-preview.png" alt="TravelAgent showing links to Travel-Prep and VisaBrowser for the USA" loading="lazy" decoding="async"></a>
+          <figcaption>TravelAgent: country-specific online links to Travel-Prep and VisaBrowser pass only the country code. Select the image to enlarge.</figcaption>
+        </figure>
+        <figure>
+          <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/visa-preview.jpg" aria-label="VisaBrowser preview">
+            <source src="media/visa-preview.mp4" type="video/mp4">
+          </video>
+          <figcaption>VisaBrowser: setting up a sample traveler.</figcaption>
+        </figure>
+        <figure>
+          <video class="featured-media demo-preview" muted loop playsinline controls preload="none" poster="media/travel-prep-preview.jpg" aria-label="Travel-Prep preview">
+            <source src="media/travel-prep-preview.mp4" type="video/mp4">
+          </video>
+          <figcaption>Travel-Prep: browsing a country profile.</figcaption>
+        </figure>
+      </div>
       <p>A three-app mobility suite combining <strong>TravelAgent</strong> (Windows offline trip planner powered by a local LLM and offline Wikipedia/Wikivoyage archives), <strong>VisaBrowser</strong> (passport-specific entry rules), and <strong>Travel-Prep</strong> (sourced country itineraries and logistics).</p>
       <div class="featured-outcome">
-        <strong>Outcome:</strong> Full route planning, entry-requirement lookup, and printable map generation with zero reliance on live cell or Wi-Fi connectivity.
+        <strong>TravelAgent case study:</strong> From open-ended adventure ideas to an offline planning tool that combines a small local model with reference material and user guidance.
       </div>
+      <div class="featured-outcome">
+        <strong>Offline use:</strong> Availability depends on installed local models and downloaded reference data. Check current entry requirements with official sources.
+      </div>
+      <details class="spec-drawer">
+        <summary>TravelAgent Case Study</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> I wanted inspiration for a trek beyond familiar options such as the Camino de Santiago, without needing to start with a fixed destination.<br>
+          <strong>Constraint:</strong> Offline use meant working with a small local model while balancing its suggestions with offline Wikipedia and Wikivoyage archives served by Kiwix.<br>
+          <strong>What I learned:</strong> In informal tests against trips I had planned or experienced, some itineraries included incorrect facts or locations, or missed ideas that seemed obvious from the request. These observations were not recorded as a measured error rate.<br>
+          <strong>Decision:</strong> I shifted the model toward coordinating the user's ideas with local reference results, and added fields for exact words and country or suggestion clarification. Later tests produced better results in my judgment, although results were not quantified.<br>
+          <strong>My role:</strong> I led product and program management, advocated for the end user, and provided the test platform. AI tools assisted with coding, testing, QA, and release management.<br>
+          <strong>Limitations:</strong> The model can still make mistakes; reference coverage depends on the installed archives. Check important travel information with current authoritative sources. See the <a href="https://github.com/kchorst/TravelAgent">project README</a> for setup and current scope.
+        </div>
+      </details>
+      <details class="spec-drawer">
+        <summary>VisaBrowser Case Study</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> Travelers with different passports need a convenient way to compare entry requirements, including while offline.<br>
+          <strong>Approach:</strong> A mobile-first browser app compares individual or group requirements, flags cases needing confirmation, and offers a downloadable offline data pack.<br>
+          <strong>Decision:</strong> Visa rules change, so the app includes dates, disclaimers, and reminders to check current official sources. The aim is to present government-published information in a more approachable format, not replace official advice.<br>
+          <strong>Process:</strong> I set priorities and identify information to gather. My AI partner researches sources, scrapes, compiles, and publishes updates; we both spot-check results.<br>
+          <strong>Outcome:</strong> I find it useful for preliminary offline trip planning and inspiration, including for groups with different passports. This is my personal assessment, not a guarantee of current or complete coverage.<br>
+          <strong>Evidence:</strong> The November 2026 <a href="https://github.com/kchorst/VisaBrowser/blob/main/docs/verification/P2-CLOSEOUT-2026-11-21.md">P2 screening closeout</a> records dispositions for 5,871 flagged passport–destination pairs. Screening is not complete verification, and the closeout notes that its findings were pending implementation.<br>
+          <strong>Limitation:</strong> Rules and offline data can become outdated; confirm requirements with the relevant authorities before travel.
+        </div>
+      </details>
       <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
           Local inference paired with indexed offline wiki archives (Kiwix/Wikivoyage) in TravelAgent; lightweight client-side JSON/PWA caching in VisaBrowser and Travel-Prep for instant mobile lookup in low-connectivity environments.
         </div>
       </details>
-      <div class="featured-link"><a href="https://github.com/kchorst/TravelAgent">View TravelAgent →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep →</a></div>
+      <div class="featured-link"><a href="https://kchorst.github.io/VisaBrowser/">Launch VisaBrowser →</a> &nbsp;·&nbsp; <a href="https://kchorst.github.io/Travel-Prep/">Launch Travel-Prep →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/TravelAgent">TravelAgent GitHub →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser GitHub →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep GitHub →</a> &nbsp;·&nbsp; <a href="https://github.com/kchorst/kchorst.github.io/blob/main/design-note.md">Read the proposed integration design →</a></div>
+    </div>
+
+    <div class="featured-project">
+      <div class="featured-header">
+        <h3>LLM-Parametizer</h3>
+        <span class="featured-badge">Local AI · Model Evaluation</span>
+      </div>
+      <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM-Parametizer.png" alt="LLM-Parametizer app preview" loading="lazy" decoding="async">
+      <p>A desktop interface for running, tuning, and evaluating local language models, with optional document grounding.</p>
+      <div class="featured-outcome">
+        <strong>Verified scope:</strong> The default tuning grid covers four sampling parameters. Model quality and speed depend on the model, settings, and hardware.
+      </div>
+      <details class="spec-drawer">
+        <summary>Case Study &amp; Architecture</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> I wanted a quick, convenient way to find out whether a local model would load and run usefully on my laptop without a GPU.<br>
+          <strong>Approach:</strong> A Python desktop interface connects to local inference backends, runs parameter sweeps, and uses offline BM25 retrieval to supply document context.<br>
+          <strong>Findings:</strong> In informal comparisons on my laptop, smaller models were more responsive, at around 20 tokens per second, but less accurate in a domain I know well. Very large models were more accurate in my judgment, but used more RAM and ran at roughly 5–7 tokens per second. These are approximate personal observations, not benchmark results.<br>
+          <strong>My role:</strong> I created the idea and overall design, advocated for the target user, directed documentation and development, performed final testing, and made final decisions. An AI partner drafted specifications, recommended technologies, planned and wrote code, and assisted with testing.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/LLM-Parametizer/blob/main/llm_parametizer/core/tuning.py">default tuning grid</a> includes temperature, top-p, top-k, and repeat penalty.<br>
+          <strong>Limitations:</strong> A compatible backend and model are needed; model downloads require network access. The project is source-available under the PolyForm Noncommercial license.
+        </div>
+      </details>
+      <div class="featured-link"><a href="https://github.com/kchorst/LLM-Parametizer">View project →</a></div>
     </div>
 
     <div class="featured-project">
@@ -1224,32 +1248,88 @@
         <h3>AI Chat Navigator</h3>
         <span class="featured-badge">Manifest V3 · Knowledge Workflow</span>
       </div>
-      <p>Chrome side-panel extension that captures, merges, and organizes conversation history across Claude, Gemini, and Perplexity—featuring merge-on-save local caching, new-tab prompt prefill, and two-tier Chat Distillation.</p>
+      <img class="featured-media" src="media/ai-chat-navigator-v15.png" alt="AI Chat Navigator v15 side panel showing sample conversations" loading="lazy" decoding="async">
+      <p>A Chrome side panel for finding conversations across Claude, Gemini, Perplexity, and ChatGPT, with new experimental Copilot history support.</p>
       <div class="featured-outcome">
-        <strong>Outcome:</strong> Unified, zero-cost local knowledge index across multiple AI platforms without cloud lock-in or manual copy-pasting.
+        <strong>v15 preview:</strong> Adds multi-chat selection, digest exports, experimental bulk deletion, provider icons, and automatic filtering for the active AI tab. Copilot history is experimental; transcript extraction is not available for Copilot. Deletion and distillation need further signed-in testing.
       </div>
       <details class="spec-drawer">
-        <summary>Architecture &amp; Specs</summary>
+        <summary>Case Study &amp; Architecture</summary>
         <div class="spec-drawer-body">
-          Manifest V3 side-panel architecture with platform-specific DOM scrapers, deterministic merge-on-save deduplication in local storage, and structured distillation templates.
+          <strong>Problem:</strong> My conversations, plans, and decisions were scattered across AI chat platforms, making them hard to find and revisit.<br>
+          <strong>Approach:</strong> A Manifest V3 side panel uses platform-specific scrapers to index chat lists, deduplicate entries, and store them locally. It also offers transcript extraction and prompt injection for distillation workflows.<br>
+          <strong>Decision:</strong> Different clients exposed different page structures. My AI partner and I examined browser developer tools and page sources; when we could not work out a client's structure, I left it out of scope.<br>
+          <strong>Outcome:</strong> I find the tool useful for locating threads and topics and getting summaries that remind me of decisions and their reasoning. This is my personal experience, not a measured productivity claim.<br>
+          <strong>My role:</strong> I served as planner and sponsor, setting direction and making final decisions; my AI partner acted as lead developer.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/Ai-Chat-Navigator">repository</a> documents the published version and its limitations.<br>
+          <strong>Limitations:</strong> Platform UI changes can break selectors. The project is source-available under the PolyForm Noncommercial license.
         </div>
       </details>
       <div class="featured-link"><a href="https://github.com/kchorst/Ai-Chat-Navigator">View project →</a></div>
     </div>
 
+    <div class="featured-project" id="local-vs-cloud-ai">
+      <div class="featured-header">
+        <h3>Local vs. Cloud AI</h3>
+      </div>
+      <a href="inference-accelerator.html" aria-label="Open Local vs. Cloud AI"><img class="featured-media" src="media/inference-preview.jpg" width="960" height="698" alt="The calculator compares monthly costs and shows which requests stay local under a privacy rule." loading="lazy" decoding="async"></a>
+      <p>Compare the monthly cost of running AI on your equipment or in the cloud. See which requests can go to an approved cloud service and which must stay local.</p>
+      <div class="featured-link"><a class="primary-action" href="inference-accelerator.html">Compare local and cloud AI →</a><a href="https://github.com/kchorst/Local-vs-Cloud-AI">GitHub →</a></div>
+    </div>
+
+    <div class="featured-project" id="ai-agent-script-builder">
+      <div class="featured-header">
+        <h3>AI Agent Script Builder</h3>
+      </div>
+      <a href="sop-wizard.html" aria-label="Open AI Agent Script Builder"><img class="featured-media" src="media/sop-preview.jpg" width="960" height="698" alt="The script builder turns a written procedure into yes-or-no steps for an employee or customer AI agent." loading="lazy" decoding="async"></a>
+      <p>Turn a procedure your team already follows into a script for an internal employee assistant or a chatbot on your website. Preview it and export it without writing code.</p>
+      <div class="featured-link"><a class="primary-action" href="sop-wizard.html">Build an agent script →</a><a href="https://github.com/kchorst/AI-Agent-Script-Builder">GitHub →</a></div>
+    </div>
+
+    <div class="featured-project" id="sports-links">
+      <div class="featured-header">
+        <h3>Sports Links</h3>
+        <span class="featured-badge">Static Site · YouTube API · Automation</span>
+      </div>
+      <a href="https://kchorst.github.io/SportsLinks/" aria-label="Open Sports Links"><img class="featured-media" src="media/sports-links-preview.png" width="1200" height="359" alt="Sports Links settings panel showing sports as checkboxes with the number of recent games next to each one." loading="lazy" decoding="async"></a>
+      <p>One page of recent game highlights from official league and broadcaster YouTube channels. Pick your sports and favorite teams or players, and watched games drop off the list.</p>
+      <div class="featured-outcome">
+        <strong>How it stays current:</strong> A scheduled GitHub Actions job rebuilds the list about every 30 minutes. Videos play on YouTube; nothing is hosted here.
+      </div>
+      <details class="spec-drawer">
+        <summary>Case Study &amp; Architecture</summary>
+        <div class="spec-drawer-body">
+          <strong>Problem:</strong> Highlights are spread across many YouTube channels, mixed in with previews, interviews, and full-game videos. I wanted one page that shows only the recent games for the sports I follow.<br>
+          <strong>Approach:</strong> A GitHub Actions workflow reads each channel&rsquo;s recent uploads through the YouTube Data API, applies title rules for each sport, matches the same game across channels, and publishes a static page to GitHub Pages. There is no server. Sports, favorites, and watched games stay in the visitor&rsquo;s browser.<br>
+          <strong>What broke:</strong> One failed deploy left the page showing an old list. The log showed GitHub&rsquo;s deploy step could not find the built artifact.<br>
+          <strong>Decision:</strong> I treated it as a reliability problem, not a wording problem. One failing channel now keeps its last good videos instead of failing the whole update, the deploy retries once, a failed run opens a GitHub issue, and the page shows a notice only when something is actually wrong.<br>
+          <strong>Decision:</strong> Title rules differ by sport. For example, MLS keeps only titles with &ldquo;highlights,&rdquo; and the World Cup tab appears only during senior tournaments and leaves out youth events. Visitors can request a sport through a GitHub issue; an automatic check confirms the channel exists and has posted recently, and I decide each request.<br>
+          <strong>Outcome:</strong> The page is live and updates on a schedule. I have not measured its uptime or how often a game is missed.<br>
+          <strong>My role:</strong> I chose the sports, channels, labels, and rules, reviewed each version of the screens, and made the final decisions. An AI partner wrote the code and tests.<br>
+          <strong>Evidence:</strong> The <a href="https://github.com/kchorst/SportsLinks/blob/main/.github/workflows/update.yml">update workflow</a> and <a href="https://github.com/kchorst/SportsLinks/blob/main/config.json">config.json</a> show the schedule, channels, and filters.<br>
+          <strong>Limitations:</strong> A game can be missing, or filed under the wrong sport, when a channel&rsquo;s titles don&rsquo;t follow the usual pattern. Titles and thumbnails can show results. Not affiliated with any league or channel. The project is source-available under the PolyForm Noncommercial license.
+        </div>
+      </details>
+      <div class="featured-link"><a class="primary-action" href="https://kchorst.github.io/SportsLinks/">Open Sports Links &rarr;</a><a href="https://github.com/kchorst/SportsLinks">GitHub &rarr;</a></div>
+    </div>
+
     <div class="featured-project">
       <div class="featured-header">
         <h3>Textify</h3>
-        <span class="featured-badge">Canvas Optimization · Chrome Extension</span>
+        <span class="featured-badge">Creative Experiment · Browser Extension</span>
       </div>
-      <p>Chrome extension that converts webpage images into ASCII art in-place. Resolved Chrome extension storage quota bottlenecks by replacing raw pixel array persistence with canvas-based JPEG data-URL compression.</p>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify.png">
+        <img class="featured-media" src="https://raw.githubusercontent.com/kchorst/kchorst/main/assets/textify_latest.gif" alt="Textify app preview" loading="lazy" decoding="async">
+      </picture>
+      <p>A browser extension for applying creative filters and transformations to images found on webpages. It began as an experiment and grew to offer more ways to explore an image.</p>
       <div class="featured-outcome">
-        <strong>Outcome:</strong> Achieved a 40–80× storage footprint reduction per image while preserving smooth in-page rendering.
+        <strong>Try:</strong> Explore styles such as ASCII, halftone, stipple, and single-line renderings.
       </div>
       <details class="spec-drawer">
         <summary>Architecture &amp; Specs</summary>
         <div class="spec-drawer-body">
-          Offscreen HTML5 Canvas downsampling and JPEG serialization prior to `chrome.storage.local` writes, eliminating quota-exceeded failures on media-heavy pages.
+          A Manifest V3 extension lets users select webpage images, adjust transformations, and export results in supported formats. See the project README for installation and current release status.
         </div>
       </details>
       <div class="featured-link"><a href="https://github.com/kchorst/Textify">View project →</a></div>
@@ -1295,6 +1375,160 @@
 
   <div style="margin-top: 2rem; text-align: center;">
     <a href="https://github.com/kchorst" class="btn">View all projects on GitHub</a>
+    <a href="#sandbox" class="btn">Explore interactive sandbox</a>
+  </div>
+</section>
+
+<!-- INTERACTIVE MISSION CONTROL STAGE -->
+<section id="sandbox">
+  <div class="mc-stage" aria-label="Interactive Portfolio Sandbox">
+    <div class="mc-topbar">
+      <div class="mc-status">
+        <span class="mc-dot"></span>
+        <span>Interactive Sandbox · Zero Setup</span>
+      </div>
+      <div class="mc-tabs" role="tablist">
+        <button class="mc-tab active" role="tab" aria-selected="true" data-tab="workflow">AI or You</button>
+        <button class="mc-tab" role="tab" aria-selected="false" data-tab="travel">Offline Travel Suite</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: AI OR YOU -->
+    <div class="mc-panel active" id="panel-workflow">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">AI or You</div>
+          <div class="mc-panel-sub">Make a few workplace calls about AI, then see where you kept the final say.</div>
+        </div>
+        <a href="/ai-or-you/" class="mc-studio-link">Play AI or You</a>
+      </div>
+    </div>
+
+    <!-- TAB 3: OFFLINE TRAVEL SUITE -->
+    <div class="mc-panel" id="panel-travel">
+      <div class="mc-panel-header">
+        <div>
+          <div class="mc-panel-title">Connected Field &amp; Offline Travel Suite</div>
+          <div class="mc-panel-sub">Explore sample planning questions, then use the travel apps for destination information.</div>
+        </div>
+        <button class="wf-toggle-btn" id="travel-offline-btn" type="button" aria-pressed="false">Show Offline Preparation</button>
+      </div>
+      <p class="travel-note" id="travel-offline-note" aria-live="polite">Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.</p>
+      <div class="travel-controls">
+        <label for="travel-scenario">Sample scenario
+          <select class="wf-select" id="travel-scenario">
+            <option value="hop">Last-Minute Regional Hop</option>
+            <option value="field">Multi-Stop Field Assignment</option>
+            <option value="culture">Cultural Immersion</option>
+          </select>
+        </label>
+        <label for="travel-destination">Destination
+          <select class="wf-select" id="travel-destination">
+            <option value="JP">Japan</option>
+          </select>
+        </label>
+      </div>
+      <div class="travel-grid" aria-live="polite">
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Entry logistics</span>
+          </div>
+          <p id="travel-entry">Check passport-specific entry requirements and any time-sensitive documents for Japan.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Transit mobility</span>
+          </div>
+          <p id="travel-transit">Review arrival and onward transport options for Japan.</p>
+        </div>
+        <div class="travel-item">
+          <div class="travel-item-head">
+            <span class="travel-item-title">Local etiquette</span>
+          </div>
+          <p id="travel-etiquette">Review local customs and conduct guidance for Japan.</p>
+        </div>
+      </div>
+      <div class="travel-links">
+        <a class="mc-studio-link" id="travel-visa-link" href="https://kchorst.github.io/VisaBrowser/#country=JP">Check Japan in VisaBrowser →</a>
+        <a class="mc-studio-link" href="https://kchorst.github.io/Travel-Prep/">Open Travel-Prep →</a>
+        <a class="mc-studio-link" href="https://github.com/kchorst/TravelAgent">TravelAgent on GitHub →</a>
+      </div>
+      <p class="travel-note" style="margin-top:0.75rem; margin-bottom:0;">Choose the destination in Travel-Prep. Links need connectivity unless the destination app and its data are already available offline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT CATEGORIES -->
+<section id="categories">
+  <div class="section-label">What I build</div>
+  <div class="section-title">My Development Focus</div>
+
+  <div class="work-grid">
+    <div class="work-block">
+      <h3>🤖 Local LLM &amp; Inference Tools</h3>
+      <p>Tools for working with local Large Language Models including parameter exploration, cross-device benchmarking, and throughput testing. Privacy-focused solutions that keep AI execution local.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> •
+        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> •
+        <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a> •
+        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> •
+        <a href="https://github.com/kchorst/tps-meter">tps-meter</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>🌐 Browser Extensions</h3>
+      <p>Chrome and browser extensions that streamline daily workflows, organize multi-platform AI sessions, and optimize webpage media. Built with Manifest V3 and modern browser APIs.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/Ai-Chat-Navigator">Ai-Chat-Navigator</a> •
+        <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> •
+        <a href="https://github.com/kchorst/Sentinel-Plus">Sentinel-Plus</a> •
+        <a href="https://github.com/kchorst/Textify">Textify</a> •
+        <a href="https://github.com/kchorst/tps-meter">tps-meter</a> •
+        <a href="https://github.com/kchorst/Web-Time-Machine">Web-Time-Machine</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>🌍 Offline Travel &amp; Field Tools</h3>
+      <p>Offline-first applications for checking passport-specific entry requirements, researching sourced destination profiles, and planning routes using local LLMs and offline wikis.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/TravelAgent">TravelAgent</a> •
+        <a href="https://github.com/kchorst/VisaBrowser">VisaBrowser</a> •
+        <a href="https://github.com/kchorst/Travel-Prep">Travel-Prep</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>📱 Standalone &amp; Language Apps</h3>
+      <p>React Native, Expo, and web applications for language learning, writing systems, and daily utilities. Deployed across mobile and PWA targets.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/alphabets">alphabets</a> •
+        <a href="https://github.com/kchorst/kanji">kanji</a> •
+        <a href="https://github.com/kchorst/kanji-web">kanji-web</a> •
+        <a href="https://github.com/kchorst/mylangapp">mylangapp</a> •
+        <a href="https://github.com/kchorst/mylangapp-web">mylangapp-web</a> •
+        <a href="https://github.com/kchorst/SLPR-The-Sleep-App">SLPR-The-Sleep-App</a> •
+        <a href="https://github.com/kchorst/SportsLinks">SportsLinks</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>🎵 Audio / Video Toolkits</h3>
+      <p>Python toolkits for audio preparation, video automation, and content creation pipelines built for musicians and media creators.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/audio-prep-suite">audio-prep-suite</a> •
+        <a href="https://github.com/kchorst/YouTubeMovieToolkit">YouTube Movie Toolkit</a>
+      </div>
+    </div>
+
+    <div class="work-block">
+      <h3>🎹 MIDI Performance Tools</h3>
+      <p>Specialized tools for MIDI file processing, score-to-audio alignment, and expressive musical performance analysis.</p>
+      <div class="repo-links">
+        <a href="https://github.com/kchorst/MIDI-Performer">MIDI-Performer</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1310,8 +1544,8 @@
     </div>
 
     <div class="work-block">
-      <h3>Zero-training UX beats thick manuals</h3>
-      <p>Over 20 years in systems analysis and instructional design taught me that software succeeds when guidance is built directly into the interface—requiring zero formal training to use well.</p>
+      <h3>Built-in guidance beats thick manuals</h3>
+      <p>Over 20 years in systems analysis and instructional design taught me the value of building guidance directly into an interface.</p>
     </div>
 
     <div class="work-block">
@@ -1349,7 +1583,7 @@
     <a href="mailto:catsoftravels@gmail.com" class="btn btn-primary">Email me</a>
     <a href="https://github.com/kchorst" class="btn">GitHub</a>
     <a href="https://linkedin.com/in/kchorst" class="btn">LinkedIn</a>
-    <a href="https://kchorst.com" class="btn">WordPress Dispatches</a>
+    <a href="https://kchorst.com/blog/" class="btn">Blog</a>
   </div>
 
   <p style="margin-top:1.5rem; font-size:13px; color:var(--ink-muted);">Tri-Cities, WA · Open to remote and local work</p>
@@ -1381,49 +1615,73 @@
       });
     });
 
-    // Tab 1: Inference Accelerator Slider
-    const slider = document.getElementById('inf-slider');
-    const localPctEl = document.getElementById('inf-local-pct');
-    const latencyEl = document.getElementById('inf-latency');
-    const tpsEl = document.getElementById('inf-tps');
-    const sliderLabel = document.getElementById('inf-slider-label');
-    const barLocal = document.getElementById('inf-bar-local');
-    const barCloud = document.getElementById('inf-bar-cloud');
+    // Tab 3: Travel planning illustration
+    const travelScenarios = {
+      hop: {
+        destinations: [['JP', 'Japan']],
+        entry: 'Check passport-specific entry requirements and any time-sensitive documents for',
+        transit: 'Review arrival and onward transport options for',
+        etiquette: 'Review local customs and conduct guidance for'
+      },
+      field: {
+        destinations: [['JP', 'Japan'], ['PT', 'Portugal']],
+        entry: 'Compare entry requirements for each traveler and stop, starting with',
+        transit: 'Check connections, local mobility, and equipment transport for',
+        etiquette: 'Review local conduct and site-access guidance for'
+      },
+      culture: {
+        destinations: [['PT', 'Portugal']],
+        entry: 'Check entry requirements and the intended length of stay for',
+        transit: 'Research local transport options for',
+        etiquette: 'Explore local customs and visitor guidance for'
+      }
+    };
+    const travelScenario = document.getElementById('travel-scenario');
+    const travelDestination = document.getElementById('travel-destination');
+    const travelVisaLink = document.getElementById('travel-visa-link');
+    const travelBtn = document.getElementById('travel-offline-btn');
+    const travelNote = document.getElementById('travel-offline-note');
 
-    if (slider) {
-      slider.addEventListener('input', () => {
-        const cloudPct = parseInt(slider.value, 10);
-        const localPct = 100 - cloudPct;
-        const avgLatency = Math.round((localPct * 0.22) + (cloudPct * 1.15));
-        const effTps = Math.round((localPct * 1.65) + (cloudPct * 0.72));
-
-        localPctEl.textContent = localPct + '%';
-        latencyEl.textContent = avgLatency + ' ms';
-        tpsEl.textContent = effTps + ' tok/s';
-        sliderLabel.textContent = cloudPct + '% Deep Reasoning / ' + localPct + '% Routine';
-        barLocal.style.width = localPct + '%';
-        barCloud.style.width = cloudPct + '%';
+    function renderTravelDestination() {
+      const scenario = travelScenarios[travelScenario.value];
+      const name = travelDestination.selectedOptions[0].textContent;
+      ['entry', 'transit', 'etiquette'].forEach(topic => {
+        document.getElementById('travel-' + topic).textContent = scenario[topic] + ' ' + name + '.';
       });
+      travelVisaLink.href = 'https://kchorst.github.io/VisaBrowser/#country=' + travelDestination.value;
+      travelVisaLink.textContent = 'Check ' + name + ' in VisaBrowser →';
     }
 
-    // Tab 3: Offline Travel Suite Toggle
-    const travelBtn = document.getElementById('travel-offline-btn');
-    const travelNet = document.getElementById('travel-net');
-    const travelReady = document.getElementById('travel-ready');
-    let airplaneMode = false;
-
-    if (travelBtn) {
+    if (travelScenario && travelDestination && travelVisaLink && travelBtn && travelNote) {
+      travelScenario.addEventListener('change', () => {
+        travelDestination.replaceChildren(...travelScenarios[travelScenario.value].destinations.map(([code, name]) => new Option(name, code)));
+        renderTravelDestination();
+      });
+      travelDestination.addEventListener('change', renderTravelDestination);
       travelBtn.addEventListener('click', () => {
-        airplaneMode = !airplaneMode;
-        travelBtn.classList.toggle('active', airplaneMode);
-        travelBtn.textContent = airplaneMode ? 'Restore Online View' : 'Simulate Airplane Mode';
-        travelNet.textContent = airplaneMode ? 'Airplane Mode (0 Bars)' : 'Online · Synced';
-        travelReady.textContent = airplaneMode ? '100% Operational Offline' : '100% Cached';
+        const showing = travelBtn.getAttribute('aria-pressed') !== 'true';
+        travelBtn.setAttribute('aria-pressed', String(showing));
+        travelBtn.classList.toggle('active', showing);
+        travelBtn.textContent = showing ? 'Hide Offline Preparation' : 'Show Offline Preparation';
+        travelNote.textContent = showing
+          ? 'Illustration only: this does not disconnect your device or test caches. While online, use Save offline in VisaBrowser and Travel-Prep and wait for completion; TravelAgent requires configured local models and reference data. Check current rules with official sources.'
+          : 'Illustrative planning only. This page does not check connectivity or app caches. Confirm current requirements with official sources.';
       });
     }
   })();
+
+  const previewMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function updateDemoPreviews() {
+    document.querySelectorAll('.demo-preview').forEach(video => {
+      video.autoplay = !previewMotion.matches;
+      if (previewMotion.matches) video.pause();
+      else video.load();
+    });
+  }
+  previewMotion.addEventListener('change', updateDemoPreviews);
+  updateDemoPreviews();
 </script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=portfolio-20261204-travelagent"></script>
 
 </body>
 </html>
