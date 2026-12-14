@@ -50,6 +50,7 @@ See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-lea
   * [TPS Meter 1.2.0](https://github.com/kchorst/tps-meter) measures backend-reported throughput for Ollama, LM Studio, and llama.cpp, with document context and model comparisons. Its [portfolio screenshot](media/tps-meter-popup.png) uses illustrative example values.
 * **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
 * **Offline Travel & Field Suite:** [TravelAgent](https://github.com/kchorst/TravelAgent), [VisaBrowser](https://github.com/kchorst/VisaBrowser) ([live app](https://kchorst.github.io/VisaBrowser/)), and [Travel-Prep](https://github.com/kchorst/Travel-Prep) ([live app](https://kchorst.github.io/Travel-Prep/)). Offline use requires prior setup or cached data; confirm current travel requirements with official sources.
+  * Open [Travel-Prep](https://kchorst.github.io/travelprep/) or [VisaBrowser](https://kchorst.github.io/visabrowser/). These lowercase shortcuts open the original apps. For offline access, bookmark the page after it opens and choose **Save offline**.
 * **Language, Audio & MIDI Apps:** `alphabets`, `kanji`, `kanji-web`, `mylangapp`, `mylangapp-web`, `SLPR-The-Sleep-App`, `audio-prep-suite`, `YouTubeMovieToolkit`, `MIDI-Performer`
 
 ## License
