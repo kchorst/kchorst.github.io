@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Kevin Horst</title>
+<script>
+  // Only recover known app roots. Missing files and canonical failures stay 404s.
+  const path = location.pathname;
+  const target = /^\/travel-?prep\/?$/i.test(path) ? "/Travel-Prep/"
+    : /^\/visa-?browser\/?$/i.test(path) ? "/VisaBrowser/" : null;
+  if (target && path !== target) {
+    location.replace(target + location.search + location.hash);
+  }
+</script>
+<style>
+  body { margin: 12vh auto; padding: 0 1.5rem; max-width: 34rem; background: #111827; color: #f1f5f9; font: 1.1rem/1.6 system-ui, sans-serif }
+  a { color: #7dd3fc; display: inline-block; padding: .6rem .9rem .6rem 0 }
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>Check the address or choose a destination below.</p>
+<nav aria-label="Site links"><a href="/">Portfolio</a> <a href="/Travel-Prep/">Travel-Prep</a> <a href="/VisaBrowser/">VisaBrowser</a></nav>
+</main>
+</body>
+</html>
