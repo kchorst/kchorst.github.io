@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily WordPlay Email</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #93c5fd;
+      --accent-hover: #60a5fa;
+      --accent-text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .carousel-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .carousel {
+      background-color: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sample-text {
+      font-size: 1.08rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sample-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .tagline {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    form {
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    input[type="email"] {
+      flex: 1;
+      background-color: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.95rem;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="email"]:focus {
+      border-color: var(--accent);
+    }
+
+    button[type="submit"] {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .confirm-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem;
+      }
+      form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Daily WordPlay Email</h1>
+    <p class="subtitle">Sign up below for a word play, pun, or joke in your inbox every day.</p>
+
+    <p class="carousel-label">Here's some samples....</p>
+    <div class="carousel" aria-live="polite">
+      <div class="sample-text" id="sampleText"></div>
+      <div class="carousel-controls">
+        <span class="sample-counter" id="sampleCounter"></span>
+        <div class="nav-buttons">
+          <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous sample">&larr; Previous</button>
+          <button type="button" class="nav-btn" id="nextBtn" aria-label="Next sample">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="tagline">Mostly benign, usually wince-worthy, and occasionally a bit naughty.</p>
+
+    <form action="https://buttondown.com/api/emails/embed-subscribe/wordplay" method="post" target="popupwindow">
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="confirm-note">Check your email for confirmation.</p>
+
+    <nav class="footer-links">
+      <a href="privacy/">Privacy</a>
+      <a href="unsubscribe/">Unsubscribe</a>
+    </nav>
+  </main>
+
+  <script>
+    const samples = [
+      "I just got fired from my job at the calendar company.\nAll I did was take a day off.",
+      "I told my wife she was drawing her eyebrows too high.\nShe looked surprised.",
+      "What do you call a fake noodle?\nAn impasta.",
+      "I used to play piano by ear,\nbut now I use my hands.",
+      "Parallel lines have so much in common.\nIt’s a shame they’ll never meet."
+    ];
+
+    let currentIndex = 0;
+    const sampleText = document.getElementById("sampleText");
+    const sampleCounter = document.getElementById("sampleCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderSample() {
+      sampleText.textContent = samples[currentIndex];
+      sampleCounter.textContent = `Example ${currentIndex + 1} of ${samples.length}`;
+    }
+
+    function nextSample() {
+      currentIndex = (currentIndex + 1) % samples.length;
+      renderSample();
+    }
+
+    function prevSample() {
+      currentIndex = (currentIndex - 1 + samples.length) % samples.length;
+      renderSample();
+    }
+
+    let autoAdvance = setInterval(nextSample, 5000);
+
+    function resetTimer() {
+      clearInterval(autoAdvance);
+      autoAdvance = setInterval(nextSample, 5000);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      nextSample();
+      resetTimer();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      prevSample();
+      resetTimer();
+    });
+
+    renderSample();
+  </script>
+</body>
+</html>
