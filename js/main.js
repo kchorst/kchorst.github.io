@@ -8,6 +8,11 @@
 
 // Category definitions with descriptions
 const categories = {
+  'interactive-demos': {
+    name: 'Interactive AI & Privacy Demos',
+    description: 'Try browser-based tools for practical AI decisions, privacy, costs, and workflow design.',
+    icon: '💡'
+  },
   'travel-tools': {
     name: 'Travel Tools',
     description: 'Tools for checking entry requirements, researching destinations, and planning trips offline.',
@@ -33,6 +38,11 @@ const categories = {
     description: 'Python toolkits for audio processing, video automation, and content creation pipelines. Practical solutions for musicians, content creators, and media professionals.',
     icon: '🎵'
   },
+  'other-projects': {
+    name: 'Other Public Projects',
+    description: 'Additional public repositories and work in development.',
+    icon: '📁'
+  },
   'midi-related': {
     name: 'MIDI Related',
     description: 'Specialized tools for MIDI file processing, score alignment, and musical performance enhancement. Bridge the gap between digital notation and expressive performance.',
@@ -42,6 +52,14 @@ const categories = {
 
 // Repository category mapping (repos can appear in multiple categories)
 const repoCategories = {
+  'AI-or-You': ['interactive-demos'],
+  'Four-Guesses': ['interactive-demos'],
+  'Online-ID-Check': ['interactive-demos'],
+  'Local-vs-Cloud-AI': ['interactive-demos'],
+  'AI-Agent-Script-Builder': ['interactive-demos'],
+  'labs': ['interactive-demos'],
+  'imagescan': ['standalone-apps'],
+  'wordplay': ['other-projects'],
   'VisaBrowser': ['travel-tools'],
   'Travel-Prep': ['travel-tools'],
   'TravelAgent': ['travel-tools'],
@@ -69,6 +87,11 @@ const repoCategories = {
 
 // Repository images from kchorst repository assets
 const repoImages = {
+  'AI-or-You': 'media/ai-or-you-preview.jpg',
+  'Four-Guesses': 'media/four-guesses.jpg',
+  'Online-ID-Check': 'media/online-id-check.jpg',
+  'Local-vs-Cloud-AI': 'media/inference-preview.jpg',
+  'AI-Agent-Script-Builder': 'media/sop-preview.jpg',
   'VisaBrowser': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/VisaBrowser.jpg',
   'Travel-Prep': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Travel-Prep.jpg',
   'TravelAgent': 'media/travelagent-maui-preview.png',
@@ -91,11 +114,18 @@ const repoImages = {
   'LLM-Parametizer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/LLM-Parametizer.png',
   'Sentinel-Plus': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/Sentinel-Plus.png',
   'MIDI-Performer': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/MIDI-Performer.png',
-  'Ai-Chat-Navigator': 'https://raw.githubusercontent.com/kchorst/kchorst/main/assets/AI-Chat-Navigator.png',
+  'Ai-Chat-Navigator': 'media/ai-chat-navigator-v15.png',
   'SportsLinks': 'media/sports-links-preview.png'
 };
 
 const repoDemos = {
+  'wordplay': '/wordplay/',
+  'AI-or-You': '/ai-or-you/',
+  'Four-Guesses': 'https://labs.kchorst.com/',
+  'Online-ID-Check': 'https://labs.kchorst.com/self-check/',
+  'Local-vs-Cloud-AI': '/inference-accelerator.html',
+  'AI-Agent-Script-Builder': '/sop-wizard.html',
+  'labs': 'https://labs.kchorst.com/',
   'VisaBrowser': 'https://kchorst.github.io/VisaBrowser/',
   'Travel-Prep': 'https://kchorst.github.io/Travel-Prep/',
   'SportsLinks': 'https://kchorst.github.io/SportsLinks/'
@@ -118,10 +148,22 @@ async function fetchGitHubRepos() {
     if (!response.ok) throw new Error('Failed to fetch repositories');
     
     var repos = await response.json();
+    if (!Array.isArray(repos)) throw new Error('Invalid repository list');
+    // Follow additional pages so new public projects are never silently dropped.
+    var nextPage = 2;
+    while (repos.length === (nextPage - 1) * 100) {
+      var page = await fetch('https://api.github.com/users/' + username + '/repos?per_page=100&page=' + nextPage);
+      if (!page.ok) throw new Error('Failed to fetch repository page');
+      var result = await page.json();
+      if (!Array.isArray(result)) throw new Error('Invalid repository page');
+      repos = repos.concat(result);
+      nextPage++;
+      if (result.length < 100) break;
+    }
     
     // Filter out excluded repos and sort by updated date
     var filteredRepos = repos
-      .filter(function(repo) { return !excludedRepos.includes(repo.name); })
+      .filter(function(repo) { return !excludedRepos.includes(repo.name) && !repo.private && !repo.archived; })
       .sort(function(a, b) { return new Date(b.updated_at) - new Date(a.updated_at); });
     
     return filteredRepos;
@@ -145,7 +187,7 @@ function groupReposByCategory(repos) {
   
   // Assign repos to categories
   repos.forEach(function(repo) {
-    var assignedCategories = repoCategories[repo.name] || [];
+    var assignedCategories = Object.hasOwn(repoCategories, repo.name) ? repoCategories[repo.name] : ['other-projects'];
     assignedCategories.forEach(function(category) {
       if (grouped[category]) {
         grouped[category].push(repo);
@@ -156,13 +198,8 @@ function groupReposByCategory(repos) {
   // Keep the companion tools together even when GitHub's repo list is stale.
   var companionTools = ['audio-prep-suite', 'YouTubeMovieToolkit'];
   grouped['audio-video'] = companionTools.map(function(name) {
-    return grouped['audio-video'].find(function(repo) { return repo.name === name; }) || {
-      name: name,
-      html_url: 'https://github.com/kchorst/' + name,
-      description: repoDescriptions[name],
-      snapshot: true
-    };
-  }).concat(grouped['audio-video'].filter(function(repo) {
+    return grouped['audio-video'].find(function(repo) { return repo.name === name; });
+  }).filter(Boolean).concat(grouped['audio-video'].filter(function(repo) {
     return !companionTools.includes(repo.name);
   }));
 
@@ -170,6 +207,14 @@ function groupReposByCategory(repos) {
 }
 
 const repoDescriptions = {
+  'AI-or-You': 'Workplace decision game: choose when to delegate to AI, check its work, or do the task yourself.',
+  'Four-Guesses': 'A short deduction game exploring how people and AI infer details from ordinary clues.',
+  'Online-ID-Check': 'Prepare suggested searches for an old username, name, or email; review results yourself.',
+  'Local-vs-Cloud-AI': 'Compare monthly AI costs and see what can go to the cloud under a privacy rule.',
+  'AI-Agent-Script-Builder': 'Turn a written procedure into an interactive decision script and export it as JSON.',
+  'labs': 'Hosts the live Four Guesses and Online ID Check demos.',
+  'imagescan': 'Windows offline photo-similarity search for local and USB drives; refine and export matching photos. Source photos stay unchanged.',
+  'wordplay': 'Free daily puns and wordplay by email. A subscription page is available; scheduled delivery is still in development.',
   "LLM-Radar": "A phone-first local AI proofing tool that instantly connects mobile devices and workstations to a shared local LLM server via QR code scan for private local testing.",
   "LLM-Parametizer": "Comprehensive local LLM management suite for selecting, downloading, chatting, RAG setup, autotuning, benchmarking, and reporting.",
   "LLM-Tester": "Browser extension designed to discover locally running LLM endpoints and test chat functionality.",
@@ -191,7 +236,7 @@ const repoDescriptions = {
   "YouTubeMovieToolkit": "Windows desktop toolkit for batch rendering videos from photos and clips, reviewing metadata, and uploading selected movies to YouTube."
 ,
   'VisaBrowser': 'Mobile-friendly visa and entry-requirements browser with passport-specific destination guidance and offline access.',
-  'Travel-Prep': 'Offline-capable travel reference and trip planner with sourced destination profiles, preparation guidance, and country itineraries.',
+  'Travel-Prep': 'Offline-capable travel reference covering 275 destinations, including 196 full profiles and 79 with limited coverage. Check current rules with official sources.',
   'SportsLinks': 'Recent game highlights from official YouTube channels on one page, rebuilt on a schedule with GitHub Actions. Source available for noncommercial use.',
   'TravelAgent': 'Offline trip planner for Windows with a local language model, offline Wikipedia and Wikivoyage route checks, and printable maps. Source available for noncommercial use.'
 };
@@ -204,13 +249,17 @@ function escapeHtml(value) {
 
 // Render a single repository card
 function renderRepoCard(repo) {
-  var displayName = repo.name === 'YouTubeMovieToolkit' ? 'YouTube Movie Toolkit' : repo.name;
-  var description = escapeHtml(repoDescriptions[repo.name] || repo.description || 'No description available.');
+  var displayNames = {'YouTubeMovieToolkit': 'YouTube Movie Toolkit', 'AI-or-You': 'AI or You', 'Four-Guesses': 'Four Guesses', 'Online-ID-Check': 'Online ID Check', 'Local-vs-Cloud-AI': 'Local vs. Cloud AI', 'AI-Agent-Script-Builder': 'AI Agent Script Builder', 'SportsLinks': 'Sports Links', 'imagescan': 'Imagescan', 'wordplay': 'WordPlay', 'labs': 'Labs'};
+  var displayName = Object.hasOwn(displayNames, repo.name) ? displayNames[repo.name] : repo.name;
+  var demo = Object.hasOwn(repoDemos, repo.name) ? repoDemos[repo.name] : null;
+  var projectUrl = 'https://github.com/kchorst/' + encodeURIComponent(repo.name);
+  var mainUrl = demo || projectUrl;
+  var description = escapeHtml((Object.hasOwn(repoDescriptions, repo.name) ? repoDescriptions[repo.name] : null) || repo.description || 'No description available.');
   var language = escapeHtml(repo.language || 'Various');
   var stars = repo.stargazers_count;
   var forks = repo.forks_count;
   var updated = new Date(repo.updated_at).toLocaleDateString();
-  var imageUrl = repoImages[repo.name] || null;
+  var imageUrl = Object.hasOwn(repoImages, repo.name) ? repoImages[repo.name] : null;
   
   var imageHtml = '';
   if (imageUrl) {
@@ -226,9 +275,9 @@ function renderRepoCard(repo) {
   
   var cardHtml = '<article class="repo-card">' +
     '<div class="repo-header">' +
-    '<h3 class="repo-name"><a href="' + escapeHtml(repo.html_url) +
+    '<h3 class="repo-name"><a href="' + escapeHtml(mainUrl) +
     '" target="_blank" rel="noopener" aria-label="View ' + escapeHtml(displayName) +
-    ' on GitHub">' + escapeHtml(displayName) + '</a></h3>' +
+    (repo.name === 'wordplay' ? ' subscription page' : demo ? ' live demo' : ' on GitHub') + '">' + escapeHtml(displayName) + '</a></h3>' +
     '<span class="repo-arrow" aria-hidden="true">→</span></div>' + imageHtml +
     '<p class="repo-description">' + description + '</p>' +
     (repo.snapshot ? '' : '<div class="repo-meta">' +
@@ -236,8 +285,8 @@ function renderRepoCard(repo) {
     '<span class="repo-stats">★ ' + stars + '</span>' +
     '<span class="repo-stats">🍴 ' + forks + '</span>' +
     '<span class="repo-updated">Updated ' + updated + '</span></div>') +
-    (repoDemos[repo.name] ? '<a class="repo-demo" href="' + repoDemos[repo.name] +
-      '" target="_blank" rel="noopener">Launch live demo →</a>' : '') + '</article>';
+    (demo ? '<a class="repo-demo" href="' + escapeHtml(projectUrl) +
+      '" target="_blank" rel="noopener">Source on GitHub →</a>' : '<span class="repo-meta">Project source / setup</span>') + '</article>';
   
   return cardHtml;
 }
@@ -269,7 +318,8 @@ function renderCategorizedRepos(groupedRepos) {
     }
   });
   
-  container.innerHTML = html;
+  var count = new Set(Object.values(groupedRepos).flat().map(repo => repo.name)).size;
+  container.innerHTML = '<p class="category-description">' + count + ' public projects · Live demos open directly where available.</p>' + html;
 }
 
 // Initialize GitHub repositories section
