@@ -19,6 +19,8 @@ I solve problems across hardware, technical learning, and business systems. For 
 * **Sports Links:** [Live page](https://kchorst.github.io/SportsLinks/) · [Source](https://github.com/kchorst/SportsLinks). Recent game highlights from official YouTube channels, on one page.
 * **Four Guesses:** [Play the deduction game](https://labs.kchorst.com/) · [Source](https://github.com/kchorst/Four-Guesses).
 * **Online ID Check:** [Prepare searches for your online footprint](https://labs.kchorst.com/self-check/) · [Source](https://github.com/kchorst/Online-ID-Check).
+* **WordPlay:** [Subscription page and samples](https://kchorst.github.io/wordplay/) · [Source](https://github.com/kchorst/wordplay). Automated delivery is in development.
+* **Imagescan (v0.4.1):** [Windows project and setup](https://github.com/kchorst/imagescan). Offline example-photo similarity search across local and USB drives.
 * **Design Note:** [Choosing apps, skills, MCP, and APIs](./design-note.md) (proposal only)
 * **Blog:** [kchorst.com/blog](https://kchorst.com/blog/) · **LinkedIn:** [linkedin.com/in/kchorst](https://linkedin.com/in/kchorst)
 
@@ -51,6 +53,12 @@ See the [Labs README](https://github.com/kchorst/labs#how-visitors-enter-and-lea
 * **Browser Extensions:** `Ai-Chat-Navigator`, `Sentinel-Plus`, `Textify`, `Web-Time-Machine`
 * **Offline Travel & Field Suite:** [TravelAgent](https://github.com/kchorst/TravelAgent), [VisaBrowser](https://github.com/kchorst/VisaBrowser) ([live app](https://kchorst.github.io/VisaBrowser/)), and [Travel-Prep](https://github.com/kchorst/Travel-Prep) ([live app](https://kchorst.github.io/Travel-Prep/)). Offline use requires prior setup or cached data; confirm current travel requirements with official sources.
 * **Language, Audio & MIDI Apps:** `alphabets`, `kanji`, `kanji-web`, `mylangapp`, `mylangapp-web`, `SLPR-The-Sleep-App`, `audio-prep-suite`, `YouTubeMovieToolkit`, `MIDI-Performer`
+
+## Repository catalog
+
+The [All Repos section](https://kchorst.github.io/#all-repos) displays public, non-archived repositories, including a categorized offline fallback for the known public project list. New unclassified repositories appear under Other Public Projects. Cards with a hosted experience open it directly; desktop or source-only projects link to their setup repository. The portfolio and profile repositories themselves are excluded.
+
+December 30, 2026: refreshed the catalog to include all 31 public project repositories; added the WordPlay subscription page and Imagescan, restored the interactive demos to the catalog, and updated the travel suite release links to VisaBrowser v0.4.52 and Travel-Prep v1.3.17.
 
 ## License
 
