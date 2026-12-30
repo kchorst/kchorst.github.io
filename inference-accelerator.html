@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
+  <link rel="canonical" href="https://kchorst.github.io/inference-accelerator.html">
+  <meta property="og:title" content="Local vs. Cloud AI | Cost and Privacy Calculator">
+  <meta property="og:description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
+  <meta property="og:url" content="https://kchorst.github.io/inference-accelerator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://kchorst.github.io/media/inference-preview.jpg">
+  <meta property="og:image:alt" content="Compare estimated monthly AI costs and see which requests stay local.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Local vs. Cloud AI | Cost and Privacy Calculator">
+  <meta name="twitter:description" content="Compare the cost of running AI locally and in the cloud, and see how privacy rules affect where work can go.">
+  <meta name="twitter:image" content="https://kchorst.github.io/media/inference-preview.jpg">
+  <title>Local vs. Cloud AI | Cost and Privacy Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f121d;
+      --panel: #161b2c;
+      --panel-2: #1e253b;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --border: rgba(148, 163, 184, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header strong { display: block; }
+    header span, .eyebrow, .hint, .metric-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    a { color: var(--cyan); }
+    main { max-width: 1150px; margin: auto; padding: 2rem 1.75rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+    h2 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+    h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+    p { margin: 0 0 1rem; }
+    .intro { max-width: 800px; color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+    .panel {
+      padding: 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    label { display: block; font-weight: 600; margin: 1.1rem 0 0.4rem; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: inherit;
+    }
+    input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .message { min-height: 1.5em; margin: 0.6rem 0 0; color: var(--amber); }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .metric, .stream {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel-2);
+    }
+    .metric-value { display: block; margin-top: 0.3rem; font-size: 1.35rem; font-weight: 700; }
+    .track { display: flex; height: 12px; overflow: hidden; border-radius: 999px; background: var(--panel-2); margin: 1rem 0; }
+    .track-local { background: var(--cyan); transition: width 0.25s ease; }
+    .track-cloud { background: var(--amber); transition: width 0.25s ease; }
+    .streams { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .stream { border-left: 4px solid var(--cyan); }
+    .stream.cloud { border-left-color: var(--amber); }
+    .stream p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    details { margin-top: 1.25rem; color: var(--muted); }
+    summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+    .costs { margin-top: 1.25rem; }
+    .costs dl { margin: 0; }
+    .costs dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+    .costs dd { margin: 0; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+    .examples, .links { margin-top: 1.5rem; }
+    .examples ul { padding-left: 1.25rem; }
+    .examples li + li { margin-top: 0.55rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      header, main { padding-left: 1rem; padding-right: 1rem; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .metrics { grid-template-columns: 1fr; }
+      .streams { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track-local, .track-cloud { transition: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>Local vs. Cloud AI</strong>
+    <span>Cost and Privacy Calculator · v1.0.0</span>
+  </div>
+  <a href="index.html">← Back to portfolio</a>
+</header>
+
+<main>
+  <h1>Run AI locally or send it to the cloud?</h1>
+  <p class="intro">Compare monthly costs and see which requests can leave your organization. Try a support team workload with public help articles and private customer records. The calculator runs in your browser and sends no tasks to AI.</p>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">Workload and privacy</h2>
+      <label for="batch">Requests per month</label>
+      <input id="batch" type="number" min="1" max="1000000" step="1" value="10000" inputmode="numeric" aria-describedby="batch-hint">
+      <p id="batch-hint" class="hint">Enter a whole number from 1 to 1,000,000.</p>
+
+      <label for="restricted">Must stay local <output id="restricted-share" for="restricted">30%</output></label>
+      <input id="restricted" type="range" min="0" max="100" value="30" aria-describedby="restricted-hint">
+      <p id="restricted-hint" class="hint">Requests your policy keeps on your device or internal network, such as customer records with personal details. The restricted count rounds up.</p>
+
+      <label for="complexity">Cloud target <output id="mix" for="complexity">25%</output></label>
+      <input id="complexity" type="range" min="0" max="100" value="25" aria-describedby="cloud-hint">
+      <p id="cloud-hint" class="hint">Share of all requests you want to send to an approved cloud service. Only cloud-eligible requests can count toward this target.</p>
+      <p class="message" id="message" role="status"></p>
+      <details>
+        <summary>Cost assumptions</summary>
+        <label for="hardware">Local hardware allocation per month (USD)</label>
+        <input id="hardware" type="number" min="0" max="100000" step="0.01" value="15" inputmode="decimal">
+        <p class="hint">Enter 0 to compare electricity only on equipment you already own.</p>
+        <label for="input-price">Cloud cost per million input tokens (USD)</label>
+        <input id="input-price" type="number" min="0" max="100000" step="0.01" value="0.75" inputmode="decimal">
+        <label for="output-price">Cloud cost per million output tokens (USD)</label>
+        <input id="output-price" type="number" min="0" max="100000" step="0.01" value="4.50" inputmode="decimal">
+        <p class="hint">Each cloud request assumes 1,500 input tokens and 500 output tokens. Default rates use the GPT-5.4 mini example. <a href="https://developers.openai.com/api/docs/pricing">OpenAI API pricing</a></p>
+        <p class="hint">Each local request assumes 8 seconds at an incremental 120 W and $0.18 per kWh. Hardware allocation applies when the plan runs any requests locally. Estimates exclude idle power, staff time, taxes, model tuning, retries, and provider add-ons.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <h2 id="results-heading">Where the requests go</h2>
+      <div id="results" aria-live="polite">
+        <div class="metrics">
+          <div class="metric"><span class="metric-label">Stay local</span><strong class="metric-value" id="local-count"></strong></div>
+          <div class="metric"><span class="metric-label">Go to approved cloud</span><strong class="metric-value" id="cloud-count"></strong></div>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div class="track-local" id="local-track"></div>
+          <div class="track-cloud" id="cloud-track"></div>
+        </div>
+        <div class="streams">
+          <div class="stream">
+            <h3>Local</h3>
+            <p id="local-detail"></p>
+          </div>
+          <div class="stream cloud">
+            <h3>Cloud</h3>
+            <p id="cloud-detail"></p>
+          </div>
+        </div>
+        <div class="costs">
+          <h3>Estimated monthly cost in USD</h3>
+          <dl>
+            <div><dt>Selected plan</dt><dd id="selected-cost"></dd></div>
+            <div><dt>Local only</dt><dd id="local-cost"></dd></div>
+            <div><dt>Cloud only (comparison)</dt><dd id="cloud-cost"></dd></div>
+          </dl>
+          <p class="hint" id="cloud-availability">Cloud-only pricing assumes every request is eligible. The selected privacy rule blocks this option.</p>
+          <p class="hint" id="cost-breakdown"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel examples" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">What can go where</h2>
+    <ul>
+      <li><strong>Keep private records local.</strong> Summarize an employee or customer record on approved equipment. Check who can access local prompts, logs and backups, and whether the software can call cloud services. <a href="https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features">Example local-only setting</a></li>
+      <li><strong>Send only approved material.</strong> Use a cloud model to draft from a public help article, or send a redacted excerpt if your policy permits it. Cloud may help with peak demand or when it performs better on the task. The service receives what you send, so check retention, logging and access for your account. <a href="https://developers.openai.com/api/docs/guides/your-data">Example API data controls</a></li>
+      <li><strong>Pause when the approved route cannot do the job.</strong> If a local model cannot answer from a private file, use a human reviewer or send a smaller, approved excerpt. A lower price or a faster model does not change what can leave.</li>
+    </ul>
+  </section>
+  <p class="links">Related tools: <a href="https://github.com/kchorst/LLM-Parametizer">LLM-Parametizer</a> · <a href="https://github.com/kchorst/tps-meter">tps-meter</a> · <a href="https://github.com/kchorst/LLM-Tester">LLM-Tester</a> · <a href="https://github.com/kchorst/LLM-Radar">LLM-Radar</a></p>
+</main>
+
+<script>
+  (function () {
+    const el = id => document.getElementById(id);
+    const batch = el('batch');
+    const restricted = el('restricted');
+    const complexity = el('complexity');
+    const hardware = el('hardware');
+    const inputPrice = el('input-price');
+    const outputPrice = el('output-price');
+    const message = el('message');
+    const results = el('results');
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const electricityPerRequest = 0.12 * (8 / 3600) * 0.18;
+
+    function update() {
+      const total = batch.valueAsNumber;
+      const cloudShare = complexity.valueAsNumber;
+      const restrictedShare = restricted.valueAsNumber;
+      el('mix').textContent = cloudShare + '%';
+      el('restricted-share').textContent = restrictedShare + '%';
+      const invalidVolume = !batch.value || !batch.validity.valid;
+      const invalidPrice = [hardware, inputPrice, outputPrice].some(field => !field.value || !field.validity.valid);
+      results.hidden = invalidVolume || invalidPrice;
+      if (results.hidden) {
+        message.textContent = invalidVolume ? 'Enter a whole number of requests from 1 to 1,000,000.' : 'Check the cost assumptions. Use amounts between $0 and $100,000 with no more than two decimal places.';
+        return;
+      }
+
+      const localOnly = Math.ceil(total * restrictedShare / 100);
+      const target = Math.round(total * cloudShare / 100);
+      const cloud = Math.min(target, total - localOnly);
+      const local = total - cloud;
+      const cloudPerRequest = (1500 * inputPrice.valueAsNumber + 500 * outputPrice.valueAsNumber) / 1000000;
+      const estimateLocal = count => count ? hardware.valueAsNumber + count * electricityPerRequest : 0;
+      const localSpend = estimateLocal(local);
+      const cloudSpend = cloud * cloudPerRequest;
+
+      message.textContent = '';
+      el('local-count').textContent = local.toLocaleString();
+      el('cloud-count').textContent = cloud.toLocaleString();
+      el('local-detail').textContent = `${localOnly.toLocaleString()} restricted and ${(local - localOnly).toLocaleString()} cloud-eligible requests stay here.`;
+      el('cloud-detail').textContent = cloud < target
+        ? `Privacy rules kept ${(target - cloud).toLocaleString()} of the requested cloud jobs local.`
+        : cloud ? 'Only cloud-eligible requests go here.' : 'No requests go to the cloud.';
+      el('local-track').style.width = (local / total * 100) + '%';
+      el('cloud-track').style.width = (cloud / total * 100) + '%';
+      el('selected-cost').textContent = money.format(localSpend + cloudSpend);
+      el('local-cost').textContent = money.format(estimateLocal(total));
+      el('cloud-cost').textContent = money.format(total * cloudPerRequest);
+      el('cloud-availability').hidden = !localOnly;
+      el('cost-breakdown').textContent = `Selected plan: ${money.format(localSpend)} local plus ${money.format(cloudSpend)} cloud.`;
+    }
+
+    [batch, restricted, complexity, hardware, inputPrice, outputPrice].forEach(field => field.addEventListener('input', update));
+    update();
+  })();
+</script>
+</body>
+</html>
